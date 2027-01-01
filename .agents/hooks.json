@@ -1,0 +1,11 @@
+{
+  "doc-wiki-sync": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python ../scripts/sync_docs.py --hook-stop",
+        "timeout": 20
+      }
+    ]
+  }
+}

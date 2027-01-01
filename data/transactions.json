@@ -1,0 +1,3225 @@
+[
+  {
+    "transaction_id": "TX-0001",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 13717207,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0002",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 959570,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0003",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 6566449,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0004",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 838508,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0005",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 12896759,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0006",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 10857277,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR",
+      "PE-AI-GROWTH"
+    ]
+  },
+  {
+    "transaction_id": "TX-0007",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 10717026,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0008",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 357175,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0009",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 883052,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0010",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 380889,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0011",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 909176,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0012",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 24872723,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0013",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 553445,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0014",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2794364,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0015",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 17921212,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0016",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 966751,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0017",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 11242460,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0018",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 18232411,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0019",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 971590,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0020",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 7376966,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0021",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 670651,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0022",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 579963,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0023",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 27070529,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0024",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 24336388,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR",
+      "PE-AI-GROWTH"
+    ]
+  },
+  {
+    "transaction_id": "TX-0025",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 19875853,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0026",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2119897,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0027",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 299405,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0028",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 875380,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0029",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 804816,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0030",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 262038,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0031",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 529786,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0032",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 415840,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0033",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 14337869,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0034",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3329371,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0035",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2451768,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0036",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 10920686,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0037",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 23295716,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0038",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3249360,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0039",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4688258,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0040",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4882639,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0041",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 322574,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0042",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 21447830,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0043",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2088346,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0044",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4093514,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0045",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 954314,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0046",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 9560227,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0047",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 866886,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0048",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 26676301,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0049",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 596479,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0050",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 474643,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0051",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 24834454,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0052",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 19158665,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0053",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 621507,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0054",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 27426327,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0055",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4254349,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0056",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 510735,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0057",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 396991,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0058",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 714656,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0059",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 1591172,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SP-AUTOCALL-EQ",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0060",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3218963,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0061",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 5572322,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0062",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2396421,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0063",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 24148490,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0064",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 11871915,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0065",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 857314,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0066",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 7418148,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0067",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 806926,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0068",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 1487399,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FX-SPOT-FWD",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0069",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 13392133,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0070",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 24615134,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0071",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 899468,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0072",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 16115610,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0073",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2201121,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-EQ-IPO-IOI",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0074",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 729434,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0075",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3805330,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0076",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3321834,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FX-SPOT-FWD",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0077",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 322132,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0078",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 891390,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0079",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3418538,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0080",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 563921,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0081",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 527312,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0082",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 535577,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0083",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 970892,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0084",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 303266,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0085",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 16692300,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR",
+      "PE-AI-GROWTH"
+    ]
+  },
+  {
+    "transaction_id": "TX-0086",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2298720,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0087",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 24320911,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0088",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 822092,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0089",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 700664,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0090",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 291832,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0091",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 620858,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0092",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3803243,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0093",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4554969,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FX-SPOT-FWD",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0094",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4481566,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0095",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4600529,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0096",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 651124,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0097",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2666573,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0098",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3968379,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0099",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 542683,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0100",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 962526,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0101",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 1315765,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0102",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 437241,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0103",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2649916,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0104",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 25840993,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0105",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2268383,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FX-SPOT-FWD",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0106",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 795175,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0107",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 12111401,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0108",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 903425,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0109",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 564910,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0110",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 16444882,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0111",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 9771069,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0112",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 647562,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0113",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2462275,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0114",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2081570,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0115",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 21102414,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0116",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 22652153,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0117",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 11193898,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0118",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 27775238,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0119",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 13380882,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0120",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 10444378,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH"
+    ]
+  },
+  {
+    "transaction_id": "TX-0121",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 890967,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0122",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 910356,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0123",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 18910124,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0124",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 255814,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0125",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4464931,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0126",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 793118,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0127",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 9572118,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0128",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 27900191,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0129",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 16146752,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0130",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3769650,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0131",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2989880,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0132",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 21427431,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0133",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 26896367,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0134",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 758136,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0135",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 495884,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0136",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 395095,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0137",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 410227,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0138",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 818969,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0139",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 658396,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0140",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 24816962,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0141",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 563118,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0142",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4705300,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0143",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 25741797,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0144",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2344773,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0145",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 962131,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0146",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 9782478,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0147",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2852640,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0148",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 8316809,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0149",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 11597814,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0150",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 471941,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0151",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 541773,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0152",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2258103,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0153",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 7247702,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0154",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3926901,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0155",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 292213,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0156",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3806070,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0157",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 841364,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0158",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 11130069,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0159",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 9343085,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0160",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 1653399,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-EQ-IPO-IOI",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0161",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2774151,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0162",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 8050018,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0163",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 13648673,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0164",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 967497,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0165",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 293064,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0166",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 22477226,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0167",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 21948439,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0168",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 916459,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0169",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 23006915,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR",
+      "PE-AI-GROWTH"
+    ]
+  },
+  {
+    "transaction_id": "TX-0170",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3149821,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0171",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 14505859,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0172",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 542477,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0173",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3590122,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0174",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 440672,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0175",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 14168868,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0176",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 539688,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0177",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 11910789,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0178",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 762311,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0179",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 764663,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0180",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 674045,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0181",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 746249,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0182",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 23967972,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0183",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 534076,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0184",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 580876,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "MF-TAX-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0185",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 973688,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0186",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 868226,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0187",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 8873096,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0188",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2713644,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0189",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 537636,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0190",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 382413,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0191",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3607799,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0192",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 7223916,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0193",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 369629,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0194",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 7298822,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0195",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 568594,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0196",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 686390,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0197",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3089594,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0198",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 699660,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0199",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 889244,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0200",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3823600,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FX-SPOT-FWD",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0201",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 414686,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0202",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 20616395,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0203",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 6595211,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0204",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 726086,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0205",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 695790,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0206",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 399145,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0207",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 846856,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0208",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 15703607,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0209",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 22293059,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0210",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 25566780,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0211",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 587978,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0212",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 954938,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0213",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 11378425,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0214",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 14833385,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0215",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 915620,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0216",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2912736,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0217",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 418637,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0218",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "direct_index_collar",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 552218,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0219",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 23958179,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0220",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 588977,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0221",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 4659995,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0222",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 19366287,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0223",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 902878,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0224",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "hf_transfer_core",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 12330281,
+    "has_external_transfer": true,
+    "skus": [
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "HF-MULTISTRAT"
+    ]
+  },
+  {
+    "transaction_id": "TX-0225",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 709398,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0226",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "qp_otc_direct_index",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 25930342,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "OTC-SWAP-COLLAR"
+    ]
+  },
+  {
+    "transaction_id": "TX-0227",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2503380,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0228",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 20983621,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0229",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 1845801,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0230",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_transfer_structured",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 22574911,
+    "has_external_transfer": true,
+    "skus": [
+      "FI-CORP-LADDER",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0231",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "pe_hf_combo",
+    "investor_tier": "Qualified_Purchaser",
+    "estimated_aum_usd": 21689999,
+    "has_external_transfer": true,
+    "skus": [
+      "HF-MULTISTRAT",
+      "PE-AI-GROWTH",
+      "SP-AUTOCALL-EQ"
+    ]
+  },
+  {
+    "transaction_id": "TX-0232",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2808876,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "FX-SPOT-FWD",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0233",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 393139,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0234",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "tax_core_retail",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 685098,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "ETF-DIRECT-IDX",
+      "FI-CORP-LADDER",
+      "MF-TAX-IDX"
+    ]
+  },
+  {
+    "transaction_id": "TX-0235",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2386312,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0236",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 3967992,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0237",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "rsu_collar_corp_bond",
+    "investor_tier": "Retail",
+    "estimated_aum_usd": 611888,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "FI-CORP-LADDER",
+      "OPT-COLLAR-US"
+    ]
+  },
+  {
+    "transaction_id": "TX-0238",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "fi_syndicate_fx",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2549632,
+    "has_external_transfer": false,
+    "skus": [
+      "FI-CORP-LADDER",
+      "FX-SPOT-FWD",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0239",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "accredited_yield_bundle",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2179631,
+    "has_external_transfer": true,
+    "skus": [
+      "EQ-US-CORE",
+      "SP-AUTOCALL-EQ",
+      "SYN-FI-IG-IOI"
+    ]
+  },
+  {
+    "transaction_id": "TX-0240",
+    "client_segment": "HNW_Tech_Engineer",
+    "archetype": "eq_syndicate_collar",
+    "investor_tier": "Accredited",
+    "estimated_aum_usd": 2534528,
+    "has_external_transfer": false,
+    "skus": [
+      "EQ-US-CORE",
+      "OPT-COLLAR-US",
+      "SYN-EQ-IPO-IOI"
+    ]
+  }
+]

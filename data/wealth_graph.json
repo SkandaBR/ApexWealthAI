@@ -1,0 +1,1213 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "node_type": "InvestorTier",
+      "label": "Retail",
+      "rank": 1,
+      "id": "tier:Retail"
+    },
+    {
+      "node_type": "InvestorTier",
+      "label": "Accredited",
+      "rank": 2,
+      "id": "tier:Accredited"
+    },
+    {
+      "node_type": "InvestorTier",
+      "label": "Qualified_Purchaser",
+      "rank": 3,
+      "id": "tier:Qualified_Purchaser"
+    },
+    {
+      "node_type": "LifeTrigger",
+      "label": "IPO Lockup Expiry",
+      "description": "Upcoming post-IPO lockup release creating concentrated equity liquidity and tax planning needs.",
+      "id": "trigger:IPO_Lockup_Expiry"
+    },
+    {
+      "node_type": "LifeTrigger",
+      "label": "RSU Vesting Event",
+      "description": "Recurring tech RSU or ISO vesting requiring automated diversification, 10b5-1 pacing, or hedging.",
+      "id": "trigger:RSU_Vest"
+    },
+    {
+      "node_type": "LifeTrigger",
+      "label": "Concentrated Single-Stock Exposure",
+      "description": "Single-stock position exceeding 15-20% of liquid net worth seeking downside protection.",
+      "id": "trigger:Concentrated_Stock"
+    },
+    {
+      "node_type": "LifeTrigger",
+      "label": "Idle Cash & Liquidity",
+      "description": "Unallocated cash seeking Treasury/corporate bond yield, structured notes, or syndicate IOIs.",
+      "id": "trigger:Idle_Cash"
+    },
+    {
+      "node_type": "LifeTrigger",
+      "label": "External PE / Hedge Fund Holdings",
+      "description": "Off-platform Private Equity LP interests or Hedge Fund positions eligible for consolidated transfers.",
+      "id": "trigger:External_PE_HF_Holdings"
+    },
+    {
+      "node_type": "TransferChannel",
+      "label": "ACATS Transfer",
+      "timeline": "3-5 business days (in-kind, no forced taxable liquidation)",
+      "workflow": "Submit receiving account info, matching registration title, and recent statement; shares transfer in kind preserving cost basis.",
+      "id": "transfer:ACATS"
+    },
+    {
+      "node_type": "TransferChannel",
+      "label": "LP Assignment / In-Kind Alt Transfer",
+      "timeline": "15-45 business days depending on GP/administrator approval",
+      "workflow": "Initiate GP/fund administrator consent packet, verify QP status, execute custodial re-registration or LP assignment with no forced sale.",
+      "id": "transfer:Alt-Transfer"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Equities",
+      "category_group": "Public Markets",
+      "id": "asset:Equities"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "EQ-US-CORE",
+      "name": "US Core Concentrated Equity Management",
+      "asset_class": "Equities",
+      "category_group": "Public Markets",
+      "min_investor_tier": "Retail",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 45,
+      "description": "Single-stock RSU/ISO management, tax-lot liquidation schedules, and core US equity sleeves.",
+      "doc_id": "DESK-EQ-01",
+      "min_investment_usd": 25000,
+      "lockup": "Daily liquidity (subject to 10b5-1 trading windows if insider).",
+      "desk_note": "Supports single-stock RSU/ISO management, tax-lot harvesting, and 10b5-1 diversification schedules.",
+      "risk_disclosure": "Equity investments carry market risk; single-stock concentration increases drawdown volatility.",
+      "active_syndicate_window": null,
+      "id": "sku:EQ-US-CORE"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Mutual Funds",
+      "category_group": "Public Markets",
+      "id": "asset:Mutual Funds"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "MF-TAX-IDX",
+      "name": "Tax-Managed Index Mutual Funds",
+      "asset_class": "Mutual Funds",
+      "category_group": "Public Markets",
+      "min_investor_tier": "Retail",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 18,
+      "description": "Low-turnover institutional-share mutual funds designed to minimize capital gains distributions.",
+      "doc_id": "DESK-MF-01",
+      "min_investment_usd": 10000,
+      "lockup": "Daily NAV liquidity.",
+      "desk_note": "Low-turnover institutional-share mutual funds optimized to minimize capital gains distributions.",
+      "risk_disclosure": "Mutual fund share prices fluctuate with underlying markets; past tax efficiency does not guarantee future results.",
+      "active_syndicate_window": null,
+      "id": "sku:MF-TAX-IDX"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "ETFs",
+      "category_group": "Public Markets",
+      "id": "asset:ETFs"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "ETF-DIRECT-IDX",
+      "name": "Direct-Indexed & Factor ETFs",
+      "asset_class": "ETFs",
+      "category_group": "Public Markets",
+      "min_investor_tier": "Retail",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 25,
+      "description": "Automated tax-loss harvesting ETFs and direct-indexing sleeves complementing concentrated tech equity.",
+      "doc_id": "DESK-ETF-01",
+      "min_investment_usd": 25000,
+      "lockup": "Intraday exchange liquidity.",
+      "desk_note": "Direct-indexed & factor ETFs with automated tax-loss harvesting sleeves to offset RSU/equity gains.",
+      "risk_disclosure": "Tracking error and wash-sale rules apply; tax-loss harvesting value varies with individual tax brackets.",
+      "active_syndicate_window": null,
+      "id": "sku:ETF-DIRECT-IDX"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Fixed Income",
+      "category_group": "Public Markets",
+      "id": "asset:Fixed Income"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "FI-CORP-LADDER",
+      "name": "Investment-Grade Corporate Bond & Treasury Ladder",
+      "asset_class": "Fixed Income",
+      "category_group": "Public Markets",
+      "min_investor_tier": "Retail",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 30,
+      "description": "Custom-maturity US Treasury and investment-grade corporate bond ladders for steady yield.",
+      "doc_id": "DESK-FI-01",
+      "min_investment_usd": 50000,
+      "lockup": "Staged maturities (typically 1-10 years); secondary market saleable.",
+      "desk_note": "Custom-maturity US Treasury and investment-grade corporate bond ladders for steady yield.",
+      "risk_disclosure": "Subject to interest-rate, credit, and reinvestment risk; corporate bonds carry credit spread and downgrade risk.",
+      "active_syndicate_window": null,
+      "id": "sku:FI-CORP-LADDER"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Forex",
+      "category_group": "Public Markets",
+      "id": "asset:Forex"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "FX-SPOT-FWD",
+      "name": "Institutional Forex Hedging & Multi-Currency",
+      "asset_class": "Forex",
+      "category_group": "Public Markets",
+      "min_investor_tier": "Accredited",
+      "is_transfer_eligible": false,
+      "transfer_channel": "None",
+      "typical_fee_bps": 20,
+      "description": "Spot and forward FX hedging for cross-border compensation, international real estate, and foreign bond exposure.",
+      "doc_id": "DESK-FX-01",
+      "min_investment_usd": 100000,
+      "lockup": "Settlement T+2 (spot) or contractual forward maturity (30-365 days).",
+      "desk_note": "Spot and forward FX hedging for cross-border compensation, international equity, and multi-currency liabilities.",
+      "risk_disclosure": "FX forwards carry counterparty credit risk and can limit upside if the hedged currency strengthens.",
+      "active_syndicate_window": null,
+      "id": "sku:FX-SPOT-FWD"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Listed Options",
+      "category_group": "Derivatives & Structured",
+      "id": "asset:Listed Options"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "OPT-COLLAR-US",
+      "name": "Listed Options Overlay & Collar Strategy",
+      "asset_class": "Listed Options",
+      "category_group": "Derivatives & Structured",
+      "min_investor_tier": "Retail",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 50,
+      "description": "Exchange-listed protective puts, covered calls, and zero-cost collars for concentrated equity positions.",
+      "doc_id": "DESK-OPT-01",
+      "min_investment_usd": 50000,
+      "lockup": "Exchange-listed; closeable on any trading day before expiration.",
+      "desk_note": "Listed protective puts, covered calls, and zero-cost collars to bound downside on concentrated tech equity.",
+      "risk_disclosure": "Options involve significant risk; covered calls cap upside participation and constructive-sale rules may apply.",
+      "active_syndicate_window": null,
+      "id": "sku:OPT-COLLAR-US"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "OTC Derivatives",
+      "category_group": "Derivatives & Structured",
+      "id": "asset:OTC Derivatives"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "OTC-SWAP-COLLAR",
+      "name": "Bespoke OTC Equity Derivatives & Prepaid Forwards",
+      "asset_class": "OTC Derivatives",
+      "category_group": "Derivatives & Structured",
+      "min_investor_tier": "Qualified_Purchaser",
+      "is_transfer_eligible": false,
+      "transfer_channel": "None",
+      "typical_fee_bps": 75,
+      "description": "Custom bilateral OTC collars, variable prepaid forwards, and total return swaps for ultra-concentrated stock.",
+      "doc_id": "DESK-OTC-01",
+      "min_investment_usd": 1000000,
+      "lockup": "Bilateral contract term (typically 1-3 years); early unwind subject to mark-to-market cost.",
+      "desk_note": "Bespoke OTC zero-cost collars, variable prepaid forwards, and total return swaps for ultra-concentrated stock.",
+      "risk_disclosure": "Qualified Purchasers only; OTC derivatives carry bilateral counterparty, illiquidity, and tax-recharacterization risk.",
+      "active_syndicate_window": null,
+      "id": "sku:OTC-SWAP-COLLAR"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Structured Products",
+      "category_group": "Derivatives & Structured",
+      "id": "asset:Structured Products"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "SP-AUTOCALL-EQ",
+      "name": "Yield-Enhanced Structured Notes",
+      "asset_class": "Structured Products",
+      "category_group": "Derivatives & Structured",
+      "min_investor_tier": "Accredited",
+      "is_transfer_eligible": false,
+      "transfer_channel": "None",
+      "typical_fee_bps": 65,
+      "description": "Issuer-backed autocallable and principal-buffered structured notes tied to equity or rate indices.",
+      "doc_id": "DESK-SP-01",
+      "min_investment_usd": 50000,
+      "lockup": "Hold-to-maturity oriented (1-5 years); limited secondary liquidity.",
+      "desk_note": "Issuer-backed autocallable and principal-buffered structured notes pairing coupon yield with downside protection barriers.",
+      "risk_disclosure": "Subject to issuer credit risk; principal is NOT guaranteed if the downside barrier is breached at maturity.",
+      "active_syndicate_window": null,
+      "id": "sku:SP-AUTOCALL-EQ"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Hedge Funds",
+      "category_group": "Alternatives & Transfers",
+      "id": "asset:Hedge Funds"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "HF-MULTISTRAT",
+      "name": "Multi-Strategy Hedge Fund (Subscription & Transfer)",
+      "asset_class": "Hedge Funds",
+      "category_group": "Alternatives & Transfers",
+      "min_investor_tier": "Qualified_Purchaser",
+      "is_transfer_eligible": true,
+      "transfer_channel": "Alt-Transfer",
+      "typical_fee_bps": 85,
+      "description": "Market-neutral and multi-strategy hedge fund access supporting new subscriptions and off-platform LP transfers.",
+      "doc_id": "DESK-HF-01",
+      "min_investment_usd": 500000,
+      "lockup": "Quarterly/semi-annual redemption gates with 45-90 day notice period.",
+      "desk_note": "Market-neutral and multi-strategy hedge fund access supporting new subscriptions and in-kind Alt-Transfer consolidation.",
+      "risk_disclosure": "Qualified Purchasers only; illiquid investment with performance fees, leverage risk, and limited transparency.",
+      "active_syndicate_window": null,
+      "id": "sku:HF-MULTISTRAT"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Private Equity",
+      "category_group": "Alternatives & Transfers",
+      "id": "asset:Private Equity"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "PE-AI-GROWTH",
+      "name": "Growth Private Equity Fund (Commitment & Transfer)",
+      "asset_class": "Private Equity",
+      "category_group": "Alternatives & Transfers",
+      "min_investor_tier": "Qualified_Purchaser",
+      "is_transfer_eligible": true,
+      "transfer_channel": "Alt-Transfer",
+      "typical_fee_bps": 95,
+      "description": "Late-stage tech and buyout PE commitments plus streamlined re-registration of external LP interests.",
+      "doc_id": "DESK-PE-01",
+      "min_investment_usd": 250000,
+      "lockup": "Long-duration (7-10 year fund life); capital calls over 3-5 year commitment period.",
+      "desk_note": "Late-stage tech and buyout PE commitments plus secondary/custodial LP interest transfers preserving existing positions.",
+      "risk_disclosure": "Qualified Purchasers only; highly illiquid with J-curve drag, capital call obligations, and no guarantee of distributions.",
+      "active_syndicate_window": null,
+      "id": "sku:PE-AI-GROWTH"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Equity Syndicates",
+      "category_group": "Primary Markets",
+      "id": "asset:Equity Syndicates"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "SYN-EQ-IPO-IOI",
+      "name": "Equity Syndicate Primary Offering (IOI)",
+      "asset_class": "Equity Syndicates",
+      "category_group": "Primary Markets",
+      "min_investor_tier": "Accredited",
+      "is_transfer_eligible": false,
+      "transfer_channel": "None",
+      "typical_fee_bps": 0,
+      "description": "Indication of Interest capture for active technology IPO and follow-on equity syndicate allocations.",
+      "doc_id": "DESK-SYN-EQ-01",
+      "min_investment_usd": 50000,
+      "lockup": "Primary offering allocation; check deal-specific lockup/flipping policies.",
+      "desk_note": "Indication of Interest (IOI) capture for active technology IPO and follow-on equity syndicate allocations.",
+      "risk_disclosure": "IOIs are non-binding and do not guarantee allocation; newly public equities carry elevated volatility.",
+      "active_syndicate_window": {
+        "status": "open",
+        "deal_code": "IPO-TECH-27A",
+        "opens_at": "2027-01-01T00:00:00Z",
+        "closes_at": "2027-01-15T21:00:00Z",
+        "min_ioi_usd": 50000
+      },
+      "id": "sku:SYN-EQ-IPO-IOI"
+    },
+    {
+      "node_type": "SyndicateDeal",
+      "deal_code": "IPO-TECH-27A",
+      "sku": "SYN-EQ-IPO-IOI",
+      "min_investor_tier": "Accredited",
+      "status": "open",
+      "opens_at": "2027-01-01T00:00:00Z",
+      "closes_at": "2027-01-15T21:00:00Z",
+      "min_ioi_usd": 50000,
+      "id": "deal:IPO-TECH-27A"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Fixed Income Syndicates",
+      "category_group": "Primary Markets",
+      "id": "asset:Fixed Income Syndicates"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "SYN-FI-IG-IOI",
+      "name": "Fixed Income Syndicate New Issue (IOI)",
+      "asset_class": "Fixed Income Syndicates",
+      "category_group": "Primary Markets",
+      "min_investor_tier": "Accredited",
+      "is_transfer_eligible": false,
+      "transfer_channel": "None",
+      "typical_fee_bps": 0,
+      "description": "Indication of Interest capture for investment-grade corporate and sovereign syndicate bond issues.",
+      "doc_id": "DESK-SYN-FI-01",
+      "min_investment_usd": 100000,
+      "lockup": "Primary issue settlement T+2 to T+5; secondary market liquidity varies.",
+      "desk_note": "Indication of Interest (IOI) capture for investment-grade corporate and sovereign syndicate bond new issues.",
+      "risk_disclosure": "IOIs do not guarantee allocation; bonds remain subject to interest-rate, spread, and credit downgrade risk.",
+      "active_syndicate_window": {
+        "status": "open",
+        "deal_code": "IG-CLOUD-27B",
+        "opens_at": "2027-01-01T00:00:00Z",
+        "closes_at": "2027-01-10T20:00:00Z",
+        "min_ioi_usd": 100000
+      },
+      "id": "sku:SYN-FI-IG-IOI"
+    },
+    {
+      "node_type": "SyndicateDeal",
+      "deal_code": "IG-CLOUD-27B",
+      "sku": "SYN-FI-IG-IOI",
+      "min_investor_tier": "Accredited",
+      "status": "open",
+      "opens_at": "2027-01-01T00:00:00Z",
+      "closes_at": "2027-01-10T20:00:00Z",
+      "min_ioi_usd": 100000,
+      "id": "deal:IG-CLOUD-27B"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/overview",
+      "section_id": "overview",
+      "title": "HKMA SA-2 Outsourcing Overview",
+      "page": 1,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/overview (p.1)]",
+      "text": "This module should be read in conjunction with the Introduction and with the\nGlossary, which contains an explanation of abbreviations and other terms used in\nthis Manual. If reading on-line, click on blue underlined headings to activate\nhyperlinks to the relevant module.\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nPurpose\nTo set out the HKMA\u2019s supervisory approach to outsourcing and the major\npoints which the HKMA recommends AIs to address when outsourcing\ntheir activities\nClassification\nA non-statutory guideline issued by the MA as a guidance note\nPrevious guidelines superseded\nGuideline No. 3.8 \"Outsourcing of Data Processing Operations\" dated\n03.07.96; Circular \u201cOutsourcing\u201d dated 08.12.98\nApplication\nTo all AIs\nStructure\n1. Introduction\n1.1 Background\n1.2 Legal obligations under the Seventh Schedule\n1.3 Supervisory approach\n2. Major supervisory concerns\n2.1 Accountability\n2.2 Risk assessment\n2.3 Ability of service providers\n2.4 Outsourcing agreement\n2.5 Customer data confidentiality\n2.6 Control over outsourced activities\n2.7 Contingency planning\n2.8 Access to outsourced data\n2.9 Additional concerns in relation to overseas outsourcing\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\n1. Introduction",
+      "id": "reg:HKMA-SA-2/overview"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/1.1",
+      "section_id": "1.1",
+      "title": "Background",
+      "page": 2,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/1.1 (p.2)]",
+      "text": "1.1.1 The term \u201coutsourcing\u201d used in this module refers to an\narrangement under which another party (i.e. the service\nprovider) undertakes to provide to an AI a service previously\ncarried out by the AI itself or a new service to be launched\nby the AI. Outsourcing can be to a service provider in Hong\nKong or overseas and the service provider may be a unit of\nthe same AI (e.g. head office or an overseas branch), an\naffiliated company of the AI\u2019s group or an independent third\nparty.\n1.1.2 With globalisation and technological advancement,\noutsourcing has become increasingly common both\ninternationally and in Hong Kong. Typical functions\noutsourced by AIs in Hong Kong include data processing,\ncustomer-related services (e.g., call centres) and back\noffice-related activities.\n1.1.3 AIs choose to outsource their functions or activities for\nvarious reasons. These include:\n\u2022 saving costs or exploiting economies of scale;\n\u2022 allowing AIs to concentrate on their core business;\n\u2022 making use of specialised expertise available to the\nservice provider, e.g. the latest technology; or\n\u2022 centralising such services at the head office or\nanother branch to improve services and to improve\ncontrols and risk management.",
+      "id": "reg:HKMA-SA-2/1.1"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/1.2",
+      "section_id": "1.2",
+      "title": "Legal obligations under the Seventh Schedule",
+      "page": 3,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/1.2 (p.3)]",
+      "text": "1.2.1 AIs should be aware of their legal obligations to meet the\nminimum authorization criteria stipulated under the Seventh\nSchedule to the Banking Ordinance in relation to their\noutsourcing plans.\n1.2.2 Specifically, para. 10 of the Seventh Schedule requires AIs\nto have adequate accounting systems and systems of\ncontrol and para. 12 requires them to conduct their business\nwith integrity, competence and in a manner not detrimental\nto the interest of depositors and potential depositors. AIs\nshould not enter into, or continue, any outsourcing\narrangements if this may result in their internal control\nsystems or business conduct being compromised or\nweakened after the activity has been outsourced.",
+      "id": "reg:HKMA-SA-2/1.2"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/1.3",
+      "section_id": "1.3",
+      "title": "Supervisory approach",
+      "page": 3,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/1.3 (p.3)]",
+      "text": "1.3.1 As outsourcing can bring significant benefits to AIs and their\ncustomers, the HKMA will not stand in the way of AIs using\noutsourcing arrangements to achieve their business\nobjectives, provided that such arrangements are well-\nstructured and properly managed and the interests of\ncustomers will not be compromised.\n1.3.2 As outsourcing arrangements differ from case to case, AIs\nwhich intend to begin outsourcing in respect of a banking-\nrelated business area (including back office activities) or to\nmake changes to or amend the scope of their outsourcing of\nsuch areas should discuss their plans with the HKMA in\nadvance and satisfy the HKMA that all the major issues set\nout in section 2 below are properly addressed before they\nimplement the plans. If in doubt as to whether an activity\nwould fall within the scope of discussion with the HKMA, AIs\nshould seek advice from the HKMA.\n1.3.3 For outsourcing to overseas jurisdictions, the HKMA may\nalso communicate directly with the AI's home or host\nregulators, as the case may be, to seek confirmation on\nvarious matters.\n1.3.4 Once AIs implement an outsourcing plan, the HKMA\nexpects them to continue to review the effectiveness and\nadequacy of their controls in monitoring the performance of\nthe service provider and managing the risks associated with\nthe outsourced activity.\n1.3.5 Where there are deficiencies identified in any outsourcing\narrangements, AIs should take appropriate action to rectify\nthem, failing which the HKMA reserves the right, in extreme\ncases, to require the AI to take steps to make alternative\narrangements for the outsourced activity.\n1.3.6 The HKMA will, in the course of its on-site examinations, off-\nsite reviews or prudential interviews with AIs, establish\nwhether they have adequately addressed the concerns\nmentioned in section 2 below and rectified deficiencies.\n2. Major supervisory concerns",
+      "id": "reg:HKMA-SA-2/1.3"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/2.1",
+      "section_id": "2.1",
+      "title": "Accountability",
+      "page": 4,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/2.1 (p.4)]",
+      "text": "2.1.1 In any outsourcing arrangement, the Board of Directors and\nmanagement of AIs should retain ultimate accountability for\nthe outsourced activity. Outsourcing can only allow them to\ntransfer their day-to-day managerial responsibility, but not\naccountability, for an activity or a function to a service\nprovider. AIs should therefore continue to retain ultimate\ncontrol of the outsourced activity.",
+      "id": "reg:HKMA-SA-2/2.1"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/2.2",
+      "section_id": "2.2",
+      "title": "Risk assessment",
+      "page": 4,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/2.2 (p.4)]",
+      "text": "2.2.1 The Board of Directors and management of AIs should\nensure that the proposed outsourcing arrangement has\nbeen subject to a comprehensive risk assessment (in\nrespect of operational, legal and reputation risks) and that\nall the risks identified have been adequately addressed\nbefore launch. Specifically, the risk assessment should\ncover inter alia the following:\n\u2022 the importance and criticality of the services to be\noutsourced;\n\u2022 reasons for the outsourcing (e.g. cost and benefit\nanalysis); and\n\u2022 the impact on AIs' risk profile (in respect of\noperational, legal and reputation risks) of the\noutsourcing.\n2.2.2 After AIs implement an outsourcing plan, they should\nregularly re-perform this assessment.",
+      "id": "reg:HKMA-SA-2/2.2"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/2.3",
+      "section_id": "2.3",
+      "title": "Ability of service providers",
+      "page": 5,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/2.3 (p.5)]",
+      "text": "2.3.1 Before selecting a service provider AIs should perform\nappropriate due diligence. In assessing a provider, apart\nfrom the cost factor and quality of services AIs should take\ninto account the provider\u2019s financial soundness, reputation,\nmanagerial skills, technical capabilities, operational\ncapability and capacity, compatibility with the AI's corporate\nculture and future development strategies, familiarity with\nthe banking industry and capacity to keep pace with\ninnovation in the market.\n2.3.2 AIs should have controls in place (e.g. comparison with\ntarget service level) to monitor the performance of service\nproviders on a continuous basis.",
+      "id": "reg:HKMA-SA-2/2.3"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/2.4",
+      "section_id": "2.4",
+      "title": "Outsourcing agreement",
+      "page": 5,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/2.4 (p.5)]",
+      "text": "2.4.1 The type and level of services to be provided and the\ncontractual liabilities and obligations of the service provider\nshould be clearly set out in a service agreement between\nAIs and their service provider.\n2.4.2 AIs should regularly (e.g. annually) review their outsourcing\nagreements. They should assess whether the agreements\nshould be renegotiated and renewed to bring them in line\nwith current market standards and to cope with changes in\ntheir business strategies.\n2.4.3 Where the service provider is a wholly-owned subsidiary of\nan AI or the head office or another branch of a foreign AI, a\nmemorandum of understanding may be acceptable.",
+      "id": "reg:HKMA-SA-2/2.4"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/2.5",
+      "section_id": "2.5",
+      "title": "Customer data confidentiality",
+      "page": 5,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/2.5 (p.5)]",
+      "text": "2.5.1 AIs should ensure that the proposed outsourcing\narrangement complies with relevant statutory requirements\n(e.g. the Personal Data (Privacy) Ordinance - PDPO) and\ncommon law customer confidentiality1. This will generally\ninvolve seeking legal advice.\n2.5.2 AIs should have controls in place to ensure that the\nrequirements of customer data confidentiality are observed\nand proper safeguards are established to protect the\nintegrity and confidentiality of customer information. Typical\nsafeguards include, among other things:\n\u2022 undertakings by the service provider that the\ncompany and its staff will abide by confidentiality\nrules, including taking account of the data protection\nprinciples set out in PDPO;\n\u2022 AIs' contractual rights to take action against the\nservice provider in the event of a breach of\nconfidentiality;\n\u2022 segregation or compartmentalisation of AIs' customer\ndata from those of the service provider and its other\nclients; and\n\u2022 access rights to AIs' data delegated to authorized\nemployees of the service provider on a need basis.\n2.5.3 AIs should notify their customers in general terms of the\npossibility that their data may be outsourced. They should\nalso give specific notice to customers of significant\noutsourcing initiatives, particularly where the outsourcing is\nto an overseas jurisdiction.\n2.5.4 In the event of a termination of outsourcing agreement, for\nwhatever reason, AIs should ensure that all customer data\nis either retrieved from the service provider or destroyed.",
+      "id": "reg:HKMA-SA-2/2.5"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/2.6",
+      "section_id": "2.6",
+      "title": "Control over outsourced activities",
+      "page": 6,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/2.6 (p.6)]",
+      "text": "1 In addition to restrictions under the PDPO, AIs in Hong Kong are subject to a common law duty of\nconfidentiality to their customers. No distinction is made between individual or corporate customers, while\nthe PDPO only protects the data of individuals. The general principle under common law is that AIs\nshould keep customer data confidential and not divulge such information to any person without the\ncustomer\u2019s consent.\n2.6.1 In any outsourcing arrangement, AIs should ensure that\nthey have effective procedures for monitoring the\nperformance of, and managing the relationship with, the\nservice provider and the risks associated with the\noutsourced activity.\n2.6.2 Such monitoring should cover, inter alia:\n\u2022 contract performance;\n\u2022 material problems encountered by the service\nprovider;\n\u2022 regular review of the service provider\u2019s financial\ncondition and risk profile; and\n\u2022 the service provider\u2019s contingency plan, the results of\ntesting thereof and the scope for improving it.\n2.6.3 Responsibility for monitoring the service provider and the\noutsourced activity should be assigned to staff with\nappropriate expertise.\n2.6.4 AIs should establish reporting procedures which can\npromptly escalate problems relating to the outsourced\nactivity to the attention of the management of the AI and\ntheir service providers.\n2.6.5 The control procedures over the outsourcing arrangement\nshould be subject to regular reviews by the Internal Audit.",
+      "id": "reg:HKMA-SA-2/2.6"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/2.7",
+      "section_id": "2.7",
+      "title": "Contingency planning",
+      "page": 7,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/2.7 (p.7)]",
+      "text": "2.7.1 Contingency plans should be maintained and regularly\ntested by AIs and their service providers to ensure business\ncontinuity, e.g. in the event of a breakdown in the systems\nof the service provider or telecommunication problems with\nthe host country.\n2.7.2 Contingency arrangements in respect of daily operational\nand systems problems would normally be covered in the\nservice provider\u2019s own contingency plan. AIs should ensure\nthat they have an adequate understanding of their service\nprovider\u2019s contingency plan and consider the implications\nfor their own contingency planning in the event that an\noutsourced service is interrupted due to failure of the\nservice provider\u2019s system.\n2.7.3 In establishing a viable contingency plan, AIs should\nconsider, among other things, the availability of alternative\nservice providers or the possibility of bringing the\noutsourced activity back in-house in an emergency, and the\ncosts, time and resources that would be involved.",
+      "id": "reg:HKMA-SA-2/2.7"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/2.8",
+      "section_id": "2.8",
+      "title": "Access to outsourced data",
+      "page": 8,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/2.8 (p.8)]",
+      "text": "2.8.1 AIs should ensure that appropriate up-to-date records are\nmaintained in their premises and kept available for\ninspection by the HKMA in accordance with \u00a7\u00a755 and 56 of\nthe Banking Ordinance and that data retrieved from the\nservice providers are accurate and available in Hong Kong\non a timely basis.\n2.8.2 Access to data by the HKMA\u2019s examiners and the AI\u2019s\ninternal and external auditors should not be impeded by the\noutsourcing. AIs should ensure that the outsourcing\nagreement with the service provider contains a clause which\nallows for supervisory inspection or review of the operations\nand controls of the service provider as they relate to the\noutsourced activity.",
+      "id": "reg:HKMA-SA-2/2.8"
+    },
+    {
+      "node_type": "RegulatoryDoc",
+      "doc_id": "HKMA-SA-2/2.9",
+      "section_id": "2.9",
+      "title": "Additional concerns in relation to overseas outsourcing",
+      "page": 8,
+      "source_file": "HKMA regulation.pdf",
+      "citation": "[Source: HKMA-SA-2/2.9 (p.8)]",
+      "text": "2.9.1 In addition to the issues mentioned from subsections 2.1 to\n2.8 above, there are further concerns that need to be\naddressed in relation to overseas outsourcing:\n\u2022 implications of the overseas outsourcing for AIs' risk\nprofile - AIs should understand the risks arising from\noverseas outsourcing, taking into account relevant\naspects of an overseas country (e.g. legal system,\nregulatory regime, sophistication of technology,\ninfrastructure);\n\u2022 right of access to customers\u2019 data by overseas\nauthorities such as the police and tax authorities -\nAIs should generally obtain a legal opinion from an\ninternational or other reputable legal firm in the\nrelevant jurisdiction on this matter. This will enable\nthem to be informed of the extent and the authorities\nto which they are legally bound to provide\ninformation. Right of access by such parties may be\nunavoidable due to compulsion of law. AIs should\ntherefore conduct a risk assessment to evaluate the\nextent and possibility of such access taking place.\nAIs should notify the HKMA if overseas authorities\nseek access to their customers\u2019 data. If such access\nseems unwarranted the HKMA reserves the right to\nrequire the AI to take steps to make alternative\narrangements for the outsourced activity;\n\u2022 notification to customers - AIs should generally notify\ntheir customers of the country in which the service\nprovider is located (and of any subsequent changes)\nand the right of access, if any, available to the\noverseas authorities;\n\u2022 right of access to customers\u2019 data for examination by\nthe HKMA after outsourcing - AIs should not\noutsource to a jurisdiction which is inadequately\nregulated or which has secrecy laws that may\nhamper access to data by the HKMA or AIs' external\nauditors. They should ensure that the HKMA has\nright of access to data. Such right of access should\nbe confirmed in writing by both AIs and their home or\nhost authorities, as the case may be;\n\u2022 \u00a733 of the PDPO in respect of transfer of personal\ndata outside Hong Kong \u2013 although \u00a733 has not yet\ncome into operation, AIs are advised to take account\nof the provisions therein and the potential impact on\ntheir plans in respect of overseas outsourcing; and\n\u2022 governing law of the outsourcing agreement - the\nagreement should preferably be governed by Hong\nKong law.\n2.9.2 In case of a locally incorporated AI, a principal concern is\nthe ability of the HKMA to exercise its legal powers under\nthe Banking Ordinance effectively if there is limited\ncooperation by the service provider. Accordingly, where a\nlocal AI is planning to outsource, for example, a major part\nof its data processing function to outside Hong Kong, the\nHKMA will expect the AI to have a robust back-up system\nand contingency plan in an acceptable jurisdiction. The\nback-up system should be properly documented and\nregularly tested (see also subsection 2.7 above). It may be\nappropriate for an independent opinion on its effectiveness\nto be sought.\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nContents Glossary Home Introduction",
+      "id": "reg:HKMA-SA-2/2.9"
+    }
+  ],
+  "edges": [
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Retail",
+      "target": "reg:HKMA-SA-2/1.2"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Retail",
+      "target": "reg:HKMA-SA-2/2.1"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Retail",
+      "target": "reg:HKMA-SA-2/2.5"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Retail",
+      "target": "reg:HKMA-SA-2/2.8"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Retail",
+      "target": "reg:HKMA-SA-2/2.9"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Accredited",
+      "target": "reg:HKMA-SA-2/1.2"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Accredited",
+      "target": "reg:HKMA-SA-2/2.1"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Accredited",
+      "target": "reg:HKMA-SA-2/2.5"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Accredited",
+      "target": "reg:HKMA-SA-2/2.8"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Accredited",
+      "target": "reg:HKMA-SA-2/2.9"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Qualified_Purchaser",
+      "target": "reg:HKMA-SA-2/1.2"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Qualified_Purchaser",
+      "target": "reg:HKMA-SA-2/2.1"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Qualified_Purchaser",
+      "target": "reg:HKMA-SA-2/2.5"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Qualified_Purchaser",
+      "target": "reg:HKMA-SA-2/2.8"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "tier:Qualified_Purchaser",
+      "target": "reg:HKMA-SA-2/2.9"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:IPO_Lockup_Expiry",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:IPO_Lockup_Expiry",
+      "target": "sku:OPT-COLLAR-US"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:IPO_Lockup_Expiry",
+      "target": "sku:OTC-SWAP-COLLAR"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:IPO_Lockup_Expiry",
+      "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:IPO_Lockup_Expiry",
+      "target": "sku:SYN-EQ-IPO-IOI"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:RSU_Vest",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:RSU_Vest",
+      "target": "sku:ETF-DIRECT-IDX"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:RSU_Vest",
+      "target": "sku:OPT-COLLAR-US"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:RSU_Vest",
+      "target": "sku:MF-TAX-IDX"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:RSU_Vest",
+      "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Concentrated_Stock",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Concentrated_Stock",
+      "target": "sku:OPT-COLLAR-US"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Concentrated_Stock",
+      "target": "sku:OTC-SWAP-COLLAR"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Concentrated_Stock",
+      "target": "sku:ETF-DIRECT-IDX"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Concentrated_Stock",
+      "target": "sku:SP-AUTOCALL-EQ"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Idle_Cash",
+      "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Idle_Cash",
+      "target": "sku:MF-TAX-IDX"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Idle_Cash",
+      "target": "sku:SP-AUTOCALL-EQ"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Idle_Cash",
+      "target": "sku:SYN-FI-IG-IOI"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Idle_Cash",
+      "target": "sku:SYN-EQ-IPO-IOI"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:External_PE_HF_Holdings",
+      "target": "sku:PE-AI-GROWTH"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:External_PE_HF_Holdings",
+      "target": "sku:HF-MULTISTRAT"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:External_PE_HF_Holdings",
+      "target": "sku:SP-AUTOCALL-EQ"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:External_PE_HF_Holdings",
+      "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:External_PE_HF_Holdings",
+      "target": "sku:FX-SPOT-FWD"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/overview"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/1.1"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/1.2"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/1.3"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/2.1"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/2.2"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/2.3"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/2.4"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/2.5"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/2.6"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/2.7"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/2.8"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:ACATS",
+      "target": "reg:HKMA-SA-2/2.9"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/overview"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/1.1"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/1.2"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/1.3"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/2.1"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/2.2"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/2.3"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/2.4"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/2.5"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/2.6"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/2.7"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/2.8"
+    },
+    {
+      "edge_type": "GOVERNED_BY",
+      "source": "transfer:Alt-Transfer",
+      "target": "reg:HKMA-SA-2/2.9"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:EQ-US-CORE",
+      "target": "asset:Equities"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:EQ-US-CORE",
+      "target": "tier:Retail"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:EQ-US-CORE",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:EQ-US-CORE",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:EQ-US-CORE",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:EQ-US-CORE",
+      "target": "sku:ETF-DIRECT-IDX"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:EQ-US-CORE",
+      "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:EQ-US-CORE",
+      "target": "sku:OPT-COLLAR-US"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:MF-TAX-IDX",
+      "target": "asset:Mutual Funds"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:MF-TAX-IDX",
+      "target": "tier:Retail"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:MF-TAX-IDX",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:MF-TAX-IDX",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:MF-TAX-IDX",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:ETF-DIRECT-IDX",
+      "target": "asset:ETFs"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:ETF-DIRECT-IDX",
+      "target": "tier:Retail"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:ETF-DIRECT-IDX",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:ETF-DIRECT-IDX",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:ETF-DIRECT-IDX",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:ETF-DIRECT-IDX",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:FI-CORP-LADDER",
+      "target": "asset:Fixed Income"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:FI-CORP-LADDER",
+      "target": "tier:Retail"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:FI-CORP-LADDER",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:FI-CORP-LADDER",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:FI-CORP-LADDER",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "note": "Corporate bond/Treasury ladder dampens total portfolio equity volatility.",
+      "source": "sku:FI-CORP-LADDER",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:FI-CORP-LADDER",
+      "target": "sku:HF-MULTISTRAT"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:FI-CORP-LADDER",
+      "target": "sku:SYN-EQ-IPO-IOI"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:FX-SPOT-FWD",
+      "target": "asset:Forex"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:FX-SPOT-FWD",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:FX-SPOT-FWD",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "HEDGES_AGAINST",
+      "note": "FX forwards hedge multi-currency compensation and international exposure.",
+      "source": "sku:FX-SPOT-FWD",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:FX-SPOT-FWD",
+      "target": "sku:SYN-FI-IG-IOI"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:OPT-COLLAR-US",
+      "target": "asset:Listed Options"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:OPT-COLLAR-US",
+      "target": "tier:Retail"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:OPT-COLLAR-US",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:OPT-COLLAR-US",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:OPT-COLLAR-US",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "note": "Exchange-listed collar hedges concentrated US equity drawdown.",
+      "source": "sku:OPT-COLLAR-US",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:OTC-SWAP-COLLAR",
+      "target": "asset:OTC Derivatives"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:OTC-SWAP-COLLAR",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "HEDGES_AGAINST",
+      "note": "Bespoke OTC collar or prepaid forward hedges ultra-concentrated stock.",
+      "source": "sku:OTC-SWAP-COLLAR",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:SP-AUTOCALL-EQ",
+      "target": "asset:Structured Products"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:SP-AUTOCALL-EQ",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:SP-AUTOCALL-EQ",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "HEDGES_AGAINST",
+      "note": "Principal-buffered structured note provides defined downside buffer vs equity.",
+      "source": "sku:SP-AUTOCALL-EQ",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:SP-AUTOCALL-EQ",
+      "target": "sku:PE-AI-GROWTH"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:HF-MULTISTRAT",
+      "target": "asset:Hedge Funds"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:HF-MULTISTRAT",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:HF-MULTISTRAT",
+      "target": "transfer:Alt-Transfer"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:HF-MULTISTRAT",
+      "target": "sku:PE-AI-GROWTH"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:HF-MULTISTRAT",
+      "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:PE-AI-GROWTH",
+      "target": "asset:Private Equity"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:PE-AI-GROWTH",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:PE-AI-GROWTH",
+      "target": "transfer:Alt-Transfer"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:PE-AI-GROWTH",
+      "target": "sku:HF-MULTISTRAT"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:PE-AI-GROWTH",
+      "target": "sku:SP-AUTOCALL-EQ"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:SYN-EQ-IPO-IOI",
+      "target": "asset:Equity Syndicates"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:SYN-EQ-IPO-IOI",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:SYN-EQ-IPO-IOI",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "OPEN_SYNDICATE_WINDOW",
+      "source": "sku:SYN-EQ-IPO-IOI",
+      "target": "deal:IPO-TECH-27A"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:SYN-EQ-IPO-IOI",
+      "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:SYN-FI-IG-IOI",
+      "target": "asset:Fixed Income Syndicates"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:SYN-FI-IG-IOI",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:SYN-FI-IG-IOI",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "OPEN_SYNDICATE_WINDOW",
+      "source": "sku:SYN-FI-IG-IOI",
+      "target": "deal:IG-CLOUD-27B"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:SYN-FI-IG-IOI",
+      "target": "sku:FX-SPOT-FWD"
+    }
+  ]
+}

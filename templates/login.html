@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — ApexWealth AI</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a30; --panel-alt: #182340; --border: #253359;
+      --text: #e8eefc; --muted: #93a4cc; --accent: #4f8cff; --danger: #ff6b6b;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--font); color: var(--text); min-height: 100vh;
+      background: radial-gradient(circle at top right, #162247 0%, var(--bg) 58%);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .card {
+      width: 100%; max-width: 420px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    p.sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0d1428; color: var(--text); font-size: 13px; margin-bottom: 14px;
+    }
+    button.primary {
+      width: 100%; padding: 10px; border-radius: 8px; border: none; cursor: pointer;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 13px;
+    }
+    button.primary:hover { background: #3d7bf0; }
+    .err {
+      background: rgba(255,107,107,0.14); border: 1px solid rgba(255,107,107,0.45);
+      color: #ffabab; padding: 9px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 14px;
+    }
+    .demo-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .demo-btn {
+      width: 100%; text-align: left; background: var(--panel-alt); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+      margin-top: 6px; cursor: pointer; font-size: 12px;
+    }
+    .demo-btn:hover { border-color: var(--accent); }
+    .demo-btn span { color: var(--muted); font-size: 11px; display: block; }
+    a.back { display: inline-block; margin-top: 14px; font-size: 12px; color: #9fc2ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>ApexWealth AI · Sign In</h1>
+    <p class="sub">Role-based access for Investors, Advisors, and Compliance.</p>
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    <form method="post" action="/login">
+      <input type="hidden" name="next" value="{{ next_url }}" />
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required placeholder="advisor@apexwealth.demo" />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required placeholder="••••••••" />
+      <button type="submit" class="primary">Sign In</button>
+    </form>
+
+    <div class="demo-box">
+      <div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;">Demo Accounts (Click to Fill)</div>
+      <button type="button" class="demo-btn" onclick="fill('investor@apexwealth.demo','investor123')">
+        Investor (Accredited) <span>investor@apexwealth.demo / investor123 → /</span>
+      </button>
+      <button type="button" class="demo-btn" onclick="fill('advisor@apexwealth.demo','advisor123')">
+        Wealth Advisor <span>advisor@apexwealth.demo / advisor123 → /advisor</span>
+      </button>
+      <button type="button" class="demo-btn" onclick="fill('compliance@apexwealth.demo','compliance123')">
+        Compliance Officer <span>compliance@apexwealth.demo / compliance123 → /advisor</span>
+      </button>
+    </div>
+
+    <a href="/" class="back">← Back to Investor Copilot</a>
+  </div>
+  <script>
+    function fill(email, pw) {
+      document.getElementById("email").value = email;
+      document.getElementById("password").value = pw;
+    }
+  </script>
+</body>
+</html>

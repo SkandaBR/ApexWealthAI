@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexWealth AI — Your Wealth Copilot</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a30; --panel-alt: #182340; --border: #253359;
+      --text: #e8eefc; --muted: #93a4cc; --accent: #4f8cff; --ok: #2ecc71;
+      --danger: #ff6b6b; --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--font); color: var(--text); min-height: 100vh;
+      background: radial-gradient(circle at top right, #162247 0%, var(--bg) 55%);
+      display: flex; flex-direction: column;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 24px; border-bottom: 1px solid var(--border);
+      background: rgba(11,16,32,0.92); position: sticky; top: 0; z-index: 10; flex-wrap: wrap;
+    }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    nav a, nav button {
+      text-decoration: none; color: var(--text); font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; background: var(--panel-alt);
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    nav a:hover, nav button:hover { border-color: var(--accent); }
+    nav a.primary-link { background: rgba(79,140,255,0.2); border-color: rgba(79,140,255,0.5); color: #b4d0ff; }
+    .tier-pill {
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: rgba(46,204,113,0.15); border: 1px solid rgba(46,204,113,0.45); color: #8af0b4;
+    }
+    main {
+      max-width: 920px; width: 100%; margin: 0 auto; padding: 24px;
+      display: flex; flex-direction: column; gap: 18px; flex: 1;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 13px; text-transform: uppercase;
+      letter-spacing: 0.6px; color: var(--muted);
+    }
+    .prompts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .prompts button {
+      background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+    }
+    .prompts button:hover { border-color: var(--accent); }
+    .chat-log {
+      height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      padding: 14px; border-radius: 12px; background: #0d1428; border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .msg {
+      padding: 10px 14px; border-radius: 12px; font-size: 13.5px; line-height: 1.55;
+      white-space: pre-wrap; max-width: 88%;
+    }
+    .msg.user { align-self: flex-end; background: rgba(79,140,255,0.18); border: 1px solid rgba(79,140,255,0.4); }
+    .msg.assistant { align-self: flex-start; background: var(--panel-alt); border: 1px solid var(--border); }
+    .msg.blocked { align-self: flex-start; background: rgba(255,107,107,0.14); border: 1px solid rgba(255,107,107,0.45); }
+    .composer { display: flex; gap: 8px; }
+    textarea {
+      flex: 1; resize: none; height: 54px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0d1428; color: var(--text); padding: 10px 12px; font-family: inherit; font-size: 13.5px;
+    }
+    button.send {
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 0 20px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    button.send:hover { background: #3d7bf0; }
+    button.send:disabled { opacity: 0.5; cursor: not-allowed; }
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .rec-card {
+      background: #0d1428; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .rec-card h3 { margin: 0 0 6px; font-size: 14px; }
+    .rec-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .ioi-btn {
+      margin-top: 10px; background: rgba(46,204,113,0.18); border: 1px solid rgba(46,204,113,0.45);
+      color: #9ff5c4; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .empty { font-size: 12.5px; color: var(--muted); }
+    .toast { margin-top: 10px; font-size: 12.5px; padding: 8px 12px; border-radius: 8px; display: none; }
+    .toast.ok { display: block; background: rgba(46,204,113,0.14); border: 1px solid rgba(46,204,113,0.4); color: #9ff5c4; }
+    .toast.err { display: block; background: rgba(255,107,107,0.14); border: 1px solid rgba(255,107,107,0.4); color: #ffabab; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>ApexWealth AI</h1>
+      <span>Simple, compliant wealth guidance tailored to your portfolio</span>
+    </div>
+    <nav>
+      {% if user %}
+        <span class="tier-pill">{{ user.full_name }} · {{ user.investor_tier.replace('_', ' ') }}</span>
+        {% if user.role in ['advisor', 'compliance', 'admin'] %}
+          <a href="/advisor" class="primary-link">Advisor Workbench</a>
+        {% endif %}
+        <form method="post" action="/logout" style="margin:0;">
+          <button type="submit">Sign Out</button>
+        </form>
+      {% else %}
+        <a href="/login" class="primary-link">Sign In</a>
+        <a href="/advisor">Advisor Workbench</a>
+      {% endif %}
+      <a href="/wiki">Docs</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Ask About Your Portfolio</h2>
+      <div class="prompts">
+        <button type="button" onclick="usePrompt('I have concentrated vesting RSUs and want safe diversification ideas.')">Diversify my RSUs</button>
+        <button type="button" onclick="usePrompt('I have idle cash and want an investment-grade corporate bond ladder.')">Corporate bond ladder</button>
+        <button type="button" onclick="usePrompt('Show me open new-issue IPO or bond offerings I am eligible for.')">Open offerings</button>
+        <button type="button" onclick="usePrompt('How do I transfer external investments without selling?')">Transfer accounts</button>
+      </div>
+      <div class="chat-log" id="chat-log">
+        <div class="msg assistant">Hi! Tell me about your goals, company stock (RSUs), cash sitting idle, or accounts you'd like to consolidate. I'll only show options you're eligible for, and your private numbers (SSN/account #) are automatically protected.</div>
+      </div>
+      <div class="composer">
+        <textarea id="chat-input" placeholder="Ask a question about diversification, bonds, transfers, or new offerings…"></textarea>
+        <button type="button" class="send" id="send-btn" onclick="sendMessage()">Send</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Suggested Next Steps</h2>
+      <div id="recs" class="rec-grid">
+        <div class="empty">Send a message above to see personalized ideas.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Open Offerings (Eligible for Your Account)</h2>
+      <div id="offerings" class="rec-grid">
+        <div class="empty">Loading eligible offerings…</div>
+      </div>
+      <div id="ioi-toast" class="toast"></div>
+    </section>
+  </main>
+
+  <script>
+    const chatHistory = [];
+    const verifiedTier = {{ (user.investor_tier if user else 'Retail') | tojson }};
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function usePrompt(text) {
+      document.getElementById("chat-input").value = text;
+      sendMessage();
+    }
+
+    function addMsg(role, text, blocked = false) {
+      const log = document.getElementById("chat-log");
+      const div = document.createElement("div");
+      div.className = `msg ${blocked ? "blocked" : role}`;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function renderRecs(recs) {
+      const el = document.getElementById("recs");
+      if (!recs.length) {
+        el.innerHTML = '<div class="empty">No additional suggestions right now.</div>';
+        return;
+      }
+      el.innerHTML = recs.map(r => `
+        <div class="rec-card">
+          <h3>${escapeHtml(r.name)}</h3>
+          <p>${escapeHtml(r.asset_class)} · ${r.is_transfer_eligible ? "Transfer eligible (" + escapeHtml(r.transfer_channel) + ")" : "New allocation"} · Typical fee ~${escapeHtml(r.typical_fee_bps ?? 0)} bps</p>
+        </div>
+      `).join("");
+    }
+
+    function renderOfferings(items) {
+      const el = document.getElementById("offerings");
+      if (!items.length) {
+        el.innerHTML = '<div class="empty">No open offerings available for your current account tier. Sign in as an Accredited investor to view eligible offerings.</div>';
+        return;
+      }
+      el.innerHTML = items.map(s => {
+        const w = s.active_syndicate_window;
+        const safeSku = escapeHtml(s.sku);
+        const safeDeal = escapeHtml(w.deal_code);
+        const minAmt = Number(w.min_ioi_usd || 0);
+        return `
+          <div class="rec-card">
+            <h3>${escapeHtml(s.name)}</h3>
+            <p>Deal ${safeDeal} · Minimum indication: $${minAmt.toLocaleString()} (non-binding)</p>
+            <button type="button" class="ioi-btn" data-sku="${safeSku}" data-deal="${safeDeal}" data-amt="${minAmt}" onclick="expressInterest(this.dataset.sku, this.dataset.deal, Number(this.dataset.amt))">Express Interest (IOI)</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function expressInterest(sku, dealCode, amountUsd) {
+      const toast = document.getElementById("ioi-toast");
+      const res = await fetch("/api/ioi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sku, deal_code: dealCode, investor_tier: verifiedTier, amount_usd: amountUsd })
+      });
+      const data = await res.json();
+      toast.className = res.ok ? "toast ok" : "toast err";
+      toast.textContent = res.ok ? data.message : (data.error || "Could not submit interest.");
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("chat-input");
+      const btn = document.getElementById("send-btn");
+      const text = input.value.trim();
+      if (!text) return;
+      addMsg("user", text);
+      input.value = "";
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, chat_history: chatHistory.slice(-6) })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          addMsg("assistant", data.error || "Request failed.", true);
+          return;
+        }
+        if (!data.blocked) {
+          chatHistory.push({ role: "user", content: text });
+          chatHistory.push({ role: "assistant", content: data.final_response || "" });
+        }
+        addMsg("assistant", data.final_response, data.blocked);
+        renderRecs(data.recommendations || []);
+        renderOfferings(data.active_syndicates || []);
+      } catch (err) {
+        addMsg("assistant", `Error: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("chat-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+    });
+
+    fetch(`/api/syndicates?tier=${encodeURIComponent(verifiedTier)}`)
+      .then(r => r.json())
+      .then(d => renderOfferings(d.syndicates || []));
+  </script>
+</body>
+</html>

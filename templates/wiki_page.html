@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page.title }} — ApexWealth AI Wiki</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a30; --panel-alt: #182340; --border: #253359;
+      --text: #e8eefc; --muted: #93a4cc; --accent: #4f8cff; --ok: #2ecc71; --warn: #f5b041; --danger: #ff6b6b;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); background: radial-gradient(circle at top right, #162247 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 24px; border-bottom: 1px solid var(--border); background: rgba(11,16,32,0.92); position: sticky; top: 0; z-index: 10; }
+    .brand h1 { margin: 0; font-size: 16px; }
+    .brand span { font-size: 11px; color: #7ef0ae; font-family: monospace; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--text); font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--panel-alt); border: 1px solid var(--border); }
+    nav a:hover, nav a.active { border-color: var(--accent); background: rgba(79,140,255,0.18); }
+    main { max-width: 980px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card h2.label { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+    .arch-svg { width: 100%; height: auto; display: block; }
+    .box { fill: #0d1428; stroke-width: 1.5; }
+    .box.accent { stroke: var(--accent); } .box.ok { stroke: var(--ok); } .box.warn { stroke: var(--warn); } .box.danger { stroke: var(--danger); }
+    .arrow { stroke: var(--muted); stroke-width: 2; }
+    .svg-title { fill: var(--text); font-size: 12.5px; font-weight: 700; text-anchor: middle; }
+    .svg-title-sm { fill: var(--text); font-size: 11px; font-weight: 700; text-anchor: middle; }
+    .svg-sub { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+    .svg-sub-sm { fill: var(--muted); font-size: 9.5px; text-anchor: middle; }
+
+    .prose h1 { margin-top: 0; font-size: 22px; }
+    .prose h2 { margin-top: 20px; font-size: 16px; color: #b4d0ff; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .prose h3 { margin-top: 16px; font-size: 14px; }
+    .prose p, .prose li { font-size: 13.5px; line-height: 1.6; color: #d9e3fb; }
+    .prose ul, .prose ol { padding-left: 20px; }
+    .prose code { background: #0d1428; border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: 12px; color: #8be9fd; }
+    .wiki-link { color: #7db0ff; text-decoration: none; border-bottom: 1px dotted rgba(125,176,255,0.5); }
+    .wiki-link:hover { color: #ffffff; border-bottom-color: #ffffff; }
+    .code-block { background: #0d1428; border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; margin: 12px 0; }
+    .code-lang { font-size: 10px; text-transform: uppercase; color: var(--muted); padding: 6px 12px 0; }
+    .code-block pre { margin: 0; padding: 12px; font-size: 12px; line-height: 1.5; }
+    .code-block code { border: none; padding: 0; background: none; color: #c9d7f8; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #0d1428; color: #b4d0ff; }
+    .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .pager a { text-decoration: none; color: var(--text); font-size: 12.5px; font-weight: 600; padding: 10px 14px; border-radius: 10px; background: var(--panel-alt); border: 1px solid var(--border); }
+    .pager a:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>{{ page.title }}</h1>
+      <span>Source: {{ page.file }} ↔ /wiki/{{ page.slug }}</span>
+    </div>
+    <nav>
+      <a href="/">← Copilot</a>
+      <a href="/wiki">Hub</a>
+      {% for p in page.all_pages %}
+        <a href="/wiki/{{ p.slug }}" class="{{ 'active' if p.slug == page.slug else '' }}">{{ p.file.replace('.md','') }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+
+  <main>
+    {% if page.diagram_svg %}
+    <section class="card">
+      <h2 class="label">Visual Architecture</h2>
+      {{ page.diagram_svg | safe }}
+    </section>
+    {% endif %}
+
+    <article class="card prose">
+      {{ page.html | safe }}
+    </article>
+
+    <div class="pager">
+      <div>
+        {% if page.prev_page %}
+          <a href="/wiki/{{ page.prev_page.slug }}">← {{ page.prev_page.title }}</a>
+        {% endif %}
+      </div>
+      <div>
+        {% if page.next_page %}
+          <a href="/wiki/{{ page.next_page.slug }}">{{ page.next_page.title }} →</a>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+</body>
+</html>

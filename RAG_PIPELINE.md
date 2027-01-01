@@ -1,0 +1,29 @@
+# RAG_PIPELINE.md
+**References:** [VISION.md](./VISION.md) | [TECH_STACK.md](./TECH_STACK.md) | [REQUIREMENTS.md](./REQUIREMENTS.md) | [PLAN.md](./PLAN.md) | [RENDER.md](./RENDER.md)
+
+## Purpose
+Ground all HNW investor conversations in a verifiable multi-asset knowledge base using a lightweight **GraphRAG (GraphDB + Semantic Retrieval)** pipeline so the chatbot cites exact product rules, tax/liquidity mechanics, transfer workflows, and active syndicate terms without hallucinating.
+
+## Architecture (Render 512 MB RAM Safe)
+1. **GraphDB Layer (`services/graph_kb.py`):**
+   * Use **NetworkX (`nx.DiGraph`)** serialized to `data/wealth_graph.json` (zero external DB daemon needed; <15 MB RAM footprint).
+   * **Nodes:** `AssetClass` (all 12 shelf items), `InvestorTier` (`Retail`, `Accredited`, `Qualified_Purchaser`), `LifeTrigger` (`IPO_Lockup_Expiry`, `RSU_Vest`, `Concentrated_Stock`, `Idle_Cash`, `External_PE_HF_Holdings`), `ProductSKU`, and `SyndicateDeal`.
+   * **Edges:** `ELIGIBLE_FOR`, `HEDGES_AGAINST`, `COMMONLY_BUNDLED_WITH`, `TRANSFERABLE_VIA` (ACATS / LP Assignment), and `OPEN_SYNDICATE_WINDOW`.
+2. **Hybrid Retrieval (`services/rag_retriever.py`):**
+   * **Step 1 (Entity & Intent Anchor):** Take `JEV` extracted entities (`Noul` triggers, `Choice` investor tier) + user query.
+   * **Step 2 (2-Hop Graph Traversal):** Traverse `wealth_graph.json` from matched `LifeTrigger` and `InvestorTier` nodes to retrieve eligible `ProductSKU`s, `HEDGES_AGAINST` pairs, and `TRANSFERABLE_VIA` paths.
+   * **Step 3 (Vector/Lexical Grounding):** Rank retrieved knowledge chunks (term sheets, SEC/FINRA risk disclosures, `HKMA regulation.pdf` SA-2 outsourcing sections, PE/Hedge Fund transfer steps, syndicate IOI terms) using **BM25 + Reciprocal Rank Fusion (RRF)** paired with OpenRouter embeddings (`openai/text-embedding-3-small`) or TF-IDF fallback in `MOCK_MODE`.
+   * **Step 4 (Multi-Turn Memory & Verification):** Augments follow-up queries with recent `chat_history` turns, verifies `[Source: ...]` citations in `guardrail_out` (`verify_citations`), and routes specialist sub-agents (`regulatory_compliance`, `tax_rsu_analyst`, `transfer_ops`, `syndicate_desk`) exposed via A2A (`/.well-known/agent.json`, `/a2a/tasks`).
+3. **LangGraph Integration (`agent/graph.py`):**
+   * Insert `kb_retriever` node between `jev_extractor` and `mkt_bskt_anlys_recommender` so both `mkt_bskt_anlys_recommender` and `advisory_chatbot` receive grounded `retrieved_context` with `[Source: SKU/DocID]` citations.
+
+## Proactive Conversation Triggers (Engage & Grounded Exploration)
+Instruct `advisory_chatbot` (`gpt-5o-mini`) to detect curiosity or portfolio gaps and proactively invite grounded exploration using knowledge-base prompts such as:
+* **Liquidity / RSU Trigger:** *"Would you like to walk through how an OTC zero-cost collar or listed options overlay compares against a 10b5-1 diversification schedule in our product desk notes?"*
+* **Off-Platform Alternatives Trigger:** *"We support in-kind Hedge Fund transfers and secondary/custodial Private Equity LP transfers—want to check eligibility and transfer timelines for your existing funds?"*
+* **Yield / Primary Market Trigger:** *"There is an active Fixed Income / Equity Syndicate window open for Qualified Purchasers—would you like me to pull the indicative terms and minimum allocation rules from our syndicate desk?"*
+* **Cross-Asset Hedging Trigger:** *"If you hold international equity or multi-currency exposure, I can pull our Forex forward hedging and Structured Note downside-protection specs to compare."*
+
+## Guardrails & Evals (`evals/run_evals.py`)
+* **Strict Grounding:** Every product term, minimum investment, lockup period, or syndicate window quoted by `advisory_chatbot` must trace back to a retrieved GraphDB node or KB chunk.
+* **Fallback Rule:** If a query falls outside `data/wealth_graph.json`, explicitly state that desk terms are unavailable and offer to connect a licensed advisor.

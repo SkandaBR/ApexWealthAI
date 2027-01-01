@@ -1,0 +1,113 @@
+"""Lightweight PDF regulatory ingestion for HKMA SA-2 Outsourcing into GraphRAG."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DEFAULT_PDF_PATH = Path(__file__).resolve().parent.parent / "HKMA regulation.pdf"
+DEFAULT_CHUNKS_PATH = DEFAULT_DATA_DIR / "regulatory_chunks.json"
+
+SECTION_HEADING_RE = re.compile(r"^(\d+\.\d+)\s+([A-Z][^\n]{2,80})$")
+
+
+def _clean_text(text: str) -> str:
+    text = text.replace("\ufffd", " ").replace("\u00a0", " ")
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def extract_pdf_chunks(
+    pdf_path: Path | None = None,
+    doc_prefix: str = "HKMA-SA-2",
+    output_path: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Extract section-aware regulatory chunks with page citations from a PDF."""
+    source = pdf_path or DEFAULT_PDF_PATH
+    if not source.exists():
+        raise FileNotFoundError(f"Regulatory PDF not found: {source}")
+
+    from pypdf import PdfReader
+
+    reader = PdfReader(str(source))
+    chunks: list[dict[str, Any]] = []
+    current_section = "overview"
+    current_title = "HKMA SA-2 Outsourcing Overview"
+    current_page = 1
+    buffer: list[str] = []
+
+    def _flush() -> None:
+        raw = _clean_text("\n".join(buffer))
+        if not raw or len(raw) < 40:
+            return
+        doc_id = f"{doc_prefix}/{current_section}"
+        chunks.append(
+            {
+                "doc_id": doc_id,
+                "section_id": current_section,
+                "title": current_title,
+                "page": current_page,
+                "source_file": source.name,
+                "citation": f"[Source: {doc_id} (p.{current_page})]",
+                "text": raw,
+            }
+        )
+
+    for page_idx, page in enumerate(reader.pages, start=1):
+        extracted = _clean_text(page.extract_text() or "")
+        for line in extracted.splitlines():
+            s = line.strip()
+            # Skip repetitive manual running headers/footers
+            if s.startswith("Supervisory Policy Manual") or s.startswith("SA-2 Outsourcing V.1"):
+                continue
+            if re.fullmatch(r"\d{1,3}", s):
+                continue
+
+            match = SECTION_HEADING_RE.match(s)
+            if match:
+                sec_id, title = match.group(1), match.group(2).strip()
+                # Ignore table-of-contents lines before section body starts on page 2
+                if page_idx == 1 and sec_id in {"1.1", "1.2", "1.3", "2.1", "2.2", "2.3"}:
+                    buffer.append(s)
+                    continue
+                if page_idx == 2 and sec_id in {"2.4", "2.5", "2.6", "2.7", "2.8", "2.9"}:
+                    buffer.append(s)
+                    continue
+                _flush()
+                buffer = []
+                current_section = sec_id
+                current_title = title
+                current_page = page_idx
+                continue
+
+            buffer.append(s)
+
+    _flush()
+
+    out_file = output_path or DEFAULT_CHUNKS_PATH
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps(chunks, indent=2), encoding="utf-8")
+    return chunks
+
+
+def load_regulatory_chunks(
+    chunks_path: Path | None = None,
+    pdf_path: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Load regulatory chunks from JSON, auto-ingesting the PDF if missing."""
+    path = chunks_path or DEFAULT_CHUNKS_PATH
+    if not path.exists():
+        source = pdf_path or DEFAULT_PDF_PATH
+        if source.exists():
+            return extract_pdf_chunks(pdf_path=source, output_path=path)
+        return []
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    result = extract_pdf_chunks()
+    print(f"Extracted {len(result)} HKMA SA-2 chunks -> {DEFAULT_CHUNKS_PATH}")

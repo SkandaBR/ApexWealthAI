@@ -1,0 +1,119 @@
+[
+  {
+    "doc_id": "HKMA-SA-2/overview",
+    "section_id": "overview",
+    "title": "HKMA SA-2 Outsourcing Overview",
+    "page": 1,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/overview (p.1)]",
+    "text": "This module should be read in conjunction with the Introduction and with the\nGlossary, which contains an explanation of abbreviations and other terms used in\nthis Manual. If reading on-line, click on blue underlined headings to activate\nhyperlinks to the relevant module.\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nPurpose\nTo set out the HKMA\u2019s supervisory approach to outsourcing and the major\npoints which the HKMA recommends AIs to address when outsourcing\ntheir activities\nClassification\nA non-statutory guideline issued by the MA as a guidance note\nPrevious guidelines superseded\nGuideline No. 3.8 \"Outsourcing of Data Processing Operations\" dated\n03.07.96; Circular \u201cOutsourcing\u201d dated 08.12.98\nApplication\nTo all AIs\nStructure\n1. Introduction\n1.1 Background\n1.2 Legal obligations under the Seventh Schedule\n1.3 Supervisory approach\n2. Major supervisory concerns\n2.1 Accountability\n2.2 Risk assessment\n2.3 Ability of service providers\n2.4 Outsourcing agreement\n2.5 Customer data confidentiality\n2.6 Control over outsourced activities\n2.7 Contingency planning\n2.8 Access to outsourced data\n2.9 Additional concerns in relation to overseas outsourcing\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\n1. Introduction"
+  },
+  {
+    "doc_id": "HKMA-SA-2/1.1",
+    "section_id": "1.1",
+    "title": "Background",
+    "page": 2,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/1.1 (p.2)]",
+    "text": "1.1.1 The term \u201coutsourcing\u201d used in this module refers to an\narrangement under which another party (i.e. the service\nprovider) undertakes to provide to an AI a service previously\ncarried out by the AI itself or a new service to be launched\nby the AI. Outsourcing can be to a service provider in Hong\nKong or overseas and the service provider may be a unit of\nthe same AI (e.g. head office or an overseas branch), an\naffiliated company of the AI\u2019s group or an independent third\nparty.\n1.1.2 With globalisation and technological advancement,\noutsourcing has become increasingly common both\ninternationally and in Hong Kong. Typical functions\noutsourced by AIs in Hong Kong include data processing,\ncustomer-related services (e.g., call centres) and back\noffice-related activities.\n1.1.3 AIs choose to outsource their functions or activities for\nvarious reasons. These include:\n\u2022 saving costs or exploiting economies of scale;\n\u2022 allowing AIs to concentrate on their core business;\n\u2022 making use of specialised expertise available to the\nservice provider, e.g. the latest technology; or\n\u2022 centralising such services at the head office or\nanother branch to improve services and to improve\ncontrols and risk management."
+  },
+  {
+    "doc_id": "HKMA-SA-2/1.2",
+    "section_id": "1.2",
+    "title": "Legal obligations under the Seventh Schedule",
+    "page": 3,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/1.2 (p.3)]",
+    "text": "1.2.1 AIs should be aware of their legal obligations to meet the\nminimum authorization criteria stipulated under the Seventh\nSchedule to the Banking Ordinance in relation to their\noutsourcing plans.\n1.2.2 Specifically, para. 10 of the Seventh Schedule requires AIs\nto have adequate accounting systems and systems of\ncontrol and para. 12 requires them to conduct their business\nwith integrity, competence and in a manner not detrimental\nto the interest of depositors and potential depositors. AIs\nshould not enter into, or continue, any outsourcing\narrangements if this may result in their internal control\nsystems or business conduct being compromised or\nweakened after the activity has been outsourced."
+  },
+  {
+    "doc_id": "HKMA-SA-2/1.3",
+    "section_id": "1.3",
+    "title": "Supervisory approach",
+    "page": 3,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/1.3 (p.3)]",
+    "text": "1.3.1 As outsourcing can bring significant benefits to AIs and their\ncustomers, the HKMA will not stand in the way of AIs using\noutsourcing arrangements to achieve their business\nobjectives, provided that such arrangements are well-\nstructured and properly managed and the interests of\ncustomers will not be compromised.\n1.3.2 As outsourcing arrangements differ from case to case, AIs\nwhich intend to begin outsourcing in respect of a banking-\nrelated business area (including back office activities) or to\nmake changes to or amend the scope of their outsourcing of\nsuch areas should discuss their plans with the HKMA in\nadvance and satisfy the HKMA that all the major issues set\nout in section 2 below are properly addressed before they\nimplement the plans. If in doubt as to whether an activity\nwould fall within the scope of discussion with the HKMA, AIs\nshould seek advice from the HKMA.\n1.3.3 For outsourcing to overseas jurisdictions, the HKMA may\nalso communicate directly with the AI's home or host\nregulators, as the case may be, to seek confirmation on\nvarious matters.\n1.3.4 Once AIs implement an outsourcing plan, the HKMA\nexpects them to continue to review the effectiveness and\nadequacy of their controls in monitoring the performance of\nthe service provider and managing the risks associated with\nthe outsourced activity.\n1.3.5 Where there are deficiencies identified in any outsourcing\narrangements, AIs should take appropriate action to rectify\nthem, failing which the HKMA reserves the right, in extreme\ncases, to require the AI to take steps to make alternative\narrangements for the outsourced activity.\n1.3.6 The HKMA will, in the course of its on-site examinations, off-\nsite reviews or prudential interviews with AIs, establish\nwhether they have adequately addressed the concerns\nmentioned in section 2 below and rectified deficiencies.\n2. Major supervisory concerns"
+  },
+  {
+    "doc_id": "HKMA-SA-2/2.1",
+    "section_id": "2.1",
+    "title": "Accountability",
+    "page": 4,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/2.1 (p.4)]",
+    "text": "2.1.1 In any outsourcing arrangement, the Board of Directors and\nmanagement of AIs should retain ultimate accountability for\nthe outsourced activity. Outsourcing can only allow them to\ntransfer their day-to-day managerial responsibility, but not\naccountability, for an activity or a function to a service\nprovider. AIs should therefore continue to retain ultimate\ncontrol of the outsourced activity."
+  },
+  {
+    "doc_id": "HKMA-SA-2/2.2",
+    "section_id": "2.2",
+    "title": "Risk assessment",
+    "page": 4,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/2.2 (p.4)]",
+    "text": "2.2.1 The Board of Directors and management of AIs should\nensure that the proposed outsourcing arrangement has\nbeen subject to a comprehensive risk assessment (in\nrespect of operational, legal and reputation risks) and that\nall the risks identified have been adequately addressed\nbefore launch. Specifically, the risk assessment should\ncover inter alia the following:\n\u2022 the importance and criticality of the services to be\noutsourced;\n\u2022 reasons for the outsourcing (e.g. cost and benefit\nanalysis); and\n\u2022 the impact on AIs' risk profile (in respect of\noperational, legal and reputation risks) of the\noutsourcing.\n2.2.2 After AIs implement an outsourcing plan, they should\nregularly re-perform this assessment."
+  },
+  {
+    "doc_id": "HKMA-SA-2/2.3",
+    "section_id": "2.3",
+    "title": "Ability of service providers",
+    "page": 5,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/2.3 (p.5)]",
+    "text": "2.3.1 Before selecting a service provider AIs should perform\nappropriate due diligence. In assessing a provider, apart\nfrom the cost factor and quality of services AIs should take\ninto account the provider\u2019s financial soundness, reputation,\nmanagerial skills, technical capabilities, operational\ncapability and capacity, compatibility with the AI's corporate\nculture and future development strategies, familiarity with\nthe banking industry and capacity to keep pace with\ninnovation in the market.\n2.3.2 AIs should have controls in place (e.g. comparison with\ntarget service level) to monitor the performance of service\nproviders on a continuous basis."
+  },
+  {
+    "doc_id": "HKMA-SA-2/2.4",
+    "section_id": "2.4",
+    "title": "Outsourcing agreement",
+    "page": 5,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/2.4 (p.5)]",
+    "text": "2.4.1 The type and level of services to be provided and the\ncontractual liabilities and obligations of the service provider\nshould be clearly set out in a service agreement between\nAIs and their service provider.\n2.4.2 AIs should regularly (e.g. annually) review their outsourcing\nagreements. They should assess whether the agreements\nshould be renegotiated and renewed to bring them in line\nwith current market standards and to cope with changes in\ntheir business strategies.\n2.4.3 Where the service provider is a wholly-owned subsidiary of\nan AI or the head office or another branch of a foreign AI, a\nmemorandum of understanding may be acceptable."
+  },
+  {
+    "doc_id": "HKMA-SA-2/2.5",
+    "section_id": "2.5",
+    "title": "Customer data confidentiality",
+    "page": 5,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/2.5 (p.5)]",
+    "text": "2.5.1 AIs should ensure that the proposed outsourcing\narrangement complies with relevant statutory requirements\n(e.g. the Personal Data (Privacy) Ordinance - PDPO) and\ncommon law customer confidentiality1. This will generally\ninvolve seeking legal advice.\n2.5.2 AIs should have controls in place to ensure that the\nrequirements of customer data confidentiality are observed\nand proper safeguards are established to protect the\nintegrity and confidentiality of customer information. Typical\nsafeguards include, among other things:\n\u2022 undertakings by the service provider that the\ncompany and its staff will abide by confidentiality\nrules, including taking account of the data protection\nprinciples set out in PDPO;\n\u2022 AIs' contractual rights to take action against the\nservice provider in the event of a breach of\nconfidentiality;\n\u2022 segregation or compartmentalisation of AIs' customer\ndata from those of the service provider and its other\nclients; and\n\u2022 access rights to AIs' data delegated to authorized\nemployees of the service provider on a need basis.\n2.5.3 AIs should notify their customers in general terms of the\npossibility that their data may be outsourced. They should\nalso give specific notice to customers of significant\noutsourcing initiatives, particularly where the outsourcing is\nto an overseas jurisdiction.\n2.5.4 In the event of a termination of outsourcing agreement, for\nwhatever reason, AIs should ensure that all customer data\nis either retrieved from the service provider or destroyed."
+  },
+  {
+    "doc_id": "HKMA-SA-2/2.6",
+    "section_id": "2.6",
+    "title": "Control over outsourced activities",
+    "page": 6,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/2.6 (p.6)]",
+    "text": "1 In addition to restrictions under the PDPO, AIs in Hong Kong are subject to a common law duty of\nconfidentiality to their customers. No distinction is made between individual or corporate customers, while\nthe PDPO only protects the data of individuals. The general principle under common law is that AIs\nshould keep customer data confidential and not divulge such information to any person without the\ncustomer\u2019s consent.\n2.6.1 In any outsourcing arrangement, AIs should ensure that\nthey have effective procedures for monitoring the\nperformance of, and managing the relationship with, the\nservice provider and the risks associated with the\noutsourced activity.\n2.6.2 Such monitoring should cover, inter alia:\n\u2022 contract performance;\n\u2022 material problems encountered by the service\nprovider;\n\u2022 regular review of the service provider\u2019s financial\ncondition and risk profile; and\n\u2022 the service provider\u2019s contingency plan, the results of\ntesting thereof and the scope for improving it.\n2.6.3 Responsibility for monitoring the service provider and the\noutsourced activity should be assigned to staff with\nappropriate expertise.\n2.6.4 AIs should establish reporting procedures which can\npromptly escalate problems relating to the outsourced\nactivity to the attention of the management of the AI and\ntheir service providers.\n2.6.5 The control procedures over the outsourcing arrangement\nshould be subject to regular reviews by the Internal Audit."
+  },
+  {
+    "doc_id": "HKMA-SA-2/2.7",
+    "section_id": "2.7",
+    "title": "Contingency planning",
+    "page": 7,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/2.7 (p.7)]",
+    "text": "2.7.1 Contingency plans should be maintained and regularly\ntested by AIs and their service providers to ensure business\ncontinuity, e.g. in the event of a breakdown in the systems\nof the service provider or telecommunication problems with\nthe host country.\n2.7.2 Contingency arrangements in respect of daily operational\nand systems problems would normally be covered in the\nservice provider\u2019s own contingency plan. AIs should ensure\nthat they have an adequate understanding of their service\nprovider\u2019s contingency plan and consider the implications\nfor their own contingency planning in the event that an\noutsourced service is interrupted due to failure of the\nservice provider\u2019s system.\n2.7.3 In establishing a viable contingency plan, AIs should\nconsider, among other things, the availability of alternative\nservice providers or the possibility of bringing the\noutsourced activity back in-house in an emergency, and the\ncosts, time and resources that would be involved."
+  },
+  {
+    "doc_id": "HKMA-SA-2/2.8",
+    "section_id": "2.8",
+    "title": "Access to outsourced data",
+    "page": 8,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/2.8 (p.8)]",
+    "text": "2.8.1 AIs should ensure that appropriate up-to-date records are\nmaintained in their premises and kept available for\ninspection by the HKMA in accordance with \u00a7\u00a755 and 56 of\nthe Banking Ordinance and that data retrieved from the\nservice providers are accurate and available in Hong Kong\non a timely basis.\n2.8.2 Access to data by the HKMA\u2019s examiners and the AI\u2019s\ninternal and external auditors should not be impeded by the\noutsourcing. AIs should ensure that the outsourcing\nagreement with the service provider contains a clause which\nallows for supervisory inspection or review of the operations\nand controls of the service provider as they relate to the\noutsourced activity."
+  },
+  {
+    "doc_id": "HKMA-SA-2/2.9",
+    "section_id": "2.9",
+    "title": "Additional concerns in relation to overseas outsourcing",
+    "page": 8,
+    "source_file": "HKMA regulation.pdf",
+    "citation": "[Source: HKMA-SA-2/2.9 (p.8)]",
+    "text": "2.9.1 In addition to the issues mentioned from subsections 2.1 to\n2.8 above, there are further concerns that need to be\naddressed in relation to overseas outsourcing:\n\u2022 implications of the overseas outsourcing for AIs' risk\nprofile - AIs should understand the risks arising from\noverseas outsourcing, taking into account relevant\naspects of an overseas country (e.g. legal system,\nregulatory regime, sophistication of technology,\ninfrastructure);\n\u2022 right of access to customers\u2019 data by overseas\nauthorities such as the police and tax authorities -\nAIs should generally obtain a legal opinion from an\ninternational or other reputable legal firm in the\nrelevant jurisdiction on this matter. This will enable\nthem to be informed of the extent and the authorities\nto which they are legally bound to provide\ninformation. Right of access by such parties may be\nunavoidable due to compulsion of law. AIs should\ntherefore conduct a risk assessment to evaluate the\nextent and possibility of such access taking place.\nAIs should notify the HKMA if overseas authorities\nseek access to their customers\u2019 data. If such access\nseems unwarranted the HKMA reserves the right to\nrequire the AI to take steps to make alternative\narrangements for the outsourced activity;\n\u2022 notification to customers - AIs should generally notify\ntheir customers of the country in which the service\nprovider is located (and of any subsequent changes)\nand the right of access, if any, available to the\noverseas authorities;\n\u2022 right of access to customers\u2019 data for examination by\nthe HKMA after outsourcing - AIs should not\noutsource to a jurisdiction which is inadequately\nregulated or which has secrecy laws that may\nhamper access to data by the HKMA or AIs' external\nauditors. They should ensure that the HKMA has\nright of access to data. Such right of access should\nbe confirmed in writing by both AIs and their home or\nhost authorities, as the case may be;\n\u2022 \u00a733 of the PDPO in respect of transfer of personal\ndata outside Hong Kong \u2013 although \u00a733 has not yet\ncome into operation, AIs are advised to take account\nof the provisions therein and the potential impact on\ntheir plans in respect of overseas outsourcing; and\n\u2022 governing law of the outsourcing agreement - the\nagreement should preferably be governed by Hong\nKong law.\n2.9.2 In case of a locally incorporated AI, a principal concern is\nthe ability of the HKMA to exercise its legal powers under\nthe Banking Ordinance effectively if there is limited\ncooperation by the service provider. Accordingly, where a\nlocal AI is planning to outsource, for example, a major part\nof its data processing function to outside Hong Kong, the\nHKMA will expect the AI to have a robust back-up system\nand contingency plan in an acceptable jurisdiction. The\nback-up system should be properly documented and\nregularly tested (see also subsection 2.7 above). It may be\nappropriate for an independent opinion on its effectiveness\nto be sought.\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nContents Glossary Home Introduction"
+  }
+]
