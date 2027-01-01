@@ -1,10 +1,12 @@
 # REQUIREMENTS.md
 **References:** [VISION.md](./VISION.md) | [TECH_STACK.md](./TECH_STACK.md) | [PLAN.md](./PLAN.md) | [RAG_PIPELINE.md](./RAG_PIPELINE.md)
 
-## 1. Multi-Asset Product Shelf (`data/catalog.json`)
-* **Public Markets:** Equities, Mutual Funds, ETFs, Fixed Income, Forex
+## 1. Multi-Asset Product Shelf (`data/catalog.json` — 19 Categories)
+* **Public Markets & Cash:** Equities, Mutual Funds, ETFs, Fixed Income, Forex, Cash Management (`CASH-TBILL-MMF`)
 * **Derivatives & Structured:** Listed Options, OTC Derivatives, Structured Products
-* **Alternatives & Transfers:** Hedge Funds (New & Transfer), Private Equity (New & Transfer)
+* **Alternatives & Transfers:** Hedge Funds, Private Equity, Private Credit (`PC-DIRECT-LEND`), Venture Capital (`VC-TECH-LATE`) — New & Alt-Transfer
+* **Real Assets & Digital:** Real Estate / REITs (`RE-CORE-REIT`), Commodities (`CMD-GOLD-ETF`), Digital Assets (`DIG-BTC-ETF`)
+* **Tax & Estate:** Tax-Advantaged Wrappers (`TAX-DAF-ROTH`)
 * **Primary Markets:** Equity Syndicates (IOI), Fixed Income Syndicates (IOI)
 * *Metadata per product:* `sku`, `asset_class`, `min_investor_tier` (`Retail`, `Accredited`, `Qualified_Purchaser`), `is_transfer_eligible`, `active_syndicate_window`.
 

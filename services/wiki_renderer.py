@@ -14,7 +14,7 @@ WIKI_PAGES: list[dict[str, str]] = [
     {
         "slug": "vision",
         "file": "VISION.md",
-        "title": "Vision & 12-Asset Shelf",
+        "title": "Vision & 19-Asset Shelf",
         "summary": "HNW engineer wealth goals, product shelf, and core AI pillars.",
         "group": "Strategy",
     },
@@ -40,6 +40,13 @@ WIKI_PAGES: list[dict[str, str]] = [
         "group": "AI & Data",
     },
     {
+        "slug": "a2a",
+        "file": "A2A.md",
+        "title": "A2A Protocol & Specialists",
+        "summary": "a2a/0.2 AgentCard, 4 specialist sub-agents, task lifecycle & escalation.",
+        "group": "AI & Data",
+    },
+    {
         "slug": "plan",
         "file": "PLAN.md",
         "title": "Build Plan (Phases 1–4)",
@@ -59,6 +66,13 @@ WIKI_PAGES: list[dict[str, str]] = [
         "title": "Wiki ↔ Markdown Map",
         "summary": "Single-source-of-truth cross-link map for humans and agents.",
         "group": "Navigation",
+    },
+    {
+        "slug": "highlights",
+        "file": "HIGHLIGHTS.md",
+        "title": "Project Highlights",
+        "summary": "Key capabilities, architecture takeaways, and resume/LinkedIn highlights.",
+        "group": "Strategy",
     },
 ]
 
@@ -169,6 +183,27 @@ PAGE_DIAGRAMS: dict[str, str] = {
       <text x="682" y="50" class="svg-title">Citations</text>
       <text x="682" y="70" class="svg-sub">[Source: SKU]</text>
       <text x="682" y="86" class="svg-sub-sm">or Fallback</text>
+    </svg>""",
+    "a2a": """
+    <svg viewBox="0 0 760 115" class="arch-svg" role="img" aria-label="A2A Protocol and Specialist Routing">
+      <rect x="10" y="22" width="150" height="70" rx="10" class="box accent"/>
+      <text x="85" y="50" class="svg-title">External Agent</text>
+      <text x="85" y="70" class="svg-sub">agent.json · /a2a/tasks</text>
+
+      <line x1="160" y1="57" x2="190" y2="57" class="arrow"/>
+      <rect x="190" y="22" width="170" height="70" rx="10" class="box ok"/>
+      <text x="275" y="50" class="svg-title">route_specialists()</text>
+      <text x="275" y="70" class="svg-sub">4 Sub-Agents In-Process</text>
+
+      <line x1="360" y1="57" x2="390" y2="57" class="arrow"/>
+      <rect x="390" y="22" width="170" height="70" rx="10" class="box warn"/>
+      <text x="475" y="50" class="svg-title">SQLite a2a_tasks</text>
+      <text x="475" y="70" class="svg-sub">Artifacts + Guardrails</text>
+
+      <line x1="560" y1="57" x2="590" y2="57" class="arrow"/>
+      <rect x="590" y="22" width="160" height="70" rx="10" class="box danger"/>
+      <text x="670" y="50" class="svg-title">Task State</text>
+      <text x="670" y="70" class="svg-sub">done · escalate · failed</text>
     </svg>""",
     "plan": """
     <svg viewBox="0 0 760 110" class="arch-svg" role="img" aria-label="4-Phase Build Sequence">

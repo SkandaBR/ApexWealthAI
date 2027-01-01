@@ -1,5 +1,5 @@
 # WIKI.md
-**References:** [VISION.md](./VISION.md) | [TECH_STACK.md](./TECH_STACK.md) | [REQUIREMENTS.md](./REQUIREMENTS.md) | [RAG_PIPELINE.md](./RAG_PIPELINE.md) | [PLAN.md](./PLAN.md) | [RENDER.md](./RENDER.md)
+**References:** [VISION.md](./VISION.md) | [TECH_STACK.md](./TECH_STACK.md) | [REQUIREMENTS.md](./REQUIREMENTS.md) | [RAG_PIPELINE.md](./RAG_PIPELINE.md) | [A2A.md](./A2A.md) | [PLAN.md](./PLAN.md) | [RENDER.md](./RENDER.md)
 
 Single-source-of-truth map linking repository `.md` specs ↔ lightweight Flask wiki pages (`/wiki/<slug>`). Edit the `.md` file; the wiki updates automatically.
 
@@ -10,6 +10,7 @@ Single-source-of-truth map linking repository `.md` specs ↔ lightweight Flask 
 | [TECH_STACK.md](./TECH_STACK.md) | `/wiki/tech-stack` | Runtime, OpenRouter, LangGraph, NetworkX, SQLite |
 | [REQUIREMENTS.md](./REQUIREMENTS.md) | `/wiki/requirements` | 6-node graph, suitability gates, evals |
 | [RAG_PIPELINE.md](./RAG_PIPELINE.md) | `/wiki/rag-pipeline` | NetworkX 2-hop GraphRAG + citations + fallback |
+| [A2A.md](./A2A.md) | `/wiki/a2a` | `a2a/0.2` AgentCard, 4 specialists, task lifecycle |
 | [PLAN.md](./PLAN.md) | `/wiki/plan` | Build phases 1–4 |
 | [RENDER.md](./RENDER.md) | `/wiki/render` | 512 MB Render Blueprint & auto-seed |
 | [WIKI.md](./WIKI.md) | `/wiki/wiki` | This cross-link index |

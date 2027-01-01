@@ -23,9 +23,11 @@ WIKI_MAP: dict[str, str] = {
     "TECH_STACK.md": "Tech-Stack",
     "REQUIREMENTS.md": "Requirements",
     "RAG_PIPELINE.md": "RAG-Pipeline",
+    "A2A.md": "A2A",
     "PLAN.md": "Plan",
     "RENDER.md": "Render",
     "WIKI.md": "Wiki-Map",
+    "HIGHLIGHTS.md": "Highlights",
 }
 CODE_EXTENSIONS = {".py", ".html", ".yaml", ".yml"}
 DOC_FILES = set(WIKI_MAP.keys()) | {"README.md"}

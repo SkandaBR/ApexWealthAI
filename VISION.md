@@ -3,10 +3,12 @@
 **Domain:** US Asset & Wealth Management for High-Net-Worth (HNW) Tech Engineers (Firm-Agnostic)
 **Goal:** Grow Assets Under Management (AUM), transaction flow, and advisory fee revenue by converting new engineering prospects (Engage) and driving cross-asset adoption and external asset transfers across existing client portfolios (More Orders).
 
-## Supported Multi-Asset Shelf
-* **Public Markets & Funds:** Equities, Mutual Funds, Exchange-Traded Funds (ETFs), Fixed Income, and Foreign Exchange (Forex).
+## Supported Multi-Asset Shelf (19 Categories)
+* **Public Markets & Cash:** Equities, Mutual Funds, Exchange-Traded Funds (ETFs), Fixed Income (Corporate Bond & Treasury), Foreign Exchange (Forex), and Cash Management (Treasury Money Market / CDs).
 * **Derivatives & Yield Enhancement:** Listed Options, Over-the-Counter (OTC) Derivatives, and Structured Products.
-* **Alternatives & Asset Consolidation:** Hedge Funds (Subscriptions & Transfers) and Private Equity (Commitments & Transfers).
+* **Alternatives & Asset Consolidation:** Hedge Funds, Private Equity, Private Credit, and Venture Capital (New & Alt-Transfer).
+* **Real Assets & Digital:** Real Estate (REITs), Commodities & Precious Metals, and Regulated Spot Digital Assets (BTC/ETH ETFs).
+* **Tax & Estate Wrappers:** Donor-Advised Funds (DAFs), 529s, and Mega Backdoor Roth coordination.
 * **Primary Markets:** Syndicate Indications of Interest (IOIs) across Equity Syndicates and Fixed Income Syndicates.
 
 ## Core AI Features
