@@ -300,13 +300,17 @@ def create_app(
         chat_history = payload.get("chat_history")
         if not isinstance(chat_history, list):
             chat_history = []
+        thread_id = str(payload.get("thread_id") or "").strip() or session.setdefault(
+            "thread_id", f"sess-{secrets.token_hex(6)}"
+        )
 
         result = advisor_graph.invoke(
             {
                 "user_message": message,
                 "portfolio_context": portfolio_context,
                 "chat_history": chat_history,
-            }
+            },
+            config={"configurable": {"thread_id": thread_id}},
         )
 
         # Persist sanitized interaction only (never raw PII)
@@ -347,6 +351,9 @@ def create_app(
                 "specialists_invoked": result.get("specialists_invoked") or [],
                 "specialist_notes": result.get("specialist_notes") or [],
                 "guardrail_events": result.get("guardrail_events") or [],
+                "detail_level": result.get("detail_level", "summary"),
+                "has_more_details": bool(result.get("has_more_details", False)),
+                "thread_id": thread_id,
                 "redactions": result.get("redactions") or {},
                 "mock_mode": bool(result.get("mock_mode", True)),
                 "model_used": result.get("model_used", openrouter_client.chat_model),
@@ -474,13 +481,17 @@ def create_app(
         chat_history = payload.get("chat_history")
         if not isinstance(chat_history, list):
             chat_history = []
+        thread_id = str(payload.get("thread_id") or "").strip() or session.setdefault(
+            "thread_id", f"sess-{secrets.token_hex(6)}"
+        )
 
         result = advisor_graph.invoke(
             {
                 "user_message": message,
                 "portfolio_context": portfolio_context,
                 "chat_history": chat_history,
-            }
+            },
+            config={"configurable": {"thread_id": thread_id}},
         )
         task = execute_a2a_task(message=message, advisor_result=result)
         with _connect_db(app.config["DB_PATH"]) as conn:

@@ -173,10 +173,11 @@
       line-height: 1.5;
       max-width: 94%;
     }
-    .msg p { margin: 0 0 8px; }
+    .msg p { margin: 0 0 4px; }
     .msg p:last-child { margin-bottom: 0; }
-    .msg ul, .msg ol { margin: 6px 0 8px; padding-left: 20px; }
-    .msg li { margin-bottom: 4px; }
+    .msg h3, .msg h4 { margin: 7px 0 2px; font-size: 12.5px; color: #b4d0ff; }
+    .msg ul, .msg ol { margin: 3px 0 5px; padding-left: 18px; }
+    .msg li { margin-bottom: 2px; line-height: 1.4; }
     .msg strong { color: #ffffff; }
     .msg code { background: #0a1020; border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; color: #8be9fd; }
     .msg .cite-pill { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: rgba(79,140,255,0.16); border: 1px solid rgba(79,140,255,0.38); color: #a8cbff; margin-left: 3px; }
@@ -636,6 +637,7 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
 
   <script>
     let currentTier = "Retail";
+    let threadId = "";
     const chatHistory = [];
 
     const SCENARIOS = {
@@ -797,9 +799,13 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
       for (const raw of lines) {
         const t = raw.trim();
         if (!t) { closeList(); continue; }
+        const hd = t.match(/^#{1,4}\s+(.*)$/);
         const ol = t.match(/^\d+\.\s+(.*)$/);
         const ul = t.match(/^[-*]\s+(.*)$/);
-        if (ol) {
+        if (hd) {
+          closeList();
+          out.push(`<h4>${formatInlineMd(hd[1])}</h4>`);
+        } else if (ol) {
           if (listTag !== "ol") { closeList(); listTag = "ol"; out.push("<ol>"); }
           out.push(`<li>${formatInlineMd(ol[1])}</li>`);
         } else if (ul) {
@@ -814,7 +820,7 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
       return out.join("");
     }
 
-    function appendMessage(role, text, extraClass = "") {
+    function appendMessage(role, text, extraClass = "", hasMoreDetails = false) {
       const log = document.getElementById("chat-log");
       const div = document.createElement("div");
       div.className = `msg ${role} ${extraClass}`.trim();
@@ -822,6 +828,19 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
         div.textContent = text;
       } else {
         div.innerHTML = renderMarkdownSafe(text);
+        if (hasMoreDetails && !extraClass.includes("blocked")) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ioi-btn";
+          btn.style.marginTop = "10px";
+          btn.textContent = "Show more details →";
+          btn.onclick = () => {
+            btn.remove();
+            document.getElementById("chat-input").value = "more details";
+            sendMessage();
+          };
+          div.appendChild(btn);
+        }
       }
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
@@ -1065,7 +1084,8 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
           body: JSON.stringify({
             message: text,
             portfolio_context: portfolioContext,
-            chat_history: chatHistory.slice(-6)
+            chat_history: chatHistory.slice(-6),
+            thread_id: threadId || undefined
           })
         });
         const data = await res.json();
@@ -1074,13 +1094,14 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
           appendMessage("assistant", data.error || "Request failed.", "blocked");
           return;
         }
+        if (data.thread_id) threadId = data.thread_id;
 
         if (!data.blocked) {
           chatHistory.push({ role: "user", content: text });
           chatHistory.push({ role: "assistant", content: data.final_response || "" });
         }
 
-        appendMessage("assistant", data.final_response, data.blocked ? "blocked" : "");
+        appendMessage("assistant", data.final_response, data.blocked ? "blocked" : "", Boolean(data.has_more_details));
         renderJev(data.intent);
         renderRecommendations(data.recommendations || []);
         renderSyndicates(data.active_syndicates || [], data.investor_tier || currentTier);

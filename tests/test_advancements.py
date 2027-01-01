@@ -97,3 +97,35 @@ def test_a2a_agent_card_and_task_lifecycle(tmp_path: Path) -> None:
 
     listing = client.get("/a2a/tasks").get_json()["tasks"]
     assert len(listing) == 3
+
+
+def test_layered_summary_then_detailed_with_langgraph_state(tmp_path: Path) -> None:
+    app = create_app(db_path=tmp_path / "layered_test.db", mock_mode=True)
+    app.config["TESTING"] = True
+    client = app.test_client()
+
+    # Turn 1: concise highlights summary
+    t1 = client.post(
+        "/api/chat",
+        json={
+            "message": "I have concentrated vesting RSUs and want tax-efficient diversification.",
+            "portfolio_context": {"investor_tier": "Retail", "held_skus": ["EQ-US-CORE"]},
+            "thread_id": "layered-test-thread",
+        },
+    ).get_json()
+    assert t1["detail_level"] == "summary"
+    assert t1["has_more_details"] is True
+    assert "Highlights" in t1["final_response"]
+    assert "more details" in t1["final_response"].lower()
+
+    # Turn 2: "more details" reuses saved LangGraph MemorySaver state
+    t2 = client.post(
+        "/api/chat",
+        json={
+            "message": "more details",
+            "thread_id": "layered-test-thread",
+        },
+    ).get_json()
+    assert t2["detail_level"] == "detailed"
+    assert t2["has_more_details"] is False
+    assert "Recommended cross-asset moves" in t2["final_response"]

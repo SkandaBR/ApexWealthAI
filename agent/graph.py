@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import re
+import uuid
 from typing import Any, Literal, TypedDict
 
+from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langsmith import traceable
 
@@ -15,6 +18,15 @@ from agent.schemas import ClientIntent
 from services.mkt_bskt_anlys_engine import MarketBasketEngine
 from services.openrouter_client import OpenRouterClient
 from services.rag_retriever import GraphRAGRetriever
+
+DETAIL_REQUEST_RE = re.compile(
+    r"^\s*(?:more\s+details?|tell\s+me\s+more|show\s+(?:more|details?)|expand|deep\s+dive|go\s+deeper|full\s+breakdown|yes(?:\s+please)?)\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
+
+
+def _is_detail_followup(text: str) -> bool:
+    return bool(DETAIL_REQUEST_RE.match(text or ""))
 
 DEFAULT_BLOCKED_RESPONSE = (
     "Your request could not be processed because it triggered a compliance or "
@@ -44,6 +56,9 @@ class AdvisorState(TypedDict, total=False):
     draft_response: str
     final_response: str
     guardrail_events: list[dict[str, Any]]
+    detail_level: Literal["summary", "detailed"]
+    has_more_details: bool
+    is_detail_followup: bool
     mock_mode: bool
     model_used: str
 
@@ -66,6 +81,7 @@ def _build_analytical_mock_response(
     recs: list[dict[str, Any]],
     active_syndicates: list[dict[str, Any]],
     retrieved_context: dict[str, Any] | None = None,
+    detail_level: str = "summary",
 ) -> str:
     ctx = retrieved_context or {}
     if ctx.get("fallback_used"):
@@ -75,19 +91,40 @@ def _build_analytical_mock_response(
             "knowledge base. I can connect you with a licensed advisor to review your request.",
         )
 
+    citations_by_sku = {
+        c["sku"]: c["citation"] for c in (ctx.get("retrieved_chunks") or [])
+    }
+    reg_chunks = [c for c in (ctx.get("retrieved_chunks") or []) if c.get("node_type") == "RegulatoryDoc"]
+
+    if detail_level == "summary":
+        lines = [f"**Highlights** ({tier.replace('_', ' ')}):"]
+        for rc in reg_chunks[:2]:
+            lines.append(f"- **{rc.get('title', rc['doc_id'])}** — key rules apply under HKMA SA-2 {rc['citation']}")
+        for rec in recs[:2]:
+            cite = citations_by_sku.get(rec["sku"])
+            cite_suffix = f" {cite}" if cite else ""
+            lines.append(f"- **{rec['name']}** ({rec['asset_class']}) — {_format_next_step(rec)}{cite_suffix}")
+        if active_syndicates:
+            codes = ", ".join(s["active_syndicate_window"]["deal_code"] for s in active_syndicates)
+            lines.append(f"- **Open Syndicate IOIs:** {codes}")
+        citations = ctx.get("citations") or []
+        if citations:
+            lines.append("Sources: " + ", ".join(citations[:3]))
+        lines.append(
+            "Want the full breakdown (minimums, fees, lockups, transfer steps & risks)? "
+            "Click **Show more details** or reply **more details**."
+        )
+        return "\n".join(lines)
+
     propensity = intent.get("conversion_propensity", {}).get("value", 0.5)
     flags = [
         k for k, v in (intent.get("triggers_and_holdings") or {}).items() if v is True
     ]
     flags_summary = ", ".join(flags) if flags else "general diversification"
-    citations_by_sku = {
-        c["sku"]: c["citation"] for c in (ctx.get("retrieved_chunks") or [])
-    }
 
     lines = [
         f"Profile summary: tier={tier}, propensity={propensity:.2f}, signals=[{flags_summary}].",
     ]
-    reg_chunks = [c for c in (ctx.get("retrieved_chunks") or []) if c.get("node_type") == "RegulatoryDoc"]
     if reg_chunks:
         lines.append("HKMA SA-2 Regulatory Guidance:")
         for rc in reg_chunks[:2]:
@@ -101,7 +138,7 @@ def _build_analytical_mock_response(
             cite = citations_by_sku.get(rec["sku"])
             cite_suffix = f" {cite}" if cite else ""
             lines.append(
-                f"{idx}. {rec['sku']} ({rec['asset_class']}) — {rec['name']}. "
+                f"{idx}. **{rec['sku']} ({rec['asset_class']})** — {rec['name']}. "
                 f"Rationale: {rec.get('reason', 'Eligible diversification')}. "
                 f"Next step: {next_step}.{cite_suffix}"
             )
@@ -142,7 +179,8 @@ def build_advisor_graph(
 
     @traceable(name="guardrail_in", run_type="chain")
     def node_guardrail_in(state: AdvisorState) -> dict[str, Any]:
-        result = guardrail_in(state.get("user_message", ""))
+        raw_msg = state.get("user_message", "")
+        result = guardrail_in(raw_msg)
         events = [e.model_dump() for e in result.events]
         if not result.allowed:
             return {
@@ -153,22 +191,34 @@ def build_advisor_graph(
                 "guardrail_events": events,
                 "recommendations": [],
                 "active_syndicates": [],
+                "has_more_details": False,
+                "is_detail_followup": False,
+                "detail_level": "summary",
                 "final_response": DEFAULT_BLOCKED_RESPONSE,
                 "mock_mode": openrouter.mock_mode,
                 "model_used": openrouter.chat_model,
             }
+        followup = _is_detail_followup(result.sanitized_text)
+        has_saved_context = bool((state.get("retrieved_context") or {}).get("retrieved_chunks"))
+        is_detail = bool(followup and has_saved_context)
         return {
             "sanitized_message": result.sanitized_text,
             "blocked": False,
             "blocked_reason": None,
             "redactions": result.redactions,
             "guardrail_events": events,
+            "is_detail_followup": is_detail,
+            "detail_level": "detailed" if is_detail else "summary",
             "mock_mode": openrouter.mock_mode,
             "model_used": openrouter.chat_model,
         }
 
-    def route_after_guardrail_in(state: AdvisorState) -> Literal["jev_extractor", "__end__"]:
-        return END if state.get("blocked") else "jev_extractor"
+    def route_after_guardrail_in(state: AdvisorState) -> Literal["jev_extractor", "advisory_chatbot", "__end__"]:
+        if state.get("blocked"):
+            return END
+        if state.get("is_detail_followup") and (state.get("retrieved_context") or {}).get("retrieved_chunks"):
+            return "advisory_chatbot"
+        return "jev_extractor"
 
     @traceable(name="jev_extractor", run_type="llm")
     def node_jev_extractor(state: AdvisorState) -> dict[str, Any]:
@@ -285,6 +335,12 @@ def build_advisor_graph(
         recs = state.get("recommendations") or []
         active_syndicates = state.get("active_syndicates") or []
         retrieved_context = state.get("retrieved_context") or {}
+        detail_level = state.get("detail_level", "summary")
+        has_more = (
+            detail_level == "summary"
+            and not retrieved_context.get("fallback_used")
+            and bool(retrieved_context.get("retrieved_chunks") or recs)
+        )
 
         if openrouter.mock_mode:
             draft = _build_analytical_mock_response(
@@ -293,8 +349,32 @@ def build_advisor_graph(
                 recs=recs,
                 active_syndicates=active_syndicates,
                 retrieved_context=retrieved_context,
+                detail_level=detail_level,
             )
-            return {"draft_response": draft, "model_used": openrouter.chat_model}
+            return {
+                "draft_response": draft,
+                "has_more_details": has_more,
+                "model_used": openrouter.chat_model,
+            }
+
+        if detail_level == "summary":
+            length_rule = (
+                "LAYERED RESPONSE (SUMMARY MODE): Keep the reply scannable and under 120 words! "
+                "Give at most 3–4 short bold bullet highlights (1 crisp line each with [Source: SKU/DocID] citation). "
+                "Do NOT dump fees, lockups, or full legal paragraphs yet. End with a single line offering: "
+                "'Want the full breakdown (minimums, fees, lockups, transfer steps & risks)? Reply **more details**.'"
+            )
+            max_tok = 240
+        else:
+            length_rule = (
+                "LAYERED RESPONSE (DETAILED MODE): Keep output dense, compact, and scannable with minimal blank lines. "
+                "For each product use EXACTLY 3 tight lines (no extra bullets or blank lines inside an item):\n"
+                "**N. Product Name** [Source: SKU/DocID]\n"
+                "Min: $X · Fee: ~Y bps · Lockup: <brief> · Transfer: <channel/timeline or N/A>\n"
+                "Risk: <1 short phrase> (omit 'Relevant Clauses: N/A').\n"
+                "Then list the top 2 recommendations on 1 compact line each and finish cleanly."
+            )
+            max_tok = 1500
 
         system_prompt = (
             "You are ApexWealth AI, a concise, analytical US wealth copilot for high-net-worth "
@@ -303,7 +383,7 @@ def build_advisor_graph(
             "If retrieved_context.fallback_used is true, explicitly state that desk terms are "
             "unavailable and offer to connect a licensed advisor. Never guarantee returns, never "
             f"recommend ineligible products, and never offer a fee waiver above {MAX_FEE_WAIVER_BPS} bps. "
-            "When appropriate, include one concise proactive follow-up prompt from retrieved_context.proactive_prompts."
+            + length_rule
         )
         user_payload = json.dumps(
             {
@@ -344,9 +424,13 @@ def build_advisor_graph(
                 {"role": "user", "content": user_payload},
             ],
             temperature=0.2,
-            max_tokens=400,
+            max_tokens=max_tok,
         )
-        return {"draft_response": result["content"], "model_used": result["model"]}
+        return {
+            "draft_response": result["content"],
+            "has_more_details": has_more,
+            "model_used": result["model"],
+        }
 
     @traceable(name="guardrail_out", run_type="chain")
     def node_guardrail_out(state: AdvisorState) -> dict[str, Any]:
@@ -386,7 +470,7 @@ def build_advisor_graph(
     graph.add_edge("advisory_chatbot", "guardrail_out")
     graph.add_edge("guardrail_out", END)
 
-    return graph.compile()
+    return graph.compile(checkpointer=MemorySaver())
 
 
 _DEFAULT_GRAPH_CACHE: Any = None
@@ -400,6 +484,7 @@ def run_advisor(
     mkt_bskt_anlys_engine: MarketBasketEngine | None = None,
     retriever: GraphRAGRetriever | None = None,
     chat_history: list[dict[str, str]] | None = None,
+    thread_id: str | None = None,
 ) -> dict[str, Any]:
     """Execute one end-to-end turn through the ApexWealth AI LangGraph pipeline."""
     global _DEFAULT_GRAPH_CACHE
@@ -409,9 +494,13 @@ def run_advisor(
         app = _DEFAULT_GRAPH_CACHE
     else:
         app = build_advisor_graph(client=client, mkt_bskt_anlys_engine=mkt_bskt_anlys_engine, retriever=retriever)
+    resolved_thread = thread_id or f"anon-{uuid.uuid4().hex[:12]}"
     initial_state: AdvisorState = {
         "user_message": user_message,
         "portfolio_context": portfolio_context or {},
         "chat_history": chat_history or [],
     }
-    return app.invoke(initial_state)
+    return app.invoke(
+        initial_state,
+        config={"configurable": {"thread_id": resolved_thread}},
+    )

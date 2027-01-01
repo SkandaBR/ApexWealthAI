@@ -62,10 +62,11 @@
       padding: 12px 15px; border-radius: 12px; font-size: 13.5px; line-height: 1.55;
       max-width: 90%;
     }
-    .msg p { margin: 0 0 8px; }
+    .msg p { margin: 0 0 4px; }
     .msg p:last-child { margin-bottom: 0; }
-    .msg ul, .msg ol { margin: 6px 0 8px; padding-left: 20px; }
-    .msg li { margin-bottom: 4px; }
+    .msg h3, .msg h4 { margin: 7px 0 2px; font-size: 13px; color: #b4d0ff; }
+    .msg ul, .msg ol { margin: 3px 0 5px; padding-left: 18px; }
+    .msg li { margin-bottom: 2px; line-height: 1.42; }
     .msg strong { color: #ffffff; }
     .msg code { background: #0a1020; border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #8be9fd; }
     .msg .cite-pill { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: rgba(79,140,255,0.16); border: 1px solid rgba(79,140,255,0.38); color: #a8cbff; margin-left: 3px; }
@@ -180,6 +181,7 @@
 
   <script>
     const chatHistory = [];
+    let threadId = "";
     const verifiedTier = {{ (user.investor_tier if user else 'Retail') | tojson }};
 
     function escapeHtml(value) {
@@ -212,9 +214,13 @@
       for (const raw of lines) {
         const t = raw.trim();
         if (!t) { closeList(); continue; }
+        const hd = t.match(/^#{1,4}\s+(.*)$/);
         const ol = t.match(/^\d+\.\s+(.*)$/);
         const ul = t.match(/^[-*]\s+(.*)$/);
-        if (ol) {
+        if (hd) {
+          closeList();
+          out.push(`<h4>${formatInlineMd(hd[1])}</h4>`);
+        } else if (ol) {
           if (listTag !== "ol") { closeList(); listTag = "ol"; out.push("<ol>"); }
           out.push(`<li>${formatInlineMd(ol[1])}</li>`);
         } else if (ul) {
@@ -229,7 +235,7 @@
       return out.join("");
     }
 
-    function addMsg(role, text, blocked = false) {
+    function addMsg(role, text, blocked = false, hasMoreDetails = false) {
       const log = document.getElementById("chat-log");
       const div = document.createElement("div");
       div.className = `msg ${blocked ? "blocked" : role}`;
@@ -237,6 +243,18 @@
         div.textContent = text;
       } else {
         div.innerHTML = renderMarkdownSafe(text);
+        if (hasMoreDetails && !blocked) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ioi-btn";
+          btn.style.marginTop = "10px";
+          btn.textContent = "Show more details →";
+          btn.onclick = () => {
+            btn.remove();
+            usePrompt("more details");
+          };
+          div.appendChild(btn);
+        }
       }
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
@@ -325,7 +343,11 @@
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text, chat_history: chatHistory.slice(-6) })
+          body: JSON.stringify({
+            message: text,
+            chat_history: chatHistory.slice(-6),
+            thread_id: threadId || undefined
+          })
         });
         const data = await res.json();
         stopThinking();
@@ -333,11 +355,12 @@
           addMsg("assistant", data.error || "Request failed.", true);
           return;
         }
+        if (data.thread_id) threadId = data.thread_id;
         if (!data.blocked) {
           chatHistory.push({ role: "user", content: text });
           chatHistory.push({ role: "assistant", content: data.final_response || "" });
         }
-        addMsg("assistant", data.final_response, data.blocked);
+        addMsg("assistant", data.final_response, data.blocked, Boolean(data.has_more_details));
         renderRecs(data.recommendations || []);
         renderOfferings(data.active_syndicates || []);
       } catch (err) {
