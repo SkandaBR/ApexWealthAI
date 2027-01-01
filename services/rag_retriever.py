@@ -35,6 +35,10 @@ DOMAIN_ANCHOR_TOKENS = {
     "privacy", "overseas", "contingency", "audit", "auditor", "auditors",
     "accountability", "seventh", "schedule", "supervisory", "regulator", "regulatory",
     "service", "provider", "agreement", "records", "hong", "kong", "data",
+    "credit", "venture", "vc", "reit", "reits", "real", "estate", "commodity",
+    "commodities", "gold", "metals", "crypto", "bitcoin", "btc", "ethereum", "eth",
+    "digital", "money", "market", "mmf", "cd", "cds", "sweep", "daf", "donor",
+    "roth", "backdoor", "529", "insurance", "annuity", "estate", "inflation",
 }
 
 HKMA_ANCHOR_TOKENS = {

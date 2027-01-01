@@ -136,15 +136,64 @@ SKU_DESK_NOTES: dict[str, dict[str, Any]] = {
         "desk_note": "Indication of Interest (IOI) capture for investment-grade corporate and sovereign syndicate bond new issues.",
         "risk_disclosure": "IOIs do not guarantee allocation; bonds remain subject to interest-rate, spread, and credit downgrade risk.",
     },
+    "PC-DIRECT-LEND": {
+        "doc_id": "DESK-PC-01",
+        "min_investment_usd": 250000,
+        "lockup": "Quarterly repurchase offers (typically capped at 5% of NAV); semi-liquid.",
+        "desk_note": "Floating-rate senior secured direct lending private credit targeting steady income; supports Alt-Transfer.",
+        "risk_disclosure": "Qualified Purchasers only; subject to borrower default, illiquidity, and leverage risks.",
+    },
+    "VC-TECH-LATE": {
+        "doc_id": "DESK-VC-01",
+        "min_investment_usd": 250000,
+        "lockup": "Long-duration (8-12 year fund life); capital calls over 3-4 years.",
+        "desk_note": "Late-stage Series C+ venture capital commitments plus secondary LP interest transfers.",
+        "risk_disclosure": "Qualified Purchasers only; high loss-of-principal risk, zero interim liquidity, and valuation lag.",
+    },
+    "RE-CORE-REIT": {
+        "doc_id": "DESK-RE-01",
+        "min_investment_usd": 10000,
+        "lockup": "Intraday exchange liquidity (public REITs).",
+        "desk_note": "Diversified industrial, residential, and data-center REIT exposure for income and inflation hedge.",
+        "risk_disclosure": "Real estate equities fluctuate with interest rates, occupancy, and credit conditions.",
+    },
+    "CMD-GOLD-ETF": {
+        "doc_id": "DESK-CMD-01",
+        "min_investment_usd": 5000,
+        "lockup": "Intraday exchange liquidity.",
+        "desk_note": "Physical-backed gold and broad commodity ETF hedge against inflation and macro drawdowns.",
+        "risk_disclosure": "Commodities generate no yield and can experience sharp price volatility.",
+    },
+    "DIG-BTC-ETF": {
+        "doc_id": "DESK-DIG-01",
+        "min_investment_usd": 10000,
+        "lockup": "Intraday exchange liquidity (regulated spot ETFs).",
+        "desk_note": "Accredited+ regulated spot Bitcoin/Ethereum ETF allocation with institutional custody.",
+        "risk_disclosure": "Digital assets are highly volatile and speculative; unsuitable for capital preservation.",
+    },
+    "CASH-TBILL-MMF": {
+        "doc_id": "DESK-CASH-01",
+        "min_investment_usd": 1000,
+        "lockup": "Same-day / T+1 liquidity.",
+        "desk_note": "US Treasury money market sweep and FDIC-insured CD ladders for idle cash awaiting deployment.",
+        "risk_disclosure": "Money market yields fluctuate with Federal Reserve rates; reinvestment risk applies.",
+    },
+    "TAX-DAF-ROTH": {
+        "doc_id": "DESK-TAX-01",
+        "min_investment_usd": 5000,
+        "lockup": "DAF grants are irrevocable; Roth/529 withdrawal rules depend on IRS age & use criteria.",
+        "desk_note": "Donor-Advised Fund (DAF) gifting of appreciated RSUs plus Mega Backdoor Roth and 529 coordination.",
+        "risk_disclosure": "Consult a licensed CPA/tax advisor; tax benefits depend on individual filing status and IRS rules.",
+    },
 }
 
 # Domain edges connecting triggers -> SKUs, hedges, and common bundles
 TRIGGER_TO_SKUS: dict[str, list[str]] = {
-    "IPO_Lockup_Expiry": ["EQ-US-CORE", "OPT-COLLAR-US", "OTC-SWAP-COLLAR", "FI-CORP-LADDER", "SYN-EQ-IPO-IOI"],
-    "RSU_Vest": ["EQ-US-CORE", "ETF-DIRECT-IDX", "OPT-COLLAR-US", "MF-TAX-IDX", "FI-CORP-LADDER"],
-    "Concentrated_Stock": ["EQ-US-CORE", "OPT-COLLAR-US", "OTC-SWAP-COLLAR", "ETF-DIRECT-IDX", "SP-AUTOCALL-EQ"],
-    "Idle_Cash": ["FI-CORP-LADDER", "MF-TAX-IDX", "SP-AUTOCALL-EQ", "SYN-FI-IG-IOI", "SYN-EQ-IPO-IOI"],
-    "External_PE_HF_Holdings": ["PE-AI-GROWTH", "HF-MULTISTRAT", "SP-AUTOCALL-EQ", "FI-CORP-LADDER", "FX-SPOT-FWD"],
+    "IPO_Lockup_Expiry": ["EQ-US-CORE", "OPT-COLLAR-US", "OTC-SWAP-COLLAR", "FI-CORP-LADDER", "SYN-EQ-IPO-IOI", "TAX-DAF-ROTH", "CASH-TBILL-MMF"],
+    "RSU_Vest": ["EQ-US-CORE", "ETF-DIRECT-IDX", "OPT-COLLAR-US", "MF-TAX-IDX", "FI-CORP-LADDER", "TAX-DAF-ROTH", "CASH-TBILL-MMF"],
+    "Concentrated_Stock": ["EQ-US-CORE", "OPT-COLLAR-US", "OTC-SWAP-COLLAR", "ETF-DIRECT-IDX", "SP-AUTOCALL-EQ", "RE-CORE-REIT", "CMD-GOLD-ETF"],
+    "Idle_Cash": ["CASH-TBILL-MMF", "FI-CORP-LADDER", "MF-TAX-IDX", "SP-AUTOCALL-EQ", "SYN-FI-IG-IOI", "SYN-EQ-IPO-IOI", "PC-DIRECT-LEND"],
+    "External_PE_HF_Holdings": ["PE-AI-GROWTH", "HF-MULTISTRAT", "PC-DIRECT-LEND", "VC-TECH-LATE", "SP-AUTOCALL-EQ", "FI-CORP-LADDER", "FX-SPOT-FWD"],
 }
 
 HEDGE_EDGES: list[tuple[str, str, str]] = [
@@ -153,13 +202,21 @@ HEDGE_EDGES: list[tuple[str, str, str]] = [
     ("FX-SPOT-FWD", "EQ-US-CORE", "FX forwards hedge multi-currency compensation and international exposure."),
     ("SP-AUTOCALL-EQ", "EQ-US-CORE", "Principal-buffered structured note provides defined downside buffer vs equity."),
     ("FI-CORP-LADDER", "EQ-US-CORE", "Corporate bond/Treasury ladder dampens total portfolio equity volatility."),
+    ("CMD-GOLD-ETF", "EQ-US-CORE", "Gold and commodities hedge inflation shocks and equity drawdowns."),
+    ("RE-CORE-REIT", "FI-CORP-LADDER", "REIT real assets add inflation-linked income alongside fixed income."),
 ]
 
 BUNDLE_EDGES: list[tuple[str, str]] = [
     ("EQ-US-CORE", "ETF-DIRECT-IDX"),
     ("EQ-US-CORE", "FI-CORP-LADDER"),
     ("EQ-US-CORE", "OPT-COLLAR-US"),
+    ("EQ-US-CORE", "TAX-DAF-ROTH"),
+    ("CASH-TBILL-MMF", "FI-CORP-LADDER"),
+    ("RE-CORE-REIT", "CMD-GOLD-ETF"),
+    ("DIG-BTC-ETF", "CMD-GOLD-ETF"),
     ("PE-AI-GROWTH", "HF-MULTISTRAT"),
+    ("PE-AI-GROWTH", "PC-DIRECT-LEND"),
+    ("PE-AI-GROWTH", "VC-TECH-LATE"),
     ("PE-AI-GROWTH", "SP-AUTOCALL-EQ"),
     ("HF-MULTISTRAT", "FI-CORP-LADDER"),
     ("SYN-FI-IG-IOI", "FX-SPOT-FWD"),

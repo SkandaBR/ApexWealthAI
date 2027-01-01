@@ -27,10 +27,10 @@ def test_wealth_graph_schema_and_serialization(tmp_path: Path) -> None:
     for _, d in reloaded.nodes(data=True):
         t = d.get("node_type")
         counts[t] = counts.get(t, 0) + 1
-    assert counts["AssetClass"] == 12
+    assert counts["AssetClass"] == 19
     assert counts["InvestorTier"] == 3
     assert counts["LifeTrigger"] == 5
-    assert counts["ProductSKU"] == 12
+    assert counts["ProductSKU"] == 19
     assert counts["SyndicateDeal"] == 2
 
     edge_types = {d.get("edge_type") for _, _, d in reloaded.edges(data=True)}

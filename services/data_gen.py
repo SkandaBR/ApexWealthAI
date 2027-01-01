@@ -84,6 +84,34 @@ CO_ADOPTION_BASKETS: list[tuple[str, str, list[str], bool, int]] = [
         True,
         20,
     ),
+    (
+        "real_assets_inflation_retail",
+        "Retail",
+        ["EQ-US-CORE", "RE-CORE-REIT", "CMD-GOLD-ETF", "CASH-TBILL-MMF"],
+        False,
+        22,
+    ),
+    (
+        "tax_wrapper_rsu_retail",
+        "Retail",
+        ["EQ-US-CORE", "TAX-DAF-ROTH", "ETF-DIRECT-IDX", "CASH-TBILL-MMF"],
+        False,
+        24,
+    ),
+    (
+        "qp_private_credit_vc",
+        "Qualified_Purchaser",
+        ["PE-AI-GROWTH", "PC-DIRECT-LEND", "VC-TECH-LATE"],
+        True,
+        18,
+    ),
+    (
+        "accredited_digital_hedge",
+        "Accredited",
+        ["EQ-US-CORE", "DIG-BTC-ETF", "CMD-GOLD-ETF"],
+        False,
+        16,
+    ),
 ]
 
 # Occasional noise/add-on SKUs keyed by eligible tier

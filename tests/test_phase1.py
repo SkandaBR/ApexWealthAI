@@ -31,6 +31,13 @@ EXPECTED_ASSET_CLASSES = {
     "Private Equity",
     "Equity Syndicates",
     "Fixed Income Syndicates",
+    "Private Credit",
+    "Venture Capital",
+    "Real Estate",
+    "Commodities",
+    "Digital Assets",
+    "Cash Management",
+    "Tax-Advantaged Wrappers",
 }
 
 REQUIRED_PRODUCT_KEYS = {
@@ -44,7 +51,7 @@ REQUIRED_PRODUCT_KEYS = {
 
 def test_catalog_covers_all_12_categories() -> None:
     catalog = load_catalog(DATA_DIR / "catalog.json")
-    assert len(catalog) == 12
+    assert len(catalog) == 19
     asset_classes = {item["asset_class"] for item in catalog}
     assert asset_classes == EXPECTED_ASSET_CLASSES
 
@@ -87,7 +94,7 @@ def test_transactions_and_sqlite_seeded() -> None:
     with sqlite3.connect(db_path) as conn:
         product_count = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
         tx_count = conn.execute("SELECT COUNT(*) FROM co_adoption_transactions").fetchone()[0]
-    assert product_count == 12
+    assert product_count == 19
     assert tx_count == len(txs)
 
 

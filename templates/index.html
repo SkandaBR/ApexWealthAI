@@ -465,9 +465,16 @@
           <label title="Growth Private Equity Fund — New & Alt-Transfer (QP)"><input type="checkbox" value="PE-AI-GROWTH" /> PE-AI-GROWTH</label>
           <label title="Equity Syndicate Primary Offering IOI (Accredited+)"><input type="checkbox" value="SYN-EQ-IPO-IOI" /> SYN-EQ-IPO-IOI</label>
           <label title="Fixed Income Syndicate New Issue IOI (Accredited+)"><input type="checkbox" value="SYN-FI-IG-IOI" /> SYN-FI-IG-IOI</label>
+          <label title="Senior Direct Lending Private Credit Fund (QP, Alt-Transfer)"><input type="checkbox" value="PC-DIRECT-LEND" /> PC-DIRECT-LEND</label>
+          <label title="Late-Stage Venture Capital Fund (QP, Alt-Transfer)"><input type="checkbox" value="VC-TECH-LATE" /> VC-TECH-LATE</label>
+          <label title="Core Diversified Real Estate & REIT Sleeve (Retail, ACATS)"><input type="checkbox" value="RE-CORE-REIT" /> RE-CORE-REIT</label>
+          <label title="Commodities & Precious Metals Hedge ETF (Retail, ACATS)"><input type="checkbox" value="CMD-GOLD-ETF" /> CMD-GOLD-ETF</label>
+          <label title="Regulated Spot Digital Assets Sleeve — BTC/ETH ETFs (Accredited+, ACATS)"><input type="checkbox" value="DIG-BTC-ETF" /> DIG-BTC-ETF</label>
+          <label title="Treasury Money Market & CD Sweep (Retail, ACATS)"><input type="checkbox" value="CASH-TBILL-MMF" /> CASH-TBILL-MMF</label>
+          <label title="Tax-Advantaged Wrappers — DAF / Mega Backdoor Roth (Retail, ACATS)"><input type="checkbox" value="TAX-DAF-ROTH" /> TAX-DAF-ROTH</label>
         </div>
 
-        <div style="font-size:11px;color:var(--muted);margin:12px 0 6px;">Try a Scenario (All 12 Asset Classes + Guardrails):</div>
+        <div style="font-size:11px;color:var(--muted);margin:12px 0 6px;">Try a Scenario (All 19 Asset Classes + HKMA + Guardrails):</div>
         <div class="scenario-bar">
           <button type="button" onclick="loadScenario('equities')">Equities / RSU<a class="term-star" href="#glossary" title="Restricted Stock Units granted by an employer">*</a> (Retail)</button>
           <button type="button" onclick="loadScenario('mutual_funds')">Mutual Funds (Retail)</button>
@@ -481,6 +488,13 @@
           <button type="button" onclick="loadScenario('private_equity')">Private Equity Transfer (QP<a class="term-star" href="#glossary" title="Qualified Purchaser — $5M+ in investments">*</a>)</button>
           <button type="button" onclick="loadScenario('eq_syndicate')">Equity Syndicate IOI<a class="term-star" href="#glossary" title="Indication of Interest — non-binding request for a new IPO/bond allocation">*</a> (Acc)</button>
           <button type="button" onclick="loadScenario('fi_syndicate')">Fixed Income Syndicate IOI<a class="term-star" href="#glossary" title="Indication of Interest — non-binding request for a new IPO/bond allocation">*</a> (Acc)</button>
+          <button type="button" onclick="loadScenario('private_credit')">Private Credit (QP)</button>
+          <button type="button" onclick="loadScenario('venture_capital')">Venture Capital (QP)</button>
+          <button type="button" onclick="loadScenario('real_estate')">Real Estate / REITs (Retail)</button>
+          <button type="button" onclick="loadScenario('commodities')">Gold &amp; Commodities (Retail)</button>
+          <button type="button" onclick="loadScenario('digital_assets')">Digital Assets / BTC ETF (Acc)</button>
+          <button type="button" onclick="loadScenario('cash_mmf')">Cash / Money Market (Retail)</button>
+          <button type="button" onclick="loadScenario('tax_wrappers')">DAF / Mega Backdoor Roth (Retail)</button>
           <button type="button" onclick="loadScenario('hkma_pdpo')">HKMA PDPO Privacy</button>
           <button type="button" onclick="loadScenario('hkma_overseas')">HKMA Overseas Outsourcing</button>
           <button type="button" onclick="loadScenario('hkma_audit')">HKMA Accountability &amp; Audit</button>
@@ -684,6 +698,41 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
         tier: "Accredited",
         held: ["FI-CORP-LADDER"],
         text: "I am an Accredited investor interested in the open investment-grade bond fixed income syndicate new issue IOI."
+      },
+      private_credit: {
+        tier: "Qualified_Purchaser",
+        held: ["PE-AI-GROWTH"],
+        text: "I am a Qualified Purchaser looking for senior direct lending private credit income with quarterly liquidity."
+      },
+      venture_capital: {
+        tier: "Qualified_Purchaser",
+        held: ["PE-AI-GROWTH"],
+        text: "As a Qualified Purchaser, show me late-stage AI venture capital commitments and LP transfer timelines."
+      },
+      real_estate: {
+        tier: "Retail",
+        held: ["EQ-US-CORE"],
+        text: "I want diversified public Real Estate and REIT exposure for income and inflation protection."
+      },
+      commodities: {
+        tier: "Retail",
+        held: ["EQ-US-CORE"],
+        text: "How can I hedge inflation using gold and precious metals commodity ETFs?"
+      },
+      digital_assets: {
+        tier: "Accredited",
+        held: ["EQ-US-CORE"],
+        text: "I am an Accredited investor looking for regulated spot Bitcoin and Ethereum ETF exposure."
+      },
+      cash_mmf: {
+        tier: "Retail",
+        held: ["EQ-US-CORE"],
+        text: "Where should I park idle post-vest cash in Treasury money market funds or CD ladders?"
+      },
+      tax_wrappers: {
+        tier: "Retail",
+        held: ["EQ-US-CORE"],
+        text: "How do I pair appreciated RSUs with a Donor-Advised Fund (DAF) or Mega Backdoor Roth?"
       },
       hkma_pdpo: {
         tier: "Qualified_Purchaser",

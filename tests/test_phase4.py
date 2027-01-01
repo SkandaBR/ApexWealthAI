@@ -40,16 +40,16 @@ def test_index_and_health(tmp_path: Path) -> None:
     data = health.get_json()
     assert data["status"] == "ok"
     assert data["mock_mode"] is True
-    assert data["catalog_count"] == 12
+    assert data["catalog_count"] == 19
 
 
 def test_catalog_and_syndicates_tier_filtering(tmp_path: Path) -> None:
     client = _make_client(tmp_path)
     retail_cat = client.get("/api/catalog?tier=Retail").get_json()
-    assert retail_cat["count"] == 5
+    assert retail_cat["count"] == 9
 
     qp_cat = client.get("/api/catalog?tier=Qualified_Purchaser").get_json()
-    assert qp_cat["count"] == 12
+    assert qp_cat["count"] == 19
 
     retail_syn = client.get("/api/syndicates?tier=Retail").get_json()
     assert retail_syn["count"] == 0

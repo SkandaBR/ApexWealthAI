@@ -2,19 +2,20 @@
 
 Multi-Asset Advisory & Portfolio Bundling Engine for US High-Net-Worth (HNW) tech engineers.
 
-Built with **Python 3.14**, **Flask**, **LangGraph**, **LangSmith**, **OpenRouter** (`openai/gpt-5o-mini` + `typesafe/jev`), **Pydantic**, **pandas/mlxtend**, and **SQLite**.
+Built with **Python 3.14**, **Flask**, **LangGraph**, **LangSmith**, **OpenRouter** (`openai/gpt-4o-mini`), **Pydantic**, **NetworkX**, **pandas/mlxtend**, and **SQLite**.
 
 ## Features
-- **12-Category Multi-Asset Shelf (`data/catalog.json`):** Equities, Mutual Funds, ETFs, Fixed Income, Forex, Listed Options, OTC Derivatives, Structured Products, Hedge Funds (New & Transfer), Private Equity (New & Transfer), Equity Syndicates (IOI), and Fixed Income Syndicates (IOI).
+- **19-Category Multi-Asset Shelf (`data/catalog.json`):** Public Markets & Cash, Derivatives & Structured, Alternatives (HF/PE/Private Credit/VC — New & Alt-Transfer), Real Assets & Digital (REITs, Commodities, Spot BTC/ETH ETFs), Tax Wrappers (DAF/529/Mega Backdoor Roth), and Equity/Fixed Income Syndicates (IOI).
 - **JEV Structured Intent Extraction (`agent/schemas.py`, `agent/jev_tools.py`):** Converts unstructured engineer chat into strict Pydantic `Choice`, `Noul`, and `Score` fields inside `ClientIntent`.
 - **Cross-Asset MarketBasketAnalysis Engine (`services/mkt_bskt_anlys_engine.py`):** Association rules across synthetic multi-asset co-adoption transactions with investor-tier eligibility gating and transfer/syndicate boosts.
-- **5-Node LangGraph Workflow (`agent/graph.py`):**
+- **6-Node LangGraph Workflow (`agent/graph.py`):**
   1. `guardrail_in` — blocks prompt injection and redacts SSN, EIN, and external brokerage account numbers.
   2. `jev_extractor` — extracts typed `ClientIntent`.
-  3. `mkt_bskt_anlys_recommender` — selects top 2 cross-asset recommendations, transfers, or active Syndicate IOIs.
-  4. `advisory_chatbot` — concise, engineer-friendly response (`openai/gpt-5o-mini` or deterministic `MOCK_MODE`).
-  5. `guardrail_out` — validates active SKUs, enforces `Retail` / `Accredited` / `Qualified_Purchaser` suitability, blocks return guarantees, and caps fee waivers at **25 bps**.
-- **Single-Page Wealth Copilot Portal & Wiki (`app.py`, `templates/`):** Live JEV tier & propensity meter, cross-asset & HF/PE transfer cards, interactive Syndicate IOI submission buttons, retrieved GraphDB paths/citations, compliance guardrail audit log, and lightweight `.md ↔ /wiki` visual architecture pages ([WIKI.md](./WIKI.md)).
+  3. `kb_retriever` — 2-hop NetworkX GraphRAG (`63` nodes, `186` edges) + BM25/RRF over desk notes & `HKMA SA-2` regulations.
+  4. `mkt_bskt_anlys_recommender` — selects top 2 cross-asset recommendations, transfers, or active Syndicate IOIs.
+  5. `advisory_chatbot` — concise, engineer-friendly response (`openai/gpt-4o-mini` or deterministic `MOCK_MODE`).
+  6. `guardrail_out` — validates active SKUs, verifies citations, enforces `Retail` / `Accredited` / `Qualified_Purchaser` suitability, blocks return guarantees, and caps fee waivers at **25 bps**.
+- **2-View Portal, IAM/RBAC, A2A & Wiki (`app.py`, `templates/`):** Clean Investor Copilot (`/`), RBAC-protected Advisor/Compliance Workbench (`/advisor`), `a2a/0.2` endpoints ([A2A.md](./A2A.md)), and lightweight `.md ↔ /wiki` pages ([WIKI.md](./WIKI.md)).
 - **Evaluation Suite (`evals/run_evals.py`):** Verifies JEV schema integrity, suitability compliance, zero PII leaks, injection blocking, and cross-asset basket lift vs. static baseline.
 
 ## Quickstart

@@ -13,9 +13,10 @@
 ## 2. LangGraph Workflow (`agent/graph.py`)
 * **Node 1 (`guardrail_in`):** Blocks prompt injection and redacts PII (SSN, EIN, external brokerage account numbers) before LLM calls.
 * **Node 2 (`jev_extractor`):** Parses user chat + portfolio context via JEV into `ClientIntent(investor_tier: Choice, triggers_and_holdings: Noul, conversion_propensity: Score)`.
-* **Node 3 (`mkt_bskt_anlys_recommender`):** Runs association rules across the 12 asset types + external transfer flags to select top 2 cross-asset recommendations or active Syndicate IOIs.
-* **Node 4 (`advisory_chatbot`):** `gpt-5o-mini` delivers a concise, analytical, engineer-oriented recommendation + next step (order, ACATS/alternative transfer, or Syndicate IOI).
-* **Node 5 (`guardrail_out`):** Enforces SEC/FINRA suitability (strips OTC, Hedge Funds, PE, or Syndicates if `investor_tier` fails eligibility), blocks return guarantees, caps fee waivers at 25 bps, and verifies active SKUs.
+* **Node 3 (`kb_retriever`):** 2-hop NetworkX GraphRAG traversal (`63` nodes, `186` edges) + BM25/RRF over desk notes and `HKMA SA-2` regulations with `[Source: ...]` citations.
+* **Node 4 (`mkt_bskt_anlys_recommender`):** Runs association rules across the 19 asset types + external transfer flags to select top 2 cross-asset recommendations or active Syndicate IOIs.
+* **Node 5 (`advisory_chatbot`):** `openai/gpt-4o-mini` delivers a concise, analytical, engineer-oriented recommendation + next step (order, ACATS/Alt-Transfer, or Syndicate IOI).
+* **Node 6 (`guardrail_out`):** Enforces SEC/FINRA suitability (strips OTC, Hedge Funds, PE, Private Credit, VC, or Syndicates if `investor_tier` fails eligibility), verifies citations, blocks return guarantees, caps fee waivers at 25 bps, and verifies active SKUs.
 
 ## 3. LangSmith Evals (`evals/run_evals.py`)
 * **JEV Schema Integrity:** 100% valid Pydantic parsing across messy engineer chats (RSUs, off-platform PE/HF transfers, syndicate queries).

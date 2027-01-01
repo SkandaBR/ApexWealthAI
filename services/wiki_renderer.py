@@ -247,6 +247,27 @@ PAGE_DIAGRAMS: dict[str, str] = {
       <text x="684" y="50" class="svg-title">GET /health</text>
       <text x="684" y="70" class="svg-sub">{"status":"ok"}</text>
     </svg>""",
+    "highlights": """
+    <svg viewBox="0 0 760 110" class="arch-svg" role="img" aria-label="ApexWealth AI Highlights">
+      <rect x="10" y="22" width="175" height="66" rx="10" class="box accent"/>
+      <text x="97" y="49" class="svg-title-sm">6-Node LangGraph</text>
+      <text x="97" y="68" class="svg-sub-sm">JEV · Guardrails</text>
+
+      <line x1="185" y1="55" x2="205" y2="55" class="arrow"/>
+      <rect x="205" y="22" width="175" height="66" rx="10" class="box ok"/>
+      <text x="292" y="49" class="svg-title-sm">Hybrid GraphRAG</text>
+      <text x="292" y="68" class="svg-sub-sm">63 nodes · BM25 + RRF</text>
+
+      <line x1="380" y1="55" x2="400" y2="55" class="arrow"/>
+      <rect x="400" y="22" width="175" height="66" rx="10" class="box warn"/>
+      <text x="487" y="49" class="svg-title-sm">Hybrid Recommender</text>
+      <text x="487" y="68" class="svg-sub-sm">19 Assets · Tier Gated</text>
+
+      <line x1="575" y1="55" x2="595" y2="55" class="arrow"/>
+      <rect x="595" y="22" width="155" height="66" rx="10" class="box danger"/>
+      <text x="672" y="49" class="svg-title-sm">IAM + A2A</text>
+      <text x="672" y="68" class="svg-sub-sm">RBAC · Escalation</text>
+    </svg>""",
     "wiki": """
     <svg viewBox="0 0 760 110" class="arch-svg" role="img" aria-label="Markdown to Wiki Single Source of Truth">
       <rect x="20" y="24" width="200" height="62" rx="10" class="box accent"/>

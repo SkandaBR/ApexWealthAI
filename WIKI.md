@@ -6,7 +6,7 @@ Single-source-of-truth map linking repository `.md` specs ↔ lightweight Flask 
 ## Page Map
 | Markdown Source | Wiki Route | Purpose |
 | :--- | :--- | :--- |
-| [VISION.md](./VISION.md) | `/wiki/vision` | 12-asset shelf & HNW engineer goals |
+| [VISION.md](./VISION.md) | `/wiki/vision` | 19-asset shelf & HNW engineer goals |
 | [TECH_STACK.md](./TECH_STACK.md) | `/wiki/tech-stack` | Runtime, OpenRouter, LangGraph, NetworkX, SQLite |
 | [REQUIREMENTS.md](./REQUIREMENTS.md) | `/wiki/requirements` | 6-node graph, suitability gates, evals |
 | [RAG_PIPELINE.md](./RAG_PIPELINE.md) | `/wiki/rag-pipeline` | NetworkX 2-hop GraphRAG + citations + fallback |
@@ -22,7 +22,7 @@ flowchart LR
   GI --> JEV["jev_extractor"]
   JEV --> KB["kb_retriever (GraphRAG)"]
   KB --> MKT["mkt_bskt_anlys_recommender"]
-  MKT --> LLM["advisory_chatbot (gpt-5o-mini)"]
+  MKT --> LLM["advisory_chatbot (gpt-4o-mini)"]
   LLM --> GO["guardrail_out"]
 ```
 

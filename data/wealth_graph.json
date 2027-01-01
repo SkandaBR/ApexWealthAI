@@ -400,6 +400,181 @@
       "id": "deal:IG-CLOUD-27B"
     },
     {
+      "node_type": "AssetClass",
+      "label": "Private Credit",
+      "category_group": "Alternatives & Transfers",
+      "id": "asset:Private Credit"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "PC-DIRECT-LEND",
+      "name": "Senior Direct Lending Private Credit Fund",
+      "asset_class": "Private Credit",
+      "category_group": "Alternatives & Transfers",
+      "min_investor_tier": "Qualified_Purchaser",
+      "is_transfer_eligible": true,
+      "transfer_channel": "Alt-Transfer",
+      "typical_fee_bps": 90,
+      "description": "Floating-rate senior secured corporate lending for income yield with quarterly liquidity windows.",
+      "doc_id": "DESK-PC-01",
+      "min_investment_usd": 250000,
+      "lockup": "Quarterly repurchase offers (typically capped at 5% of NAV); semi-liquid.",
+      "desk_note": "Floating-rate senior secured direct lending private credit targeting steady income; supports Alt-Transfer.",
+      "risk_disclosure": "Qualified Purchasers only; subject to borrower default, illiquidity, and leverage risks.",
+      "active_syndicate_window": null,
+      "id": "sku:PC-DIRECT-LEND"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Venture Capital",
+      "category_group": "Alternatives & Transfers",
+      "id": "asset:Venture Capital"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "VC-TECH-LATE",
+      "name": "Late-Stage Venture Capital Fund (Commitment & Transfer)",
+      "asset_class": "Venture Capital",
+      "category_group": "Alternatives & Transfers",
+      "min_investor_tier": "Qualified_Purchaser",
+      "is_transfer_eligible": true,
+      "transfer_channel": "Alt-Transfer",
+      "typical_fee_bps": 100,
+      "description": "Series C+ AI and enterprise software venture commitments plus secondary/LP interest transfers.",
+      "doc_id": "DESK-VC-01",
+      "min_investment_usd": 250000,
+      "lockup": "Long-duration (8-12 year fund life); capital calls over 3-4 years.",
+      "desk_note": "Late-stage Series C+ venture capital commitments plus secondary LP interest transfers.",
+      "risk_disclosure": "Qualified Purchasers only; high loss-of-principal risk, zero interim liquidity, and valuation lag.",
+      "active_syndicate_window": null,
+      "id": "sku:VC-TECH-LATE"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Real Estate",
+      "category_group": "Real Assets & Inflation",
+      "id": "asset:Real Estate"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "RE-CORE-REIT",
+      "name": "Core Diversified Real Estate & REIT Sleeve",
+      "asset_class": "Real Estate",
+      "category_group": "Real Assets & Inflation",
+      "min_investor_tier": "Retail",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 35,
+      "description": "Publicly traded industrial, residential, and data-center REITs providing income and real-asset diversification.",
+      "doc_id": "DESK-RE-01",
+      "min_investment_usd": 10000,
+      "lockup": "Intraday exchange liquidity (public REITs).",
+      "desk_note": "Diversified industrial, residential, and data-center REIT exposure for income and inflation hedge.",
+      "risk_disclosure": "Real estate equities fluctuate with interest rates, occupancy, and credit conditions.",
+      "active_syndicate_window": null,
+      "id": "sku:RE-CORE-REIT"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Commodities",
+      "category_group": "Real Assets & Inflation",
+      "id": "asset:Commodities"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "CMD-GOLD-ETF",
+      "name": "Commodities & Precious Metals Hedge ETF",
+      "asset_class": "Commodities",
+      "category_group": "Real Assets & Inflation",
+      "min_investor_tier": "Retail",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 28,
+      "description": "Liquid gold and broad commodity exposure designed as an inflation and macro drawdown hedge.",
+      "doc_id": "DESK-CMD-01",
+      "min_investment_usd": 5000,
+      "lockup": "Intraday exchange liquidity.",
+      "desk_note": "Physical-backed gold and broad commodity ETF hedge against inflation and macro drawdowns.",
+      "risk_disclosure": "Commodities generate no yield and can experience sharp price volatility.",
+      "active_syndicate_window": null,
+      "id": "sku:CMD-GOLD-ETF"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Digital Assets",
+      "category_group": "Digital & Alternatives",
+      "id": "asset:Digital Assets"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "DIG-BTC-ETF",
+      "name": "Regulated Spot Digital Assets Sleeve (BTC/ETH ETFs)",
+      "asset_class": "Digital Assets",
+      "category_group": "Digital & Alternatives",
+      "min_investor_tier": "Accredited",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 25,
+      "description": "SEC-regulated spot Bitcoin and Ethereum ETFs with institutional custody inside a brokerage account.",
+      "doc_id": "DESK-DIG-01",
+      "min_investment_usd": 10000,
+      "lockup": "Intraday exchange liquidity (regulated spot ETFs).",
+      "desk_note": "Accredited+ regulated spot Bitcoin/Ethereum ETF allocation with institutional custody.",
+      "risk_disclosure": "Digital assets are highly volatile and speculative; unsuitable for capital preservation.",
+      "active_syndicate_window": null,
+      "id": "sku:DIG-BTC-ETF"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Cash Management",
+      "category_group": "Public Markets",
+      "id": "asset:Cash Management"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "CASH-TBILL-MMF",
+      "name": "Treasury Money Market & CD Sweep",
+      "asset_class": "Cash Management",
+      "category_group": "Public Markets",
+      "min_investor_tier": "Retail",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 10,
+      "description": "High-liquidity US Treasury money market funds and FDIC-insured CD ladders for idle post-vest cash.",
+      "doc_id": "DESK-CASH-01",
+      "min_investment_usd": 1000,
+      "lockup": "Same-day / T+1 liquidity.",
+      "desk_note": "US Treasury money market sweep and FDIC-insured CD ladders for idle cash awaiting deployment.",
+      "risk_disclosure": "Money market yields fluctuate with Federal Reserve rates; reinvestment risk applies.",
+      "active_syndicate_window": null,
+      "id": "sku:CASH-TBILL-MMF"
+    },
+    {
+      "node_type": "AssetClass",
+      "label": "Tax-Advantaged Wrappers",
+      "category_group": "Tax & Estate",
+      "id": "asset:Tax-Advantaged Wrappers"
+    },
+    {
+      "node_type": "ProductSKU",
+      "sku": "TAX-DAF-ROTH",
+      "name": "Tax-Advantaged Wrappers (DAF / Mega Backdoor Roth)",
+      "asset_class": "Tax-Advantaged Wrappers",
+      "category_group": "Tax & Estate",
+      "min_investor_tier": "Retail",
+      "is_transfer_eligible": true,
+      "transfer_channel": "ACATS",
+      "typical_fee_bps": 20,
+      "description": "Donor-Advised Funds (DAFs) for appreciated RSU gifting, 529 plans, and Mega Backdoor Roth coordination.",
+      "doc_id": "DESK-TAX-01",
+      "min_investment_usd": 5000,
+      "lockup": "DAF grants are irrevocable; Roth/529 withdrawal rules depend on IRS age & use criteria.",
+      "desk_note": "Donor-Advised Fund (DAF) gifting of appreciated RSUs plus Mega Backdoor Roth and 529 coordination.",
+      "risk_disclosure": "Consult a licensed CPA/tax advisor; tax benefits depend on individual filing status and IRS rules.",
+      "active_syndicate_window": null,
+      "id": "sku:TAX-DAF-ROTH"
+    },
+    {
       "node_type": "RegulatoryDoc",
       "doc_id": "HKMA-SA-2/overview",
       "section_id": "overview",
@@ -646,6 +821,16 @@
     },
     {
       "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:IPO_Lockup_Expiry",
+      "target": "sku:TAX-DAF-ROTH"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:IPO_Lockup_Expiry",
+      "target": "sku:CASH-TBILL-MMF"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
       "source": "trigger:RSU_Vest",
       "target": "sku:EQ-US-CORE"
     },
@@ -668,6 +853,16 @@
       "edge_type": "RELEVANT_FOR_TRIGGER",
       "source": "trigger:RSU_Vest",
       "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:RSU_Vest",
+      "target": "sku:TAX-DAF-ROTH"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:RSU_Vest",
+      "target": "sku:CASH-TBILL-MMF"
     },
     {
       "edge_type": "RELEVANT_FOR_TRIGGER",
@@ -696,6 +891,21 @@
     },
     {
       "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Concentrated_Stock",
+      "target": "sku:RE-CORE-REIT"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Concentrated_Stock",
+      "target": "sku:CMD-GOLD-ETF"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Idle_Cash",
+      "target": "sku:CASH-TBILL-MMF"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
       "source": "trigger:Idle_Cash",
       "target": "sku:FI-CORP-LADDER"
     },
@@ -721,6 +931,11 @@
     },
     {
       "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:Idle_Cash",
+      "target": "sku:PC-DIRECT-LEND"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
       "source": "trigger:External_PE_HF_Holdings",
       "target": "sku:PE-AI-GROWTH"
     },
@@ -728,6 +943,16 @@
       "edge_type": "RELEVANT_FOR_TRIGGER",
       "source": "trigger:External_PE_HF_Holdings",
       "target": "sku:HF-MULTISTRAT"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:External_PE_HF_Holdings",
+      "target": "sku:PC-DIRECT-LEND"
+    },
+    {
+      "edge_type": "RELEVANT_FOR_TRIGGER",
+      "source": "trigger:External_PE_HF_Holdings",
+      "target": "sku:VC-TECH-LATE"
     },
     {
       "edge_type": "RELEVANT_FOR_TRIGGER",
@@ -915,6 +1140,11 @@
       "target": "sku:OPT-COLLAR-US"
     },
     {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:EQ-US-CORE",
+      "target": "sku:TAX-DAF-ROTH"
+    },
+    {
       "edge_type": "IN_ASSET_CLASS",
       "source": "sku:MF-TAX-IDX",
       "target": "asset:Mutual Funds"
@@ -999,6 +1229,11 @@
       "note": "Corporate bond/Treasury ladder dampens total portfolio equity volatility.",
       "source": "sku:FI-CORP-LADDER",
       "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:FI-CORP-LADDER",
+      "target": "sku:CASH-TBILL-MMF"
     },
     {
       "edge_type": "COMMONLY_BUNDLED_WITH",
@@ -1157,6 +1392,16 @@
     {
       "edge_type": "COMMONLY_BUNDLED_WITH",
       "source": "sku:PE-AI-GROWTH",
+      "target": "sku:PC-DIRECT-LEND"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:PE-AI-GROWTH",
+      "target": "sku:VC-TECH-LATE"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:PE-AI-GROWTH",
       "target": "sku:SP-AUTOCALL-EQ"
     },
     {
@@ -1208,6 +1453,208 @@
       "edge_type": "COMMONLY_BUNDLED_WITH",
       "source": "sku:SYN-FI-IG-IOI",
       "target": "sku:FX-SPOT-FWD"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:PC-DIRECT-LEND",
+      "target": "asset:Private Credit"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:PC-DIRECT-LEND",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:PC-DIRECT-LEND",
+      "target": "transfer:Alt-Transfer"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:PC-DIRECT-LEND",
+      "target": "sku:PE-AI-GROWTH"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:VC-TECH-LATE",
+      "target": "asset:Venture Capital"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:VC-TECH-LATE",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:VC-TECH-LATE",
+      "target": "transfer:Alt-Transfer"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:VC-TECH-LATE",
+      "target": "sku:PE-AI-GROWTH"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:RE-CORE-REIT",
+      "target": "asset:Real Estate"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:RE-CORE-REIT",
+      "target": "tier:Retail"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:RE-CORE-REIT",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:RE-CORE-REIT",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:RE-CORE-REIT",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "HEDGES_AGAINST",
+      "note": "REIT real assets add inflation-linked income alongside fixed income.",
+      "source": "sku:RE-CORE-REIT",
+      "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:RE-CORE-REIT",
+      "target": "sku:CMD-GOLD-ETF"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:CMD-GOLD-ETF",
+      "target": "asset:Commodities"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:CMD-GOLD-ETF",
+      "target": "tier:Retail"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:CMD-GOLD-ETF",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:CMD-GOLD-ETF",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:CMD-GOLD-ETF",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "HEDGES_AGAINST",
+      "note": "Gold and commodities hedge inflation shocks and equity drawdowns.",
+      "source": "sku:CMD-GOLD-ETF",
+      "target": "sku:EQ-US-CORE"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:CMD-GOLD-ETF",
+      "target": "sku:RE-CORE-REIT"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:CMD-GOLD-ETF",
+      "target": "sku:DIG-BTC-ETF"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:DIG-BTC-ETF",
+      "target": "asset:Digital Assets"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:DIG-BTC-ETF",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:DIG-BTC-ETF",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:DIG-BTC-ETF",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:DIG-BTC-ETF",
+      "target": "sku:CMD-GOLD-ETF"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:CASH-TBILL-MMF",
+      "target": "asset:Cash Management"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:CASH-TBILL-MMF",
+      "target": "tier:Retail"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:CASH-TBILL-MMF",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:CASH-TBILL-MMF",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:CASH-TBILL-MMF",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:CASH-TBILL-MMF",
+      "target": "sku:FI-CORP-LADDER"
+    },
+    {
+      "edge_type": "IN_ASSET_CLASS",
+      "source": "sku:TAX-DAF-ROTH",
+      "target": "asset:Tax-Advantaged Wrappers"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:TAX-DAF-ROTH",
+      "target": "tier:Retail"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:TAX-DAF-ROTH",
+      "target": "tier:Accredited"
+    },
+    {
+      "edge_type": "ELIGIBLE_FOR",
+      "source": "sku:TAX-DAF-ROTH",
+      "target": "tier:Qualified_Purchaser"
+    },
+    {
+      "edge_type": "TRANSFERABLE_VIA",
+      "source": "sku:TAX-DAF-ROTH",
+      "target": "transfer:ACATS"
+    },
+    {
+      "edge_type": "COMMONLY_BUNDLED_WITH",
+      "source": "sku:TAX-DAF-ROTH",
+      "target": "sku:EQ-US-CORE"
     }
   ]
 }
