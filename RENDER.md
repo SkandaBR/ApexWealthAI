@@ -21,6 +21,10 @@
            value: 3.14.0
          - key: MOCK_MODE
            value: "false"
+         - key: CHAT_MODEL
+           value: openai/gpt-4o-mini
+         - key: JEV_MODEL
+           value: openai/gpt-4o-mini
          - key: OPENROUTER_API_KEY
            sync: false
          - key: LANGCHAIN_TRACING_V2

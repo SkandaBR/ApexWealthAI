@@ -12,8 +12,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-DEFAULT_CHAT_MODEL = "openai/gpt-5o-mini"
-DEFAULT_JEV_MODEL = "typesafe/jev"
+DEFAULT_CHAT_MODEL = "openai/gpt-4o-mini"
+DEFAULT_JEV_MODEL = "openai/gpt-4o-mini"
 
 
 def _parse_bool(value: str | None, default: bool = True) -> bool:
