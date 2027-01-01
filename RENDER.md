@@ -2,7 +2,7 @@
 **References:** [VISION.md](./VISION.md) | [TECH_STACK.md](./TECH_STACK.md) | [REQUIREMENTS.md](./REQUIREMENTS.md) | [PLAN.md](./PLAN.md) | [RAG_PIPELINE.md](./RAG_PIPELINE.md)
 
 ## Target Platform
-* **Host:** Render Free Tier Web Service (Python runtime, 512 MB RAM, auto-deploy on GitHub `initialCut` push)
+* **Host:** Render Free Tier Web Service (Python runtime, 512 MB RAM, `autoDeploy: false` — trigger manually when ready to save build minutes)
 
 ## Required Repo Artifacts
 1. **`requirements.txt`:** Must include `gunicorn` alongside `flask`, `langchain`, `langgraph`, `langsmith`, and lightweight data libs (`pandas`/`mlxtend` only—no heavy ML packages).
@@ -12,6 +12,7 @@
      - type: web
        name: apexwealth-ai
        branch: initialCut
+       autoDeploy: false
        runtime: python
        plan: free
        buildCommand: pip install -r requirements.txt

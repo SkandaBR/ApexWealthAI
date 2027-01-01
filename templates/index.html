@@ -180,6 +180,12 @@
     .msg strong { color: #ffffff; }
     .msg code { background: #0a1020; border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; color: #8be9fd; }
     .msg .cite-pill { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: rgba(79,140,255,0.16); border: 1px solid rgba(79,140,255,0.38); color: #a8cbff; margin-left: 3px; }
+    .msg.thinking { display: flex; align-items: center; gap: 8px; color: var(--muted); font-style: italic; }
+    .dots { display: inline-flex; gap: 3px; }
+    .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; animation: pulse 1.1s infinite ease-in-out; }
+    .dots i:nth-child(2) { animation-delay: 0.18s; }
+    .dots i:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes pulse { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); } 40% { opacity: 1; transform: scale(1.1); } }
     .msg.user {
       align-self: flex-end;
       background: var(--accent-soft);
@@ -359,6 +365,26 @@
     }
     .glossary-item strong { color: #ffd485; }
     .glossary-item span { color: var(--muted); }
+    .msg, .rec-meta, .event-item { overflow-wrap: anywhere; }
+    @media (max-width: 640px) {
+      header { position: static; padding: 12px 14px; gap: 10px; }
+      .brand h1 { font-size: 16px; }
+      .wiki-bar, .flow-strip, .glossary-wrap { padding: 0 12px; }
+      .wiki-bar a, .flow-step { min-height: 34px; display: inline-flex; align-items: center; }
+      main { padding: 12px; gap: 14px; }
+      .card { padding: 14px; }
+      .metric-grid { grid-template-columns: 1fr; }
+      .chat-log { height: clamp(260px, 46vh, 380px); padding: 10px; }
+      .msg { max-width: 96%; }
+      .scenario-bar button { min-height: 38px; padding: 8px 11px; }
+      .composer { flex-direction: column; }
+      .composer textarea, select, input[type="text"], input[type="number"] { font-size: 16px; }
+      .composer textarea { height: 64px; }
+      .composer button.primary { min-height: 44px; width: 100%; }
+      .ioi-row { flex-direction: column; align-items: stretch; }
+      .ioi-row input[type="number"] { width: 100% !important; min-height: 42px; }
+      button.ioi-btn { min-height: 42px; width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -943,6 +969,30 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
       }
     }
 
+    function showThinking() {
+      const stages = [
+        "1/6 guardrail_in (PII & injection check)…",
+        "2/6 jev_extractor (tier & intent)…",
+        "3/6 kb_retriever (GraphRAG + BM25/RRF)…",
+        "4/6 mkt_bskt_anlys_recommender…",
+        "5/6 advisory_chatbot (gpt-4o-mini)…",
+        "6/6 guardrail_out (suitability & citations)…"
+      ];
+      const log = document.getElementById("chat-log");
+      const div = document.createElement("div");
+      div.className = "msg assistant thinking";
+      div.innerHTML = `<span class="dots"><i></i><i></i><i></i></span><span class="stage-text">${stages[0]}</span>`;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      let idx = 0;
+      const label = div.querySelector(".stage-text");
+      const timer = setInterval(() => {
+        idx = Math.min(idx + 1, stages.length - 1);
+        label.textContent = stages[idx];
+      }, 1100);
+      return () => { clearInterval(timer); div.remove(); };
+    }
+
     async function sendMessage() {
       const input = document.getElementById("chat-input");
       const sendBtn = document.getElementById("send-btn");
@@ -953,6 +1003,7 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
       input.value = "";
       sendBtn.disabled = true;
       sendBtn.textContent = "…";
+      const stopThinking = showThinking();
 
       try {
         const tierOverride = document.getElementById("tier-select").value;
@@ -969,6 +1020,7 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
           })
         });
         const data = await res.json();
+        stopThinking();
         if (!res.ok) {
           appendMessage("assistant", data.error || "Request failed.", "blocked");
           return;
@@ -986,8 +1038,10 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
         renderRagContext(data.retrieved_context || null);
         renderGuardrails(data.guardrail_events || [], data.blocked);
       } catch (err) {
+        stopThinking();
         appendMessage("assistant", `Network error: ${err.message}`, "blocked");
       } finally {
+        stopThinking();
         sendBtn.disabled = false;
         sendBtn.textContent = "Send";
       }

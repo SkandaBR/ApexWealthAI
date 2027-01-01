@@ -2,6 +2,7 @@ services:
   - type: web
     name: apexwealth-ai
     branch: initialCut
+    autoDeploy: false
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
