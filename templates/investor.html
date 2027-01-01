@@ -59,10 +59,17 @@
       margin-bottom: 12px;
     }
     .msg {
-      padding: 10px 14px; border-radius: 12px; font-size: 13.5px; line-height: 1.55;
-      white-space: pre-wrap; max-width: 88%;
+      padding: 12px 15px; border-radius: 12px; font-size: 13.5px; line-height: 1.55;
+      max-width: 90%;
     }
-    .msg.user { align-self: flex-end; background: rgba(79,140,255,0.18); border: 1px solid rgba(79,140,255,0.4); }
+    .msg p { margin: 0 0 8px; }
+    .msg p:last-child { margin-bottom: 0; }
+    .msg ul, .msg ol { margin: 6px 0 8px; padding-left: 20px; }
+    .msg li { margin-bottom: 4px; }
+    .msg strong { color: #ffffff; }
+    .msg code { background: #0a1020; border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #8be9fd; }
+    .msg .cite-pill { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: rgba(79,140,255,0.16); border: 1px solid rgba(79,140,255,0.38); color: #a8cbff; margin-left: 3px; }
+    .msg.user { align-self: flex-end; background: rgba(79,140,255,0.18); border: 1px solid rgba(79,140,255,0.4); white-space: pre-wrap; }
     .msg.assistant { align-self: flex-start; background: var(--panel-alt); border: 1px solid var(--border); }
     .msg.blocked { align-self: flex-start; background: rgba(255,107,107,0.14); border: 1px solid rgba(255,107,107,0.45); }
     .composer { display: flex; gap: 8px; }
@@ -167,11 +174,48 @@
       sendMessage();
     }
 
+    function formatInlineMd(raw) {
+      let s = escapeHtml(raw);
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      s = s.replace(/\[Source:\s*([^\]]+)\]/g, '<span class="cite-pill">Source: $1</span>');
+      return s;
+    }
+
+    function renderMarkdownSafe(text) {
+      const lines = String(text ?? "").split(/\r?\n/);
+      const out = [];
+      let listTag = null;
+      const closeList = () => { if (listTag) { out.push(`</${listTag}>`); listTag = null; } };
+      for (const raw of lines) {
+        const t = raw.trim();
+        if (!t) { closeList(); continue; }
+        const ol = t.match(/^\d+\.\s+(.*)$/);
+        const ul = t.match(/^[-*]\s+(.*)$/);
+        if (ol) {
+          if (listTag !== "ol") { closeList(); listTag = "ol"; out.push("<ol>"); }
+          out.push(`<li>${formatInlineMd(ol[1])}</li>`);
+        } else if (ul) {
+          if (listTag !== "ul") { closeList(); listTag = "ul"; out.push("<ul>"); }
+          out.push(`<li>${formatInlineMd(ul[1])}</li>`);
+        } else {
+          closeList();
+          out.push(`<p>${formatInlineMd(t)}</p>`);
+        }
+      }
+      closeList();
+      return out.join("");
+    }
+
     function addMsg(role, text, blocked = false) {
       const log = document.getElementById("chat-log");
       const div = document.createElement("div");
       div.className = `msg ${blocked ? "blocked" : role}`;
-      div.textContent = text;
+      if (role === "user") {
+        div.textContent = text;
+      } else {
+        div.innerHTML = renderMarkdownSafe(text);
+      }
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
     }
