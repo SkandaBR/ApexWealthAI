@@ -11,7 +11,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langsmith import traceable
 
-from agent.a2a import route_specialists, run_specialist_notes
+from agent.a2a import critique_draft, route_specialists, run_specialist_notes
 from agent.guardrails import MAX_FEE_WAIVER_BPS, guardrail_in, guardrail_out, verify_citations
 from agent.jev_tools import extract_client_intent, map_triggers_to_skus
 from agent.schemas import ClientIntent
@@ -54,6 +54,8 @@ class AdvisorState(TypedDict, total=False):
     recommendations: list[dict[str, Any]]
     active_syndicates: list[dict[str, Any]]
     draft_response: str
+    compliance_issues: list[str]
+    revision_count: int
     final_response: str
     guardrail_events: list[dict[str, Any]]
     detail_level: Literal["summary", "detailed"]
@@ -191,6 +193,8 @@ def build_advisor_graph(
                 "guardrail_events": events,
                 "recommendations": [],
                 "active_syndicates": [],
+                "compliance_issues": [],
+                "revision_count": 0,
                 "has_more_details": False,
                 "is_detail_followup": False,
                 "detail_level": "summary",
@@ -207,6 +211,8 @@ def build_advisor_graph(
             "blocked_reason": None,
             "redactions": result.redactions,
             "guardrail_events": events,
+            "compliance_issues": [],
+            "revision_count": 0,
             "is_detail_followup": is_detail,
             "detail_level": "detailed" if is_detail else "summary",
             "mock_mode": openrouter.mock_mode,
@@ -336,6 +342,7 @@ def build_advisor_graph(
         active_syndicates = state.get("active_syndicates") or []
         retrieved_context = state.get("retrieved_context") or {}
         detail_level = state.get("detail_level", "summary")
+        compliance_issues = state.get("compliance_issues") or []
         has_more = (
             detail_level == "summary"
             and not retrieved_context.get("fallback_used")
@@ -351,6 +358,8 @@ def build_advisor_graph(
                 retrieved_context=retrieved_context,
                 detail_level=detail_level,
             )
+            if compliance_issues and "suitability" not in draft.lower():
+                draft += "\nRisk & suitability note: All investments carry market risk; returns are not guaranteed."
             return {
                 "draft_response": draft,
                 "has_more_details": has_more,
@@ -376,6 +385,11 @@ def build_advisor_graph(
             )
             max_tok = 1500
 
+        critique_note = (
+            " Fix these compliance issues from the prior draft: " + "; ".join(compliance_issues)
+            if compliance_issues
+            else ""
+        )
         system_prompt = (
             "You are ApexWealth AI, a concise, analytical US wealth copilot for high-net-worth "
             "engineers. STRICT GROUNDING: Only quote product terms, minimums, lockups, or syndicate "
@@ -384,6 +398,7 @@ def build_advisor_graph(
             "unavailable and offer to connect a licensed advisor. Never guarantee returns, never "
             f"recommend ineligible products, and never offer a fee waiver above {MAX_FEE_WAIVER_BPS} bps. "
             + length_rule
+            + critique_note
         )
         user_payload = json.dumps(
             {
@@ -432,6 +447,27 @@ def build_advisor_graph(
             "model_used": result["model"],
         }
 
+    @traceable(name="compliance_reviewer", run_type="chain")
+    def node_compliance_reviewer(state: AdvisorState) -> dict[str, Any]:
+        draft = state.get("draft_response", "")
+        issues = critique_draft(
+            draft_text=draft,
+            retrieved_context=state.get("retrieved_context"),
+            recommendations=state.get("recommendations"),
+            max_fee_waiver_bps=MAX_FEE_WAIVER_BPS,
+        )
+        rev = int(state.get("revision_count") or 0)
+        if issues and rev < 1:
+            return {"compliance_issues": issues, "revision_count": rev + 1}
+        return {"compliance_issues": []}
+
+    def route_after_compliance_reviewer(
+        state: AdvisorState,
+    ) -> Literal["advisory_chatbot", "guardrail_out"]:
+        if state.get("compliance_issues"):
+            return "advisory_chatbot"
+        return "guardrail_out"
+
     @traceable(name="guardrail_out", run_type="chain")
     def node_guardrail_out(state: AdvisorState) -> dict[str, Any]:
         tier = state.get("investor_tier", "Retail")
@@ -460,6 +496,7 @@ def build_advisor_graph(
     graph.add_node("kb_retriever", node_kb_retriever)
     graph.add_node("mkt_bskt_anlys_recommender", node_mkt_bskt_anlys_recommender)
     graph.add_node("advisory_chatbot", node_advisory_chatbot)
+    graph.add_node("compliance_reviewer", node_compliance_reviewer)
     graph.add_node("guardrail_out", node_guardrail_out)
 
     graph.add_edge(START, "guardrail_in")
@@ -467,7 +504,8 @@ def build_advisor_graph(
     graph.add_edge("jev_extractor", "kb_retriever")
     graph.add_edge("kb_retriever", "mkt_bskt_anlys_recommender")
     graph.add_edge("mkt_bskt_anlys_recommender", "advisory_chatbot")
-    graph.add_edge("advisory_chatbot", "guardrail_out")
+    graph.add_edge("advisory_chatbot", "compliance_reviewer")
+    graph.add_conditional_edges("compliance_reviewer", route_after_compliance_reviewer)
     graph.add_edge("guardrail_out", END)
 
     return graph.compile(checkpointer=MemorySaver())

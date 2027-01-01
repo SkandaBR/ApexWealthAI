@@ -17,6 +17,12 @@ Ground all HNW investor conversations in a verifiable multi-asset knowledge base
 3. **LangGraph Integration (`agent/graph.py`):**
    * Insert `kb_retriever` node between `jev_extractor` and `mkt_bskt_anlys_recommender` so both `mkt_bskt_anlys_recommender` and `advisory_chatbot` receive grounded `retrieved_context` with `[Source: SKU/DocID]` citations.
 
+## Two-Phase Operating Modes (Index vs. Real-Time Query)
+| Mode | Command / Entry | What It Does | Visibility Output |
+| :--- | :--- | :--- | :--- |
+| **Index Mode** *(offline / auto-seed)* | `python -m scripts.reindex_rag` *(or `--no-embed`)* | Extracts `HKMA regulation.pdf` → `data/regulatory_chunks.json`, builds `data/wealth_graph.json`, and pre-warms SHA-256 hash-keyed `data/embeddings_cache.json` (unchanged chunks are never re-embedded). | `regulatory_chunks`, `graph_nodes`, `graph_edges`, `embed_cache_hits`, `newly_embedded` |
+| **Real-Time Query Mode** *(per chat turn)* | `GraphRAGRetriever.retrieve()` | Loads `wealth_graph.json` once into RAM; embeds **only the 1 live query** + any cache misses; runs 2-hop tier-gated traversal → **BM25 + RRF** → citation check. | `retrieval_method`, `index_mode`, `embedding_cache_hits/misses`, `retrieval_latency_ms` (shown live in `/advisor` card badge) |
+
 ## Proactive Conversation Triggers (Engage & Grounded Exploration)
 Instruct `advisory_chatbot` (`gpt-5o-mini`) to detect curiosity or portfolio gaps and proactively invite grounded exploration using knowledge-base prompts such as:
 * **Liquidity / RSU Trigger:** *"Would you like to walk through how an OTC zero-cost collar or listed options overlay compares against a 10b5-1 diversification schedule in our product desk notes?"*

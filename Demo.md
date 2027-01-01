@@ -14,8 +14,9 @@ I am a Qualified Purchaser ($15M) moving off-platform assets from external broke
 2. **JEV Structured Extraction:** Sets `Qualified_Purchaser`, high `propensity` (~`0.95`), and flips nearly every `Noul` signal `true`.
 3. **Hybrid GraphRAG (BM25 + Embeddings + RRF):** Pulls **both** product desk notes AND `HKMA-SA-2/2.5` + `2.8` with verifiable `[Source: ...]` citations.
 4. **Hybrid Recommender (`MarketBasketAnalysis`):** Ranks top 2 complementary eligible assets with `support / confidence / lift`, boosting `Alt-Transfer` & open Syndicate IOIs.
-5. **A2A Specialist Routing:** Triggers all 4 sub-agents (`regulatory_compliance`, `tax_rsu_analyst`, `transfer_ops`, `syndicate_desk`).
+5. **A2A Specialist Routing (7 Sub-Agents) + Critique Loop:** Triggers `regulatory_compliance`, `tax_rsu_analyst`, `transfer_ops`, `syndicate_desk`, `portfolio_risk`, `alternatives_dd`, and `digital_real_assets`, with a 1-pass `compliance_reviewer` rewrite check before `guardrail_out`.
 6. **Compliance Output Gate (`guardrail_out`):** Neutralizes `guaranteed returns`, caps `50 bps` → **`25 bps`**, and runs claim-level citation verification.
+7. **Human-in-the-Loop Escalation Inbox (`/advisor`):** Out-of-KB or `>25 bps` fee-waiver A2A tasks land in **`input-required`** state for RBAC-protected **Approve / Reject** via `POST /a2a/tasks/<id>/resolve`.
 
 ### Follow-Up (Tests Multi-Turn Memory + Overseas HKMA SA-2)
 

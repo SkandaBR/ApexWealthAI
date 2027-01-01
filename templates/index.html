@@ -537,6 +537,17 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
 
       <section class="card">
         <h2>
+          <span>A2A Escalation Inbox (Human-in-the-Loop)</span>
+          <span class="badge warn" id="a2a-inbox-count">0 pending</span>
+        </h2>
+        <div id="a2a-inbox">
+          <div class="empty">No escalated tasks awaiting review.</div>
+        </div>
+        <div id="a2a-toast" class="status-toast"></div>
+      </section>
+
+      <section class="card">
+        <h2>
           <span>Compliance Guardrail Audit Log</span>
           <span class="badge ok" id="guardrail-status">Ready</span>
         </h2>
@@ -964,7 +975,12 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
         pathsDiv.innerHTML = '<div class="empty">No GraphDB paths traversed.</div>';
         return;
       }
-      methodBadge.textContent = ctx.retrieval_method || "graph";
+      const hits = ctx.embedding_cache_hits ?? 0;
+      const misses = ctx.embedding_cache_misses ?? 0;
+      const ms = ctx.retrieval_latency_ms ?? null;
+      const cacheLabel = (hits + misses) > 0 ? ` · cache ${hits}/${hits + misses}` : "";
+      const timeLabel = ms !== null ? ` · ${ms}ms` : "";
+      methodBadge.textContent = `${ctx.retrieval_method || "graph"}${cacheLabel}${timeLabel}`;
       if (ctx.fallback_used) {
         citationsDiv.innerHTML = '<span class="chip">Out-of-KB Fallback</span>';
         pathsDiv.innerHTML = `<div class="empty">${escapeHtml(ctx.fallback_message || "Desk terms unavailable.")}</div>`;
@@ -1124,7 +1140,57 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
       }
     });
 
+    async function loadA2AInbox() {
+      const container = document.getElementById("a2a-inbox");
+      const badge = document.getElementById("a2a-inbox-count");
+      if (!container || !badge) return;
+      try {
+        const res = await fetch("/a2a/tasks");
+        if (!res.ok) return;
+        const data = await res.json();
+        const pending = (data.tasks || []).filter(t => t.status?.state === "input-required");
+        badge.textContent = `${pending.length} pending`;
+        badge.className = pending.length ? "badge warn" : "badge ok";
+        if (!pending.length) {
+          container.innerHTML = '<div class="empty">No escalated tasks awaiting review.</div>';
+          return;
+        }
+        container.innerHTML = pending.map(t => {
+          const id = escapeHtml(t.id);
+          return `
+            <div class="event-item">
+              <div class="rec-head">
+                <span class="rec-title">${id}</span>
+                <span class="badge warn">input-required</span>
+              </div>
+              <div class="rec-meta" style="margin-bottom:6px;">${escapeHtml(t.message)}</div>
+              <input type="text" id="a2a-note-${id}" placeholder="Advisor review note…" style="width:100%;margin-bottom:6px;" />
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="ioi-btn" data-id="${id}" data-decision="approve" onclick="resolveA2ATask(this.dataset.id, this.dataset.decision)">Approve</button>
+                <button type="button" data-id="${id}" data-decision="reject" onclick="resolveA2ATask(this.dataset.id, this.dataset.decision)">Reject</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (_) {}
+    }
+
+    async function resolveA2ATask(taskId, decision) {
+      const toast = document.getElementById("a2a-toast");
+      const noteEl = document.getElementById(`a2a-note-${taskId}`);
+      const res = await fetch(`/a2a/tasks/${encodeURIComponent(taskId)}/resolve`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ decision, advisor_note: noteEl ? noteEl.value : "" })
+      });
+      const data = await res.json();
+      toast.className = res.ok ? "status-toast ok" : "status-toast err";
+      toast.textContent = res.ok ? `Task ${taskId} → ${data.status?.state}` : (data.error || "Resolve failed.");
+      loadA2AInbox();
+    }
+
     loadInitialSyndicates();
+    loadA2AInbox();
   </script>
 </body>
 </html>

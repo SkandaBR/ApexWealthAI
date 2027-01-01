@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from flask_cors import CORS
 
-from agent.a2a import build_agent_card, execute_a2a_task
+from agent.a2a import build_agent_card, execute_a2a_task, resolve_a2a_task
 from agent.graph import build_advisor_graph
 from evals.run_evals import evaluate_suite
 from services.data_gen import generate_transactions, save_transactions, seed_sqlite
@@ -533,6 +533,44 @@ def create_app(
         if not row:
             return jsonify({"error": f"Task not found: {task_id}"}), 404
         return jsonify(json.loads(row[0]))
+
+    @app.post("/a2a/tasks/<task_id>/resolve")
+    @require_roles("advisor", "compliance", "admin")
+    def resolve_task(task_id: str):
+        payload: dict[str, Any] = request.get_json(silent=True) or {}
+        decision = str(payload.get("decision", "")).strip().lower()
+        if decision not in {"approve", "reject"}:
+            return jsonify({"error": "decision must be 'approve' or 'reject'."}), 400
+        advisor_note = str(payload.get("advisor_note", "")).strip()
+        response_override = payload.get("response_override")
+        user = get_current_user() or {}
+
+        with _connect_db(app.config["DB_PATH"]) as conn:
+            row = conn.execute(
+                "SELECT payload_json FROM a2a_tasks WHERE id = ?",
+                (task_id,),
+            ).fetchone()
+            if not row:
+                return jsonify({"error": f"Task not found: {task_id}"}), 404
+            task = json.loads(row[0])
+            updated = resolve_a2a_task(
+                task=task,
+                decision=decision,
+                reviewer_email=str(user.get("email", "advisor")),
+                advisor_note=advisor_note,
+                response_override=str(response_override) if response_override is not None else None,
+            )
+            conn.execute(
+                "UPDATE a2a_tasks SET status_state = ?, status_message = ?, payload_json = ? WHERE id = ?",
+                (
+                    updated["status"]["state"],
+                    updated["status"]["message"],
+                    json.dumps(updated),
+                    task_id,
+                ),
+            )
+            conn.commit()
+        return jsonify(updated)
 
     return app
 

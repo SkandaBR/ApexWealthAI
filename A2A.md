@@ -14,8 +14,13 @@ flowchart LR
   R --> S2["tax_rsu_analyst"]
   R --> S3["transfer_ops"]
   R --> S4["syndicate_desk"]
+  R --> S5["portfolio_risk"]
+  R --> S6["alternatives_dd"]
+  R --> S7["digital_real_assets"]
+  G --> CR["compliance_reviewer<br/>1-pass critique loop"]
   G --> DB["SQLite: a2a_tasks"]
   DB --> ST["completed · input-required · failed"]
+  ST --> RES["POST /a2a/tasks/&lt;id&gt;/resolve<br/>(advisor/compliance RBAC)"]
 ```
 
 ## Specialist Sub-Agents (`agent/a2a.py`)
@@ -25,14 +30,18 @@ flowchart LR
 | `tax_rsu_analyst` | RSU/ISO vesting, concentrated stock collars, direct-index tax-loss harvesting, 10b5-1 schedules | `rsu`, `tax`, `collar`, `etf` |
 | `transfer_ops` | ACATS (3–5 business days) and Alt-Transfer GP/LP consent checklists (15–45 business days) | `acats`, `alt-transfer`, `pe`, `hedge-fund` |
 | `syndicate_desk` | Open Equity / Fixed Income Syndicate IOI windows, minimums, and human-advisor escalations | `ipo`, `syndicate`, `ioi`, `escalation` |
+| `portfolio_risk` | Single-stock concentration, correlation, currency risk, and downside-hedging overlays | `risk`, `collar`, `otc`, `fx`, `hedging` |
+| `alternatives_dd` | Due diligence on PE/VC/Private Credit/HF lockups, J-curve drag, capital calls, and liquidity gates | `pe`, `vc`, `private-credit`, `hedge-fund`, `lockup` |
+| `digital_real_assets` | Inflation-linked REITs, gold/commodities hedges, and Accredited+ regulated spot BTC/ETH ETFs | `reit`, `gold`, `commodities`, `crypto`, `btc` |
 
 ## HTTP Endpoints (`app.py`)
 | Endpoint | Purpose |
 | :--- | :--- |
-| `GET /.well-known/agent.json` | Publishes the `a2a/0.2` AgentCard (`capabilities`, input/output modes, 4 skills) |
+| `GET /.well-known/agent.json` | Publishes the `a2a/0.2` AgentCard (`capabilities`, input/output modes, 7 skills) |
 | `POST /a2a/tasks` | Executes a turn via the LangGraph pipeline (enforces IAM tier check for signed-in investors) and persists the task in SQLite `a2a_tasks` |
 | `GET /a2a/tasks` | Lists the 20 most recent A2A tasks |
 | `GET /a2a/tasks/<task_id>` | Fetches a persisted task's status, artifacts, and guardrail events |
+| `POST /a2a/tasks/<task_id>/resolve` | RBAC (`advisor`/`compliance`/`admin`) approves (`→ completed`) or rejects (`→ failed`) an `input-required` escalation |
 
 ## Task Lifecycle States
 | State | Trigger |

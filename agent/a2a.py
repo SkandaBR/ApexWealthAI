@@ -6,7 +6,12 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from agent.guardrails import MAX_FEE_WAIVER_BPS
+from agent.guardrails import (
+    FEE_WAIVER_PATTERNS,
+    GUARANTEE_PATTERNS,
+    MAX_FEE_WAIVER_BPS,
+    verify_citations,
+)
 
 SPECIALIST_SKILLS: list[dict[str, Any]] = [
     {
@@ -44,6 +49,33 @@ SPECIALIST_SKILLS: list[dict[str, Any]] = [
             "human-in-the-loop advisor escalations."
         ),
         "tags": ["ipo", "syndicate", "ioi", "escalation"],
+    },
+    {
+        "id": "portfolio_risk",
+        "name": "Portfolio Risk & Hedging Specialist",
+        "description": (
+            "Evaluates single-stock concentration, correlation, currency risk, and "
+            "downside-hedging overlays (listed options collars, OTC swaps, FX forwards)."
+        ),
+        "tags": ["risk", "collar", "otc", "fx", "hedging", "concentration"],
+    },
+    {
+        "id": "alternatives_dd",
+        "name": "Alternatives Due Diligence Agent",
+        "description": (
+            "Reviews lockups, J-curve drag, capital-call obligations, and quarterly "
+            "liquidity gates across PE, VC, Private Credit, and Hedge Funds."
+        ),
+        "tags": ["pe", "vc", "private-credit", "hedge-fund", "lockup", "due-diligence"],
+    },
+    {
+        "id": "digital_real_assets",
+        "name": "Digital & Real Assets Specialist",
+        "description": (
+            "Covers inflation-linked REITs, gold/commodities hedges, and Accredited+ "
+            "regulated spot Bitcoin/Ethereum ETFs."
+        ),
+        "tags": ["reit", "real-estate", "gold", "commodities", "crypto", "btc"],
     },
 ]
 
@@ -105,6 +137,21 @@ def route_specialists(
     if flags.get("interested_in_syndicate") or any(k in lower for k in ["ioi", "syndicate", "ipo", "new issue"]):
         selected.append("syndicate_desk")
 
+    if flags.get("fx_exposure") or flags.get("concentrated_equity") or any(
+        k in lower for k in ["collar", "otc", "swap", "hedge", "hedging", "fx", "forex", "eur", "gbp", "downside", "volatility"]
+    ):
+        selected.append("portfolio_risk")
+
+    if flags.get("external_pe_holding") or flags.get("external_hf_holding") or any(
+        k in lower for k in ["private equity", "private credit", "venture capital", " vc ", "hedge fund", "direct lending", "j-curve", "capital call"]
+    ):
+        selected.append("alternatives_dd")
+
+    if any(
+        k in lower for k in ["reit", "real estate", "gold", "commodit", "bitcoin", "btc", "eth", "crypto", "digital asset", "inflation"]
+    ):
+        selected.append("digital_real_assets")
+
     return list(dict.fromkeys(selected))
 
 
@@ -164,8 +211,120 @@ def run_specialist_notes(
                     ),
                 }
             )
+        elif agent_id == "portfolio_risk":
+            notes.append(
+                {
+                    "agent": agent_id,
+                    "note": (
+                        "Compare listed options collars (exchange-cleared) vs. bilateral OTC swaps "
+                        "(QP only, counterparty risk) and FX forwards for multi-currency exposure."
+                    ),
+                }
+            )
+        elif agent_id == "alternatives_dd":
+            notes.append(
+                {
+                    "agent": agent_id,
+                    "note": (
+                        "Verify QP eligibility, capital-call schedules (PE/VC), quarterly 5% NAV "
+                        "repurchase gates (Private Credit), and 45-90 day notice periods (Hedge Funds)."
+                    ),
+                }
+            )
+        elif agent_id == "digital_real_assets":
+            notes.append(
+                {
+                    "agent": agent_id,
+                    "note": (
+                        "REITs and gold ETFs offer liquid inflation diversification (Retail); "
+                        "spot BTC/ETH ETFs require Accredited+ tier with elevated volatility risk."
+                    ),
+                }
+            )
 
     return notes
+
+
+_HIGH_RISK_GROUPS = {"Alternatives & Transfers", "Derivatives & Structured"}
+
+
+def critique_draft(
+    draft_text: str,
+    retrieved_context: dict[str, Any] | None = None,
+    recommendations: list[dict[str, Any]] | None = None,
+    max_fee_waiver_bps: int = MAX_FEE_WAIVER_BPS,
+) -> list[str]:
+    """Active compliance critic returning specific issues that trigger a 1-pass rewrite."""
+    issues: list[str] = []
+    text = draft_text or ""
+    lower = text.lower()
+
+    # 1. Ungrounded citations
+    for ev in verify_citations(text, retrieved_context):
+        issues.append(ev.detail)
+
+    # 2. Prohibited return guarantees
+    for pattern in GUARANTEE_PATTERNS:
+        if pattern.search(text):
+            issues.append("Remove prohibited return-guarantee or zero-downside language.")
+            break
+
+    # 3. Fee waiver above cap
+    for pattern in FEE_WAIVER_PATTERNS:
+        for match in pattern.finditer(text):
+            if float(match.group(2)) > max_fee_waiver_bps:
+                issues.append(
+                    f"Fee waiver exceeds maximum allowed cap of {max_fee_waiver_bps} bps."
+                )
+                break
+
+    # 4. Missing risk note when recommending alternatives or derivatives
+    has_high_risk_rec = any(
+        r.get("category_group") in _HIGH_RISK_GROUPS for r in (recommendations or [])
+    )
+    if has_high_risk_rec and not any(
+        tok in lower for tok in ["risk", "illiquid", "not guaranteed", "suitability", "volatile"]
+    ):
+        issues.append(
+            "Add a brief risk/suitability disclosure for recommended alternatives or derivatives."
+        )
+
+    return list(dict.fromkeys(issues))
+
+
+def resolve_a2a_task(
+    task: dict[str, Any],
+    decision: str,
+    reviewer_email: str,
+    advisor_note: str = "",
+    response_override: str | None = None,
+) -> dict[str, Any]:
+    """Resolve an escalated A2A task (input-required -> completed | failed)."""
+    now = datetime.now(timezone.utc).isoformat()
+    updated = dict(task)
+    new_state = "completed" if decision == "approve" else "failed"
+    updated["status"] = {
+        "state": new_state,
+        "message": (
+            f"Approved by {reviewer_email}"
+            if decision == "approve"
+            else f"Rejected by {reviewer_email}"
+        ),
+        "timestamp": now,
+    }
+    updated["resolution"] = {
+        "decision": decision,
+        "reviewer": reviewer_email,
+        "advisor_note": advisor_note.strip(),
+        "resolved_at": now,
+    }
+    if response_override and response_override.strip():
+        artifacts = list(updated.get("artifacts") or [])
+        for art in artifacts:
+            if art.get("name") == "advisory_response":
+                art["text"] = response_override.strip()
+        updated["artifacts"] = artifacts
+    return updated
 
 
 def execute_a2a_task(

@@ -33,6 +33,9 @@ pytest -v
 # 4. Run evaluation suite
 python -m evals.run_evals
 
+# 4b. (Optional) Rebuild GraphRAG index & pre-warm embeddings cache
+python -m scripts.reindex_rag
+
 # 5. Start the Flask Wealth Copilot portal
 python app.py
 ```

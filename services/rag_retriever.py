@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import math
 import re
+import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -17,7 +20,12 @@ from services.openrouter_client import OpenRouterClient
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 DEFAULT_EMBED_MODEL = "openai/text-embedding-3-small"
+DEFAULT_EMBED_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "embeddings_cache.json"
 logger = logging.getLogger(__name__)
+
+
+def _content_hash(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 # Keywords indicating a query likely falls outside the wealth management shelf
 DOMAIN_ANCHOR_TOKENS = {
@@ -198,9 +206,32 @@ class GraphRAGRetriever:
         self,
         graph_path: Path | None = None,
         client: OpenRouterClient | None = None,
+        embed_cache_path: Path | None = None,
     ) -> None:
         self.graph: nx.DiGraph = load_wealth_graph(graph_path)
         self.client = client or OpenRouterClient()
+        self.embed_cache_path: Path = embed_cache_path or DEFAULT_EMBED_CACHE_PATH
+        self._embed_cache: dict[str, dict[str, Any]] = self._load_embed_cache()
+
+    def _load_embed_cache(self) -> dict[str, dict[str, Any]]:
+        if not self.embed_cache_path.exists():
+            return {}
+        try:
+            data = json.loads(self.embed_cache_path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except Exception as exc:
+            logger.warning("Failed to load embeddings cache (%s); starting fresh.", exc)
+            return {}
+
+    def _save_embed_cache(self) -> None:
+        try:
+            self.embed_cache_path.parent.mkdir(parents=True, exist_ok=True)
+            self.embed_cache_path.write_text(
+                json.dumps(self._embed_cache),
+                encoding="utf-8",
+            )
+        except Exception as exc:
+            logger.warning("Failed to persist embeddings cache: %s", exc)
 
     def _build_chunk_text(self, node_data: dict[str, Any], paths: list[str]) -> str:
         sku = node_data["sku"]
@@ -227,24 +258,72 @@ class GraphRAGRetriever:
             parts.append("Graph Relations: " + "; ".join(paths[:3]))
         return " | ".join(parts)
 
-    def _rank_chunks(self, query: str, chunks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    def _rank_chunks(
+        self,
+        query: str,
+        chunks: list[dict[str, Any]],
+    ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         if not chunks:
-            return []
+            return [], {
+                "embedding_cache_hits": 0,
+                "embedding_cache_misses": 0,
+                "index_mode": "empty",
+            }
         texts = [c["text"] for c in chunks]
         bm25 = _bm25_scores(query, texts)
         bm25_order = sorted(range(len(chunks)), key=lambda i: bm25[i], reverse=True)
 
-        # Live hybrid RRF: BM25 + OpenRouter embeddings when MOCK_MODE=false and API key is set
+        # Live hybrid RRF: BM25 + cached OpenRouter embeddings when MOCK_MODE=false and API key is set
         method = "bm25_tfidf_rrf"
+        index_mode = "mock_tfidf"
+        cache_hits = 0
+        cache_misses = 0
         semantic_scores: list[float] | None = None
+
         if not self.client.mock_mode and self.client.api_key:
             try:
-                vectors = self.client.embed([query] + texts, model=DEFAULT_EMBED_MODEL)
+                doc_vectors: list[list[float] | None] = [None] * len(chunks)
+                miss_indices: list[int] = []
+                miss_texts: list[str] = []
+                miss_keys: list[tuple[str, str]] = []
+
+                for i, c in enumerate(chunks):
+                    doc_id = str(c.get("doc_id") or c.get("sku") or f"chunk-{i}")
+                    h = _content_hash(c["text"])
+                    cached = self._embed_cache.get(doc_id)
+                    if (
+                        isinstance(cached, dict)
+                        and cached.get("hash") == h
+                        and cached.get("model") == DEFAULT_EMBED_MODEL
+                        and isinstance(cached.get("embedding"), list)
+                    ):
+                        doc_vectors[i] = cached["embedding"]
+                        cache_hits += 1
+                    else:
+                        miss_indices.append(i)
+                        miss_texts.append(c["text"])
+                        miss_keys.append((doc_id, h))
+                        cache_misses += 1
+
+                # Always embed the 1 live query + only uncached/changed chunks
+                vectors = self.client.embed([query] + miss_texts, model=DEFAULT_EMBED_MODEL)
                 q_vec = vectors[0]
-                semantic_scores = [_cosine_dense(q_vec, doc_vec) for doc_vec in vectors[1:]]
+                if miss_indices:
+                    for idx, (doc_id, h), vec in zip(miss_indices, miss_keys, vectors[1:]):
+                        doc_vectors[idx] = vec
+                        self._embed_cache[doc_id] = {
+                            "hash": h,
+                            "model": DEFAULT_EMBED_MODEL,
+                            "embedding": vec,
+                        }
+                    self._save_embed_cache()
+
+                semantic_scores = [_cosine_dense(q_vec, v or []) for v in doc_vectors]
                 method = f"bm25_{DEFAULT_EMBED_MODEL}_rrf"
+                index_mode = "pre_indexed_cache" if cache_misses == 0 else "incremental_cache_update"
             except Exception as exc:
                 logger.warning("OpenRouter embedding failed; falling back to BM25+TF-IDF RRF: %s", exc)
+                index_mode = "tfidf_fallback"
 
         if semantic_scores is None:
             semantic_scores = _tfidf_similarity(query, texts)
@@ -256,7 +335,12 @@ class GraphRAGRetriever:
             chunk["bm25_score"] = round(bm25[i], 4)
             chunk["retrieval_score"] = round(fused.get(i, 0.0) if (bm25[i] > 0 or semantic_scores[i] > 0) else 0.0, 4)
             chunk["retrieval_method"] = method
-        return sorted(chunks, key=lambda c: c["retrieval_score"], reverse=True)
+        ranked = sorted(chunks, key=lambda c: c["retrieval_score"], reverse=True)
+        return ranked, {
+            "embedding_cache_hits": cache_hits,
+            "embedding_cache_misses": cache_misses,
+            "index_mode": index_mode,
+        }
 
     def _select_proactive_prompts(
         self,
@@ -286,6 +370,7 @@ class GraphRAGRetriever:
         chat_history: list[dict[str, str]] | None = None,
     ) -> dict[str, Any]:
         """Execute 2-hop GraphDB traversal + BM25/RRF hybrid ranking with multi-turn memory."""
+        t0 = time.perf_counter()
         flags = triggers_and_holdings or {}
 
         # Multi-turn memory: augment short follow-up queries with prior user turn context
@@ -412,8 +497,9 @@ class GraphRAGRetriever:
                     }
                 )
 
-        ranked = self._rank_chunks(effective_query, raw_chunks)
+        ranked, cache_meta = self._rank_chunks(effective_query, raw_chunks)
         top_chunks = ranked[:top_k]
+        elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
 
         # If lexical score is 0 across all chunks and no trigger matched, treat as out-of-KB
         if not matched_triggers and not hkma_query and top_chunks and top_chunks[0]["retrieval_score"] <= 0.0:
@@ -426,6 +512,8 @@ class GraphRAGRetriever:
                 "fallback_used": True,
                 "fallback_message": FALLBACK_MESSAGE,
                 "retrieval_method": "out_of_kb_fallback",
+                "retrieval_latency_ms": elapsed_ms,
+                **cache_meta,
             }
 
         citations = [c["citation"] for c in top_chunks]
@@ -444,4 +532,6 @@ class GraphRAGRetriever:
             "fallback_used": False,
             "fallback_message": None,
             "retrieval_method": top_chunks[0]["retrieval_method"] if top_chunks else "graph_only",
+            "retrieval_latency_ms": elapsed_ms,
+            **cache_meta,
         }
