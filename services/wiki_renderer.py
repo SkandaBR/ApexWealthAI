@@ -88,6 +88,13 @@ WIKI_PAGES: list[dict[str, str]] = [
         "summary": "Always Free limits, local AWS Emulator, and phased boto3 migration.",
         "group": "Operations",
     },
+    {
+        "slug": "walkthrough",
+        "file": "WALKTHROUGH.md",
+        "title": "Functional & Technical Walkthrough",
+        "summary": "Demo storyboard, 4-layer block diagrams, sequence flow, and Q&A tradeoffs.",
+        "group": "Operations",
+    },
 ]
 
 FILE_TO_SLUG: dict[str, str] = {p["file"]: p["slug"] for p in WIKI_PAGES}
@@ -334,6 +341,27 @@ PAGE_DIAGRAMS: dict[str, str] = {
       <rect x="527" y="22" width="215" height="66" rx="10" class="box warn"/>
       <text x="634" y="49" class="svg-title-sm">Phase 2: Optional Paid</text>
       <text x="634" y="68" class="svg-sub-sm">S3 · Bedrock (Flagged)</text>
+    </svg>""",
+    "walkthrough": """
+    <svg viewBox="0 0 760 110" class="arch-svg" role="img" aria-label="Functional and Technical Walkthrough">
+      <rect x="10" y="22" width="175" height="66" rx="10" class="box accent"/>
+      <text x="97" y="49" class="svg-title-sm">1. Exact Truth</text>
+      <text x="97" y="68" class="svg-sub-sm">Quant · Guardrails · MBA</text>
+
+      <line x1="185" y1="55" x2="205" y2="55" class="arrow"/>
+      <rect x="205" y="22" width="175" height="66" rx="10" class="box ok"/>
+      <text x="292" y="49" class="svg-title-sm">2. System One</text>
+      <text x="292" y="68" class="svg-sub-sm">JEV · Router · Audit</text>
+
+      <line x1="380" y1="55" x2="400" y2="55" class="arrow"/>
+      <rect x="400" y="22" width="175" height="66" rx="10" class="box warn"/>
+      <text x="487" y="49" class="svg-title-sm">3. A2A + LangGraph</text>
+      <text x="487" y="68" class="svg-sub-sm">7 Skills · HITL Loop</text>
+
+      <line x1="575" y1="55" x2="595" y2="55" class="arrow"/>
+      <rect x="595" y="22" width="155" height="66" rx="10" class="box danger"/>
+      <text x="672" y="49" class="svg-title-sm">4. System Two</text>
+      <text x="672" y="68" class="svg-sub-sm">GraphRAG + hnswlib</text>
     </svg>""",
 }
 

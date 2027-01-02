@@ -15,6 +15,7 @@ Single-source-of-truth map linking repository `.md` specs ↔ live Flask wiki (`
 | [PLAN.md](./PLAN.md) | `/wiki/plan` | Build phases 1–5 |
 | [RENDER.md](./RENDER.md) | `/wiki/render` | 512 MB Render Blueprint & auto-seed |
 | [Demo.md](./Demo.md) | `/wiki/demo` | Live UI & HTTP demo scripts |
+| [WALKTHROUGH.md](./WALKTHROUGH.md) | `/wiki/walkthrough` | Functional & technical walkthrough with block diagrams |
 | [AWS_PLAN.md](./AWS_PLAN.md) | `/wiki/aws-plan` | Zero-spend AWS Always Free & Emulator plan |
 | [WIKI.md](./WIKI.md) | `/wiki/wiki` | This cross-link index |
 
