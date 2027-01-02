@@ -43,14 +43,14 @@ WIKI_PAGES: list[dict[str, str]] = [
         "slug": "a2a",
         "file": "A2A.md",
         "title": "A2A Protocol & Specialists",
-        "summary": "a2a/0.2 AgentCard, 4 specialist sub-agents, task lifecycle & escalation.",
+        "summary": "a2a/0.2 AgentCard, 7 specialist sub-agents, Quant loop & escalation.",
         "group": "AI & Data",
     },
     {
         "slug": "plan",
         "file": "PLAN.md",
-        "title": "Build Plan (Phases 1–4)",
-        "summary": "Data, JEV/guardrails, LangGraph/evals, Flask & wiki portal.",
+        "title": "Build Plan (Phases 1–5)",
+        "summary": "Data, JEV/guardrails, LangGraph/evals, Flask & wiki, A2A/Quant.",
         "group": "Delivery",
     },
     {
@@ -73,6 +73,13 @@ WIKI_PAGES: list[dict[str, str]] = [
         "title": "Project Highlights",
         "summary": "Key capabilities, architecture takeaways, and resume/LinkedIn highlights.",
         "group": "Strategy",
+    },
+    {
+        "slug": "demo",
+        "file": "Demo.md",
+        "title": "Live Demo Script",
+        "summary": "Power prompt, multi-turn check, Quant Rebalancer UI, and A2A HTTP call.",
+        "group": "Operations",
     },
 ]
 
@@ -271,7 +278,7 @@ PAGE_DIAGRAMS: dict[str, str] = {
     "wiki": """
     <svg viewBox="0 0 760 110" class="arch-svg" role="img" aria-label="Markdown to Wiki Single Source of Truth">
       <rect x="20" y="24" width="200" height="62" rx="10" class="box accent"/>
-      <text x="120" y="49" class="svg-title">Repository .md Files</text>
+      <text x="120" y="49" class="svg-title">docs/*.md Files</text>
       <text x="120" y="69" class="svg-sub">Single Source of Truth</text>
 
       <line x1="220" y1="55" x2="275" y2="55" class="arrow"/>
@@ -283,6 +290,27 @@ PAGE_DIAGRAMS: dict[str, str] = {
       <rect x="540" y="24" width="200" height="62" rx="10" class="box warn"/>
       <text x="640" y="49" class="svg-title">/wiki/&lt;slug&gt; Pages</text>
       <text x="640" y="69" class="svg-sub">Diagrams + Cross-Links</text>
+    </svg>""",
+    "demo": """
+    <svg viewBox="0 0 760 110" class="arch-svg" role="img" aria-label="ApexWealth AI Live Demo Flow">
+      <rect x="10" y="22" width="175" height="66" rx="10" class="box accent"/>
+      <text x="97" y="49" class="svg-title-sm">1. Power Prompt</text>
+      <text x="97" y="68" class="svg-sub-sm">PII · JEV · GraphRAG</text>
+
+      <line x1="185" y1="55" x2="205" y2="55" class="arrow"/>
+      <rect x="205" y="22" width="175" height="66" rx="10" class="box ok"/>
+      <text x="292" y="49" class="svg-title-sm">2. Multi-Turn</text>
+      <text x="292" y="68" class="svg-sub-sm">Memory · HKMA 2.9</text>
+
+      <line x1="380" y1="55" x2="400" y2="55" class="arrow"/>
+      <rect x="400" y="22" width="175" height="66" rx="10" class="box warn"/>
+      <text x="487" y="49" class="svg-title-sm">3. Quant Rebalance</text>
+      <text x="487" y="68" class="svg-sub-sm">IPS · Vol Spike · TLH</text>
+
+      <line x1="575" y1="55" x2="595" y2="55" class="arrow"/>
+      <rect x="595" y="22" width="155" height="66" rx="10" class="box danger"/>
+      <text x="672" y="49" class="svg-title-sm">4. A2A + Trace</text>
+      <text x="672" y="68" class="svg-sub-sm">Handoffs · HITL</text>
     </svg>""",
 }
 
@@ -439,7 +467,7 @@ def load_wiki_page(slug: str, base_dir: Path | None = None) -> dict[str, Any] | 
     if not meta:
         return None
     root = base_dir or BASE_DIR
-    md_path = root / meta["file"]
+    md_path = root / "docs" / meta["file"]
     if not md_path.exists():
         return None
     raw_md = md_path.read_text(encoding="utf-8")

@@ -15,7 +15,7 @@ Built with **Python 3.14**, **Flask**, **LangGraph**, **LangSmith**, **OpenRoute
   4. `mkt_bskt_anlys_recommender` — selects top 2 cross-asset recommendations, transfers, or active Syndicate IOIs.
   5. `advisory_chatbot` — concise, engineer-friendly response (`openai/gpt-4o-mini` or deterministic `MOCK_MODE`).
   6. `guardrail_out` — validates active SKUs, verifies citations, enforces `Retail` / `Accredited` / `Qualified_Purchaser` suitability, blocks return guarantees, and caps fee waivers at **25 bps**.
-- **2-View Portal, IAM/RBAC, A2A & Wiki (`app.py`, `templates/`):** Clean Investor Copilot (`/`), RBAC-protected Advisor/Compliance Workbench (`/advisor`), `a2a/0.2` endpoints ([A2A.md](./A2A.md)), and lightweight `.md ↔ /wiki` pages ([WIKI.md](./WIKI.md)).
+- **2-View Portal, IAM/RBAC, A2A & Wiki (`app.py`, `templates/`):** Clean Investor Copilot (`/`), RBAC-protected Advisor/Compliance Workbench (`/advisor`), `a2a/0.2` endpoints ([docs/A2A.md](./docs/A2A.md)), and lightweight `docs/*.md ↔ /wiki` pages ([docs/WIKI.md](./docs/WIKI.md)).
 - **Evaluation Suite (`evals/run_evals.py`):** Verifies JEV schema integrity, suitability compliance, zero PII leaks, injection blocking, and cross-asset basket lift vs. static baseline.
 
 ## Quickstart
@@ -61,7 +61,7 @@ Open `http://127.0.0.1:5000`.
 - `GET /api/evals` — Return evaluation metrics report
 
 ## Demo Accounts & Prompts
-See the full tabular **Demo Prompts & Expected Behavior** matrix in [WIKI.md](./WIKI.md) (rendered live at `/wiki/wiki`).
+See the full tabular **Demo Prompts & Expected Behavior** matrix in [docs/WIKI.md](./docs/WIKI.md) (rendered live at `/wiki/wiki`) and the guided walkthrough in [docs/Demo.md](./docs/Demo.md).
 
 | Role | Email | Password | Default Route |
 | :--- | :--- | :--- | :--- |

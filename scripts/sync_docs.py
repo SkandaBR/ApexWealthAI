@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DOCS_DIR = ROOT / "docs"
 WIKI_MAP: dict[str, str] = {
     "VISION.md": "Vision",
     "TECH_STACK.md": "Tech-Stack",
@@ -71,7 +72,7 @@ def sync_wiki_mirror(wiki_dir: Path | None = None, push: bool = False) -> list[s
 
     updated: list[str] = []
     for src_name, wiki_name in WIKI_MAP.items():
-        src_path = ROOT / src_name
+        src_path = DOCS_DIR / src_name
         if not src_path.exists():
             continue
         raw = src_path.read_text(encoding="utf-8")
@@ -180,7 +181,7 @@ def _run_hook_stop() -> None:
 def _fingerprint_docs() -> str:
     h = hashlib.sha256()
     for name in sorted(WIKI_MAP):
-        p = ROOT / name
+        p = DOCS_DIR / name
         if p.exists():
             h.update(name.encode("utf-8"))
             h.update(p.read_bytes())
