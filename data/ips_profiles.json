@@ -1,0 +1,91 @@
+[
+  {
+    "profile_id": "ips-eng-retail",
+    "client_name": "Alex Chen (Staff SWE)",
+    "investor_tier": "Retail",
+    "risk_profile": "Moderate",
+    "tax_sensitive": true,
+    "portfolio_value_usd": 420000,
+    "max_single_stock_pct": 15.0,
+    "max_drift_pct": 4.0,
+    "min_cash_pct": 5.0,
+    "max_turnover_pct": 25.0,
+    "restricted_tickers": ["META", "GOOGL"],
+    "target_weights": {
+      "VTI": 45.0,
+      "NVDA": 10.0,
+      "BND": 25.0,
+      "GLD": 10.0,
+      "CASH": 10.0
+    },
+    "holdings": [
+      {"ticker": "VTI", "asset_class": "US Equity ETF", "value_usd": 168000, "cost_basis_usd": 152000},
+      {"ticker": "NVDA", "asset_class": "Single Stock", "value_usd": 92400, "cost_basis_usd": 51000},
+      {"ticker": "BND", "asset_class": "Investment Grade Bond", "value_usd": 96600, "cost_basis_usd": 104000},
+      {"ticker": "GLD", "asset_class": "Commodities", "value_usd": 33600, "cost_basis_usd": 30000},
+      {"ticker": "CASH", "asset_class": "Cash", "value_usd": 29400, "cost_basis_usd": 29400}
+    ]
+  },
+  {
+    "profile_id": "ips-eng-accredited",
+    "client_name": "Priya Nair (Principal ML Engineer)",
+    "investor_tier": "Accredited",
+    "risk_profile": "Growth",
+    "tax_sensitive": true,
+    "portfolio_value_usd": 1850000,
+    "max_single_stock_pct": 20.0,
+    "max_drift_pct": 5.0,
+    "min_cash_pct": 4.0,
+    "max_turnover_pct": 30.0,
+    "restricted_tickers": ["MSFT", "OPEN"],
+    "target_weights": {
+      "QQQ": 35.0,
+      "AAPL": 12.0,
+      "VTI": 20.0,
+      "TLT": 13.0,
+      "IBIT": 5.0,
+      "PRIV_CR": 10.0,
+      "CASH": 5.0
+    },
+    "holdings": [
+      {"ticker": "QQQ", "asset_class": "US Growth ETF", "value_usd": 555000, "cost_basis_usd": 490000},
+      {"ticker": "AAPL", "asset_class": "Single Stock", "value_usd": 481000, "cost_basis_usd": 210000},
+      {"ticker": "VTI", "asset_class": "US Equity ETF", "value_usd": 333000, "cost_basis_usd": 310000},
+      {"ticker": "TLT", "asset_class": "Long Treasury ETF", "value_usd": 185000, "cost_basis_usd": 225000},
+      {"ticker": "IBIT", "asset_class": "Spot BTC ETF", "value_usd": 111000, "cost_basis_usd": 82000},
+      {"ticker": "PRIV_CR", "asset_class": "Private Credit", "value_usd": 129500, "cost_basis_usd": 129500},
+      {"ticker": "CASH", "asset_class": "Cash", "value_usd": 55500, "cost_basis_usd": 55500}
+    ]
+  },
+  {
+    "profile_id": "ips-eng-qp",
+    "client_name": "Marcus Vance (VP Engineering / Founder)",
+    "investor_tier": "Qualified_Purchaser",
+    "risk_profile": "Aggressive",
+    "tax_sensitive": true,
+    "portfolio_value_usd": 8500000,
+    "max_single_stock_pct": 18.0,
+    "max_drift_pct": 5.0,
+    "min_cash_pct": 3.0,
+    "max_turnover_pct": 20.0,
+    "restricted_tickers": ["STRIPE", "NVDA"],
+    "target_weights": {
+      "VTI": 28.0,
+      "QQQ": 17.0,
+      "PE_AI": 20.0,
+      "HF_MULTI": 15.0,
+      "BND": 10.0,
+      "IBIT": 5.0,
+      "CASH": 5.0
+    },
+    "holdings": [
+      {"ticker": "VTI", "asset_class": "US Equity ETF", "value_usd": 2040000, "cost_basis_usd": 1750000},
+      {"ticker": "QQQ", "asset_class": "US Growth ETF", "value_usd": 1785000, "cost_basis_usd": 1410000},
+      {"ticker": "PE_AI", "asset_class": "Private Equity", "value_usd": 1955000, "cost_basis_usd": 1600000},
+      {"ticker": "HF_MULTI", "asset_class": "Hedge Fund", "value_usd": 1190000, "cost_basis_usd": 1150000},
+      {"ticker": "BND", "asset_class": "Investment Grade Bond", "value_usd": 680000, "cost_basis_usd": 745000},
+      {"ticker": "IBIT", "asset_class": "Spot BTC ETF", "value_usd": 595000, "cost_basis_usd": 420000},
+      {"ticker": "CASH", "asset_class": "Cash", "value_usd": 255000, "cost_basis_usd": 255000}
+    ]
+  }
+]

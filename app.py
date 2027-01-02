@@ -27,8 +27,16 @@ from services.iam import (
     require_roles,
 )
 from services.mkt_bskt_anlys_engine import MarketBasketEngine, is_tier_eligible
+from services.jev_audit import read_audit_log
 from services.openrouter_client import OpenRouterClient
 from services.pdf_ingest import load_regulatory_chunks
+from services.portfolio_quant import (
+    generate_rebalance_proposal,
+    get_ips_profile,
+    load_ips_profiles,
+    load_market_events,
+    validate_proposal_compliance,
+)
 from services.wiki_renderer import list_wiki_pages, load_wiki_page
 
 load_dotenv()
@@ -304,11 +312,26 @@ def create_app(
             "thread_id", f"sess-{secrets.token_hex(6)}"
         )
 
+        # Optional deterministic Quant rebalancing context via IPS profile / market event
+        ips_profile = payload.get("ips_profile") if isinstance(payload.get("ips_profile"), dict) else None
+        ips_profile_id = str(payload.get("ips_profile_id") or portfolio_context.get("ips_profile_id") or "").strip()
+        if not ips_profile and ips_profile_id:
+            ips_profile = get_ips_profile(ips_profile_id)
+        market_event = payload.get("market_event") if isinstance(payload.get("market_event"), dict) else None
+        event_id = str(payload.get("event_id") or "").strip()
+        if not market_event and event_id:
+            market_event = next((e for e in load_market_events() if e.get("event_id") == event_id), None)
+
         result = advisor_graph.invoke(
             {
                 "user_message": message,
                 "portfolio_context": portfolio_context,
                 "chat_history": chat_history,
+                "thread_id": thread_id,
+                "ips_profile": ips_profile,
+                "market_event": market_event,
+                "quant_revision_count": 0,
+                "proposal_compliance_issues": [],
             },
             config={"configurable": {"thread_id": thread_id}},
         )
@@ -459,6 +482,48 @@ def create_app(
             evals_cache["report"] = evaluate_suite(mock_mode=True)
         return jsonify(evals_cache["report"])
 
+    @app.get("/api/ips-profiles")
+    def list_ips_profiles():
+        profiles = load_ips_profiles()
+        return jsonify({"count": len(profiles), "profiles": profiles})
+
+    @app.get("/api/market-events")
+    def list_market_events():
+        events = load_market_events()
+        return jsonify({"count": len(events), "events": events})
+
+    @app.get("/api/jev-audit")
+    def get_jev_audit():
+        try:
+            limit = max(1, min(100, int(request.args.get("limit", "20"))))
+        except ValueError:
+            limit = 20
+        decision_type = request.args.get("decision_type", "").strip() or None
+        records = read_audit_log(limit=limit, decision_type=decision_type)
+        return jsonify({"count": len(records), "records": records})
+
+    @app.post("/api/rebalance")
+    def run_rebalance():
+        payload: dict[str, Any] = request.get_json(silent=True) or {}
+        profile_id = str(payload.get("ips_profile_id", "")).strip()
+        profile = get_ips_profile(profile_id) if profile_id else None
+        if not profile:
+            return jsonify({"error": f"Unknown ips_profile_id: {profile_id}"}), 404
+        event_id = str(payload.get("event_id", "")).strip()
+        event = None
+        if event_id:
+            event = next((e for e in load_market_events() if e.get("event_id") == event_id), None)
+        enforce = bool(payload.get("enforce_constraints", True))
+        proposal = generate_rebalance_proposal(profile=profile, market_event=event, enforce_constraints=enforce)
+        issues = validate_proposal_compliance(proposal, profile)
+        return jsonify(
+            {
+                "proposal": proposal,
+                "compliance_issues": issues,
+                "compliant": len(issues) == 0,
+            }
+        )
+
     @app.get("/.well-known/agent.json")
     def agent_card():
         return jsonify(build_agent_card(base_url=request.host_url.rstrip("/")))
@@ -485,11 +550,26 @@ def create_app(
             "thread_id", f"sess-{secrets.token_hex(6)}"
         )
 
+        # Optional deterministic Quant rebalancing context via IPS profile / market event
+        ips_profile = payload.get("ips_profile") if isinstance(payload.get("ips_profile"), dict) else None
+        ips_profile_id = str(payload.get("ips_profile_id") or portfolio_context.get("ips_profile_id") or "").strip()
+        if not ips_profile and ips_profile_id:
+            ips_profile = get_ips_profile(ips_profile_id)
+        market_event = payload.get("market_event") if isinstance(payload.get("market_event"), dict) else None
+        event_id = str(payload.get("event_id") or "").strip()
+        if not market_event and event_id:
+            market_event = next((e for e in load_market_events() if e.get("event_id") == event_id), None)
+
         result = advisor_graph.invoke(
             {
                 "user_message": message,
                 "portfolio_context": portfolio_context,
                 "chat_history": chat_history,
+                "thread_id": thread_id,
+                "ips_profile": ips_profile,
+                "market_event": market_event,
+                "quant_revision_count": 0,
+                "proposal_compliance_issues": [],
             },
             config={"configurable": {"thread_id": thread_id}},
         )

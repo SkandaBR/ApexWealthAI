@@ -548,6 +548,28 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
 
       <section class="card">
         <h2>
+          <span>Quant Rebalancer &amp; JEV Audit Trail</span>
+          <span class="badge ok" id="quant-status">Deterministic</span>
+        </h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+          <select id="ips-select" aria-label="IPS Profile" style="flex:1;min-width:160px;"></select>
+          <label style="font-size:12px;display:flex;gap:4px;align-items:center;">
+            <input type="checkbox" id="apply-vol-event" checked />
+            Apply Vol Spike
+          </label>
+          <button type="button" class="ioi-btn" onclick="runRebalanceDemo()">Run</button>
+        </div>
+        <div id="rebalance-out">
+          <div class="empty">Select an IPS profile to simulate drift, TLH &amp; hard IPS checks.</div>
+        </div>
+        <h3 style="margin:12px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.8;">Recent JEV Decisions</h3>
+        <div id="jev-audit-list">
+          <div class="empty">No JEV decisions logged yet.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>
           <span>Compliance Guardrail Audit Log</span>
           <span class="badge ok" id="guardrail-status">Ready</span>
         </h2>
@@ -1189,8 +1211,73 @@ Input guardrails automatically redact SSNs, EINs, and external brokerage account
       loadA2AInbox();
     }
 
+    async function loadIpsProfiles() {
+      const sel = document.getElementById("ips-select");
+      if (!sel) return;
+      try {
+        const res = await fetch("/api/ips-profiles");
+        if (!res.ok) return;
+        const data = await res.json();
+        sel.innerHTML = (data.profiles || []).map(p =>
+          `<option value="${escapeHtml(p.profile_id)}">${escapeHtml(p.client_name)} (${escapeHtml(p.investor_tier)})</option>`
+        ).join("");
+      } catch (_) {}
+    }
+
+    async function runRebalanceDemo() {
+      const sel = document.getElementById("ips-select");
+      const out = document.getElementById("rebalance-out");
+      const badge = document.getElementById("quant-status");
+      const applyVol = document.getElementById("apply-vol-event");
+      if (!sel || !out || !sel.value) return;
+      const body = {
+        ips_profile_id: sel.value,
+        event_id: applyVol && applyVol.checked ? "evt-vol-spike-2027-01" : "",
+        enforce_constraints: true
+      };
+      const res = await fetch("/api/rebalance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        out.innerHTML = `<div class="empty">${escapeHtml(data.error || "Rebalance failed.")}</div>`;
+        return;
+      }
+      const p = data.proposal || {};
+      if (badge) {
+        badge.textContent = data.compliant ? "Compliant" : `${(data.compliance_issues || []).length} issue(s)`;
+        badge.className = data.compliant ? "badge ok" : "badge warn";
+      }
+      const tradesHtml = (p.trades || []).slice(0, 6).map(t =>
+        `<div class="event-item"><div class="rec-head"><span class="rec-title">${escapeHtml(t.action)} ${escapeHtml(t.ticker)}</span><span class="badge">${Number(t.delta_pct).toFixed(2)}% ($${Math.round(t.delta_usd).toLocaleString()})</span></div><div class="rec-meta">${escapeHtml(t.reason)}</div></div>`
+      ).join("") || '<div class="empty">Portfolio is within IPS drift bands.</div>';
+      out.innerHTML = `<div class="rec-meta" style="margin-bottom:6px;">Turnover: <strong>${Number(p.turnover_pct || 0).toFixed(2)}%</strong> · Cash: <strong>${Number(p.projected_cash_pct || 0).toFixed(2)}%</strong> · TLH lots: <strong>${(p.tlh_candidates || []).length}</strong></div>${tradesHtml}`;
+    }
+
+    async function loadJevAudit() {
+      const container = document.getElementById("jev-audit-list");
+      if (!container) return;
+      try {
+        const res = await fetch("/api/jev-audit?limit=5");
+        if (!res.ok) return;
+        const data = await res.json();
+        const recs = data.records || [];
+        if (!recs.length) {
+          container.innerHTML = '<div class="empty">No JEV decisions logged yet.</div>';
+          return;
+        }
+        container.innerHTML = recs.map(r =>
+          `<div class="event-item"><div class="rec-head"><span class="rec-title">${escapeHtml(r.decision_type)}</span><span class="badge">${escapeHtml((r.confidence ?? 0).toFixed(2))}</span></div><div class="rec-meta">${escapeHtml((r.selected_labels || []).join(", "))} · ${escapeHtml(r.model_version || "")}</div></div>`
+        ).join("");
+      } catch (_) {}
+    }
+
     loadInitialSyndicates();
     loadA2AInbox();
+    loadIpsProfiles();
+    loadJevAudit();
   </script>
 </body>
 </html>

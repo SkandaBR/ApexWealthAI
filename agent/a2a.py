@@ -12,6 +12,8 @@ from agent.guardrails import (
     MAX_FEE_WAIVER_BPS,
     verify_citations,
 )
+from agent.schemas import A2AHandoff, RoutingDecision, Score
+from services.portfolio_quant import validate_proposal_compliance
 
 SPECIALIST_SKILLS: list[dict[str, Any]] = [
     {
@@ -110,49 +112,149 @@ def route_specialists(
     retrieved_context: dict[str, Any] | None = None,
 ) -> list[str]:
     """Select specialist sub-agents to collaborate on the current turn."""
+    decision = route_specialists_jev(
+        query=query,
+        triggers_and_holdings=triggers_and_holdings,
+        retrieved_context=retrieved_context,
+    )
+    return decision.selected_specialists
+
+
+def route_specialists_jev(
+    query: str,
+    triggers_and_holdings: dict[str, Any] | None = None,
+    retrieved_context: dict[str, Any] | None = None,
+    ips_profile: dict[str, Any] | None = None,
+    market_event: dict[str, Any] | None = None,
+    threshold: float = 0.5,
+) -> RoutingDecision:
+    """Typed JEV supervisor router returning probability distribution over all skills."""
     lower = query.lower()
     flags = triggers_and_holdings or {}
     ctx = retrieved_context or {}
-    selected: list[str] = []
 
     has_reg_chunk = any(
         c.get("node_type") == "RegulatoryDoc" for c in (ctx.get("retrieved_chunks") or [])
     )
+    probs: dict[str, float] = {s["id"]: 0.08 for s in SPECIALIST_SKILLS}
+
     if has_reg_chunk or any(
         k in lower
         for k in ["hkma", "sa-2", "outsourc", "pdpo", "confidential", "overseas", "audit", "seventh schedule", "contingency", "service provider"]
     ):
-        selected.append("regulatory_compliance")
+        probs["regulatory_compliance"] = 0.94
 
-    if flags.get("concentrated_equity") or flags.get("tax_sensitive") or any(
-        k in lower for k in ["rsu", "iso", "collar", "tax", "10b5"]
+    if flags.get("concentrated_equity") or flags.get("tax_sensitive") or (ips_profile and ips_profile.get("tax_sensitive")) or any(
+        k in lower for k in ["rsu", "iso", "collar", "tax", "10b5", "tlh", "harvest"]
     ):
-        selected.append("tax_rsu_analyst")
+        probs["tax_rsu_analyst"] = 0.89
 
     if flags.get("external_transfer_intent") or flags.get("external_pe_holding") or flags.get("external_hf_holding") or any(
         k in lower for k in ["acats", "alt-transfer", "transfer", "lp assignment"]
     ):
-        selected.append("transfer_ops")
+        probs["transfer_ops"] = 0.88
 
     if flags.get("interested_in_syndicate") or any(k in lower for k in ["ioi", "syndicate", "ipo", "new issue"]):
-        selected.append("syndicate_desk")
+        probs["syndicate_desk"] = 0.91
 
-    if flags.get("fx_exposure") or flags.get("concentrated_equity") or any(
-        k in lower for k in ["collar", "otc", "swap", "hedge", "hedging", "fx", "forex", "eur", "gbp", "downside", "volatility"]
+    if flags.get("fx_exposure") or flags.get("concentrated_equity") or ips_profile or market_event or any(
+        k in lower for k in ["collar", "otc", "swap", "hedge", "hedging", "fx", "forex", "eur", "gbp", "downside", "volatility", "rebalance", "drift"]
     ):
-        selected.append("portfolio_risk")
+        probs["portfolio_risk"] = 0.93
 
     if flags.get("external_pe_holding") or flags.get("external_hf_holding") or any(
         k in lower for k in ["private equity", "private credit", "venture capital", " vc ", "hedge fund", "direct lending", "j-curve", "capital call"]
     ):
-        selected.append("alternatives_dd")
+        probs["alternatives_dd"] = 0.87
 
     if any(
         k in lower for k in ["reit", "real estate", "gold", "commodit", "bitcoin", "btc", "eth", "crypto", "digital asset", "inflation"]
     ):
-        selected.append("digital_real_assets")
+        probs["digital_real_assets"] = 0.86
 
-    return list(dict.fromkeys(selected))
+    # Always include regulatory_compliance when an IPS rebalance is evaluated
+    if ips_profile:
+        probs["regulatory_compliance"] = max(probs["regulatory_compliance"], 0.84)
+
+    selected = [skill_id for skill_id, p in probs.items() if p >= threshold]
+    vix = float((market_event or {}).get("vix_level", 16.0))
+    severity_boost = 0.25 if (market_event or {}).get("severity") == "high" else 0.0
+    urgency = min(1.0, round(0.25 + (0.15 if selected else 0.0) + max(0.0, (vix - 18.0) / 40.0) + severity_boost, 4))
+    escalation = bool(
+        (ctx.get("fallback_used"))
+        or ("waive" in lower and any(n in lower for n in ["30 bps", "40 bps", "50 bps", "60 bps"]))
+        or (market_event and vix >= 30.0)
+    )
+    confidence = round(max(probs[s] for s in selected), 4) if selected else 0.65
+
+    return RoutingDecision(
+        selected_specialists=selected,
+        choice_probs={k: round(v, 4) for k, v in probs.items()},
+        urgency_score=Score(
+            value=urgency,
+            min_value=0.0,
+            max_value=1.0,
+            rationale=f"{len(selected)} specialist(s) routed; vix={vix:.1f}",
+        ),
+        escalation_recommended=escalation,
+        confidence=confidence,
+        model_version="typesafe/jev-router-v1",
+    )
+
+
+def build_a2a_handoffs(
+    specialists: list[str],
+    specialist_notes: list[dict[str, str]],
+    rebalance_proposal: dict[str, Any] | None = None,
+    proposal_compliance_issues: list[str] | None = None,
+    routing_decision: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Build structured JSON A2A handoff artifacts for routed specialists."""
+    now = datetime.now(timezone.utc).isoformat()
+    notes_by_agent = {n["agent"]: n["note"] for n in specialist_notes}
+    probs = (routing_decision or {}).get("choice_probs") or {}
+    issues = list(proposal_compliance_issues or [])
+    handoffs: list[dict[str, Any]] = []
+
+    for agent_id in specialists:
+        payload: dict[str, Any] = {"summary": notes_by_agent.get(agent_id, "")}
+        needs_escalation = False
+        if agent_id == "portfolio_risk" and rebalance_proposal:
+            payload["rebalance_summary"] = {
+                "profile_id": rebalance_proposal.get("profile_id"),
+                "event_id": rebalance_proposal.get("event_id"),
+                "needs_rebalance": rebalance_proposal.get("needs_rebalance"),
+                "drift_breaches": rebalance_proposal.get("drift_breaches"),
+                "concentration_breaches": rebalance_proposal.get("concentration_breaches"),
+                "trade_count": len(rebalance_proposal.get("trades") or []),
+                "turnover_pct": rebalance_proposal.get("turnover_pct"),
+            }
+        elif agent_id == "tax_rsu_analyst" and rebalance_proposal:
+            payload["tlh_candidates"] = rebalance_proposal.get("tlh_candidates") or []
+        elif agent_id == "regulatory_compliance" and issues:
+            payload["hard_compliance_issues"] = issues
+            needs_escalation = True
+
+        handoff = A2AHandoff(
+            from_agent=agent_id,
+            to_agent="compliance_reviewer" if agent_id != "regulatory_compliance" else "advisor_hitl_gate",
+            payload=payload,
+            confidence=float(probs.get(agent_id, 0.85)),
+            needs_escalation=needs_escalation,
+            timestamp=now,
+        )
+        handoffs.append(handoff.model_dump())
+    return handoffs
+
+
+def critique_proposal(
+    proposal: dict[str, Any] | None,
+    ips_profile: dict[str, Any] | None,
+) -> list[str]:
+    """Deterministic hard-IPS & restricted-list critic for Quant rebalance proposals."""
+    if not proposal or not ips_profile:
+        return []
+    return validate_proposal_compliance(proposal, ips_profile)
 
 
 def run_specialist_notes(
@@ -339,18 +441,54 @@ def execute_a2a_task(
     fallback_used = bool((advisor_result.get("retrieved_context") or {}).get("fallback_used", False))
     lower_msg = message.lower()
 
-    # Escalate to human advisor when out-of-KB or requesting fee waiver exception > 25 bps
-    needs_human = fallback_used or ("waive" in lower_msg and any(n in lower_msg for n in ["30 bps", "40 bps", "50 bps", "60 bps"]))
+    # Escalate to human advisor when out-of-KB, fee waiver > 25 bps, or unresolved IPS breach
+    proposal_issues = advisor_result.get("proposal_compliance_issues") or []
+    handoffs = advisor_result.get("a2a_handoffs") or []
+    needs_human = (
+        fallback_used
+        or bool(proposal_issues)
+        or any(h.get("needs_escalation") for h in handoffs)
+        or ("waive" in lower_msg and any(n in lower_msg for n in ["30 bps", "40 bps", "50 bps", "60 bps"]))
+    )
 
     if blocked:
         status = "failed"
         history_msg = "Blocked by compliance/prompt-safety guardrail."
     elif needs_human:
         status = "input-required"
-        history_msg = "Escalated to licensed human advisor review queue."
+        history_msg = (
+            "Escalated to licensed human advisor review queue (unresolved hard IPS/compliance issue)."
+            if proposal_issues
+            else "Escalated to licensed human advisor review queue."
+        )
     else:
         status = "completed"
         history_msg = "Completed with grounded specialist review."
+
+    artifacts: list[dict[str, Any]] = [
+        {
+            "name": "advisory_response",
+            "text": advisor_result.get("final_response", ""),
+        },
+        {
+            "name": "citations",
+            "items": (advisor_result.get("retrieved_context") or {}).get("citations", []),
+        },
+        {
+            "name": "specialist_notes",
+            "items": advisor_result.get("specialist_notes") or [],
+        },
+        {
+            "name": "recommendations",
+            "items": advisor_result.get("recommendations") or [],
+        },
+    ]
+    if handoffs:
+        artifacts.append({"name": "handoffs", "items": handoffs})
+    if advisor_result.get("rebalance_proposal"):
+        artifacts.append({"name": "rebalance_proposal", "data": advisor_result["rebalance_proposal"]})
+    if advisor_result.get("jev_audit_ids"):
+        artifacts.append({"name": "jev_audit_ids", "items": advisor_result["jev_audit_ids"]})
 
     return {
         "id": resolved_id,
@@ -363,23 +501,6 @@ def execute_a2a_task(
         "message": message,
         "investor_tier": advisor_result.get("investor_tier"),
         "specialists_invoked": advisor_result.get("specialists_invoked") or [],
-        "artifacts": [
-            {
-                "name": "advisory_response",
-                "text": advisor_result.get("final_response", ""),
-            },
-            {
-                "name": "citations",
-                "items": (advisor_result.get("retrieved_context") or {}).get("citations", []),
-            },
-            {
-                "name": "specialist_notes",
-                "items": advisor_result.get("specialist_notes") or [],
-            },
-            {
-                "name": "recommendations",
-                "items": advisor_result.get("recommendations") or [],
-            },
-        ],
+        "artifacts": artifacts,
         "guardrail_events": advisor_result.get("guardrail_events") or [],
     }

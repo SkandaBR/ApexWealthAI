@@ -54,6 +54,10 @@ Open `http://127.0.0.1:5000`.
 - `POST /api/chat` — Run one turn through the LangGraph advisor pipeline
 - `POST /api/ioi` — Submit a simulated Syndicate IOI (enforces tier suitability and minimum IOI)
 - `GET /api/iois` — List recently submitted Syndicate IOIs
+- `GET /api/ips-profiles` — List mock client IPS profiles (`data/ips_profiles.json`)
+- `GET /api/market-events` — List sample market volatility events (`data/market_events.json`)
+- `POST /api/rebalance` — Run deterministic drift, TLH & hard IPS compliance rebalance proposal
+- `GET /api/jev-audit` — Read append-only JEV decision audit trail (`data/jev_audit.jsonl`)
 - `GET /api/evals` — Return evaluation metrics report
 
 ## Demo Accounts & Prompts

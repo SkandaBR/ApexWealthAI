@@ -11,13 +11,23 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langsmith import traceable
 
-from agent.a2a import critique_draft, route_specialists, run_specialist_notes
+from agent.a2a import (
+    build_a2a_handoffs,
+    critique_draft,
+    critique_proposal,
+    route_specialists_jev,
+    run_specialist_notes,
+)
 from agent.guardrails import MAX_FEE_WAIVER_BPS, guardrail_in, guardrail_out, verify_citations
 from agent.jev_tools import extract_client_intent, map_triggers_to_skus
 from agent.schemas import ClientIntent
+from services.jev_audit import log_jev_decision
 from services.mkt_bskt_anlys_engine import MarketBasketEngine
 from services.openrouter_client import OpenRouterClient
+from services.portfolio_quant import generate_rebalance_proposal, get_ips_profile
 from services.rag_retriever import GraphRAGRetriever
+
+MAX_QUANT_REVISIONS = 2
 
 DETAIL_REQUEST_RE = re.compile(
     r"^\s*(?:more\s+details?|tell\s+me\s+more|show\s+(?:more|details?)|expand|deep\s+dive|go\s+deeper|full\s+breakdown|yes(?:\s+please)?)\s*[.!?]*\s*$",
@@ -51,6 +61,15 @@ class AdvisorState(TypedDict, total=False):
     retrieved_context: dict[str, Any]
     specialists_invoked: list[str]
     specialist_notes: list[dict[str, str]]
+    routing_decision: dict[str, Any]
+    a2a_handoffs: list[dict[str, Any]]
+    jev_audit_ids: list[str]
+    ips_profile: dict[str, Any] | None
+    market_event: dict[str, Any] | None
+    rebalance_proposal: dict[str, Any] | None
+    proposal_compliance_issues: list[str]
+    quant_revision_count: int
+    thread_id: str | None
     recommendations: list[dict[str, Any]]
     active_syndicates: list[dict[str, Any]]
     draft_response: str
@@ -235,10 +254,30 @@ def build_advisor_graph(
             client=openrouter,
         )
         held_skus = map_triggers_to_skus(intent, portfolio_context=ctx)
+        audit = log_jev_decision(
+            decision_type="intent_extraction",
+            choice_probs={
+                f"tier:{intent.investor_tier.label}": intent.investor_tier.confidence,
+                f"risk:{intent.risk_profile.label}": intent.risk_profile.confidence,
+                "conversion_propensity": intent.conversion_propensity.value,
+            },
+            selected_labels=[intent.investor_tier.label, intent.risk_profile.label],
+            confidence=min(intent.investor_tier.confidence, intent.risk_profile.confidence),
+            input_state_projection={
+                "message_len": len(state.get("sanitized_message", "")),
+                "has_ips_profile": bool(state.get("ips_profile") or ctx.get("ips_profile_id")),
+                "active_flags": intent.triggers_and_holdings.active_flags(),
+            },
+            model_version=intent.model,
+            mock_mode=intent.mock_mode,
+            thread_id=state.get("thread_id"),
+        )
+        audit_ids = list(state.get("jev_audit_ids") or []) + [audit["audit_id"]]
         return {
             "intent": intent.model_dump(),
             "investor_tier": intent.tier,
             "held_skus": held_skus,
+            "jev_audit_ids": audit_ids,
             "mock_mode": intent.mock_mode,
         }
 
@@ -249,6 +288,11 @@ def build_advisor_graph(
         tier = state.get("investor_tier", "Retail")
         query = state.get("sanitized_message", "")
         chat_history = state.get("chat_history") or []
+        ctx = state.get("portfolio_context") or {}
+        ips = state.get("ips_profile") or (
+            get_ips_profile(str(ctx["ips_profile_id"])) if ctx.get("ips_profile_id") else None
+        )
+        event = state.get("market_event")
         retrieved = rag.retrieve(
             query=query,
             investor_tier=tier,
@@ -256,21 +300,107 @@ def build_advisor_graph(
             top_k=4,
             chat_history=chat_history,
         )
-        specialists = route_specialists(
+        routing = route_specialists_jev(
             query=query,
             triggers_and_holdings=triggers,
             retrieved_context=retrieved,
+            ips_profile=ips,
+            market_event=event,
         )
+        specialists = routing.selected_specialists
         notes = run_specialist_notes(
             specialists=specialists,
             investor_tier=tier,
             retrieved_context=retrieved,
         )
+        audit = log_jev_decision(
+            decision_type="a2a_routing",
+            choice_probs=routing.choice_probs,
+            selected_labels=specialists,
+            confidence=routing.confidence,
+            input_state_projection={
+                "investor_tier": tier,
+                "fallback_used": bool(retrieved.get("fallback_used")),
+                "has_ips_profile": bool(ips),
+                "has_market_event": bool(event),
+                "urgency_score": routing.urgency_score.value,
+            },
+            model_version=routing.model_version,
+            mock_mode=openrouter.mock_mode,
+            thread_id=state.get("thread_id"),
+            metadata={"escalation_recommended": routing.escalation_recommended},
+        )
+        audit_ids = list(state.get("jev_audit_ids") or []) + [audit["audit_id"]]
+        handoffs = build_a2a_handoffs(
+            specialists=specialists,
+            specialist_notes=notes,
+            routing_decision=routing.model_dump(),
+        )
         return {
+            "ips_profile": ips,
             "retrieved_context": retrieved,
             "specialists_invoked": specialists,
             "specialist_notes": notes,
+            "routing_decision": routing.model_dump(),
+            "a2a_handoffs": handoffs,
+            "jev_audit_ids": audit_ids,
         }
+
+    def route_after_kb_retriever(
+        state: AdvisorState,
+    ) -> Literal["quant_rebalancer", "mkt_bskt_anlys_recommender"]:
+        if state.get("ips_profile"):
+            return "quant_rebalancer"
+        return "mkt_bskt_anlys_recommender"
+
+    @traceable(name="quant_rebalancer", run_type="chain")
+    def node_quant_rebalancer(state: AdvisorState) -> dict[str, Any]:
+        ips = state.get("ips_profile")
+        if not ips:
+            return {"rebalance_proposal": None, "proposal_compliance_issues": []}
+        rev = int(state.get("quant_revision_count") or 0)
+        prior_issues = list(state.get("proposal_compliance_issues") or [])
+        enforce = rev > 0 or bool(prior_issues)
+        proposal = generate_rebalance_proposal(
+            profile=ips,
+            market_event=state.get("market_event"),
+            enforce_constraints=enforce,
+            compliance_issues=prior_issues,
+        )
+        return {"rebalance_proposal": proposal}
+
+    @traceable(name="quant_compliance", run_type="chain")
+    def node_quant_compliance(state: AdvisorState) -> dict[str, Any]:
+        ips = state.get("ips_profile")
+        proposal = state.get("rebalance_proposal")
+        issues = critique_proposal(proposal=proposal, ips_profile=ips)
+        rev = int(state.get("quant_revision_count") or 0)
+        if issues and rev < MAX_QUANT_REVISIONS:
+            return {
+                "proposal_compliance_issues": issues,
+                "quant_revision_count": rev + 1,
+            }
+        # Refresh typed A2A handoffs with final Quant & Compliance outputs
+        handoffs = build_a2a_handoffs(
+            specialists=state.get("specialists_invoked") or [],
+            specialist_notes=state.get("specialist_notes") or [],
+            rebalance_proposal=proposal,
+            proposal_compliance_issues=issues,
+            routing_decision=state.get("routing_decision"),
+        )
+        return {
+            "proposal_compliance_issues": issues,
+            "a2a_handoffs": handoffs,
+        }
+
+    def route_after_quant_compliance(
+        state: AdvisorState,
+    ) -> Literal["quant_rebalancer", "mkt_bskt_anlys_recommender"]:
+        issues = state.get("proposal_compliance_issues") or []
+        rev = int(state.get("quant_revision_count") or 0)
+        if issues and rev < MAX_QUANT_REVISIONS and not (state.get("rebalance_proposal") or {}).get("constraints_enforced"):
+            return "quant_rebalancer"
+        return "mkt_bskt_anlys_recommender"
 
     @traceable(name="mkt_bskt_anlys_recommender", run_type="retriever")
     def node_mkt_bskt_anlys_recommender(state: AdvisorState) -> dict[str, Any]:
@@ -494,6 +624,8 @@ def build_advisor_graph(
     graph.add_node("guardrail_in", node_guardrail_in)
     graph.add_node("jev_extractor", node_jev_extractor)
     graph.add_node("kb_retriever", node_kb_retriever)
+    graph.add_node("quant_rebalancer", node_quant_rebalancer)
+    graph.add_node("quant_compliance", node_quant_compliance)
     graph.add_node("mkt_bskt_anlys_recommender", node_mkt_bskt_anlys_recommender)
     graph.add_node("advisory_chatbot", node_advisory_chatbot)
     graph.add_node("compliance_reviewer", node_compliance_reviewer)
@@ -502,7 +634,9 @@ def build_advisor_graph(
     graph.add_edge(START, "guardrail_in")
     graph.add_conditional_edges("guardrail_in", route_after_guardrail_in)
     graph.add_edge("jev_extractor", "kb_retriever")
-    graph.add_edge("kb_retriever", "mkt_bskt_anlys_recommender")
+    graph.add_conditional_edges("kb_retriever", route_after_kb_retriever)
+    graph.add_edge("quant_rebalancer", "quant_compliance")
+    graph.add_conditional_edges("quant_compliance", route_after_quant_compliance)
     graph.add_edge("mkt_bskt_anlys_recommender", "advisory_chatbot")
     graph.add_edge("advisory_chatbot", "compliance_reviewer")
     graph.add_conditional_edges("compliance_reviewer", route_after_compliance_reviewer)
@@ -523,6 +657,8 @@ def run_advisor(
     retriever: GraphRAGRetriever | None = None,
     chat_history: list[dict[str, str]] | None = None,
     thread_id: str | None = None,
+    ips_profile: dict[str, Any] | None = None,
+    market_event: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Execute one end-to-end turn through the ApexWealth AI LangGraph pipeline."""
     global _DEFAULT_GRAPH_CACHE
@@ -537,6 +673,11 @@ def run_advisor(
         "user_message": user_message,
         "portfolio_context": portfolio_context or {},
         "chat_history": chat_history or [],
+        "thread_id": resolved_thread,
+        "ips_profile": ips_profile,
+        "market_event": market_event,
+        "quant_revision_count": 0,
+        "proposal_compliance_issues": [],
     }
     return app.invoke(
         initial_state,

@@ -128,3 +128,25 @@ class GuardrailResult(BaseModel):
     events: list[GuardrailEvent] = Field(default_factory=list)
     redactions: dict[str, int] = Field(default_factory=dict)
     filtered_recommendations: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class RoutingDecision(BaseModel):
+    """Typed JEV supervisor decision for A2A specialist routing."""
+
+    selected_specialists: list[str] = Field(default_factory=list)
+    choice_probs: dict[str, float] = Field(default_factory=dict)
+    urgency_score: Score
+    escalation_recommended: bool = False
+    confidence: float = Field(default=0.85, ge=0.0, le=1.0)
+    model_version: str = "typesafe/jev-router-v1"
+
+
+class A2AHandoff(BaseModel):
+    """Structured Agent-to-Agent handoff artifact emitted by a specialist node."""
+
+    from_agent: str
+    to_agent: str
+    payload: dict[str, Any] = Field(default_factory=dict)
+    confidence: float = Field(default=0.9, ge=0.0, le=1.0)
+    needs_escalation: bool = False
+    timestamp: str

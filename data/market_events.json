@@ -1,0 +1,24 @@
+[
+  {
+    "event_id": "evt-vol-spike-2027-01",
+    "timestamp": "2027-01-02T14:30:00Z",
+    "event_type": "market_volatility_spike",
+    "severity": "high",
+    "vix_level": 31.4,
+    "summary": "Tech sector volatility spike (+14.2 VIX pts) with sharp single-stock drawdown and flight to Treasuries/gold.",
+    "ticker_shocks_pct": {
+      "NVDA": -14.0,
+      "AAPL": -9.5,
+      "QQQ": -8.2,
+      "VTI": -4.5,
+      "IBIT": -12.0,
+      "BND": 2.4,
+      "TLT": 4.8,
+      "GLD": 5.5,
+      "PE_AI": 0.0,
+      "HF_MULTI": 1.2,
+      "PRIV_CR": 0.0,
+      "CASH": 0.0
+    }
+  }
+]

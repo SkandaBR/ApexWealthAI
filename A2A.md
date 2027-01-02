@@ -38,10 +38,14 @@ flowchart LR
 | Endpoint | Purpose |
 | :--- | :--- |
 | `GET /.well-known/agent.json` | Publishes the `a2a/0.2` AgentCard (`capabilities`, input/output modes, 7 skills) |
-| `POST /a2a/tasks` | Executes a turn via the LangGraph pipeline (enforces IAM tier check for signed-in investors) and persists the task in SQLite `a2a_tasks` |
+| `POST /a2a/tasks` | Executes a turn via the LangGraph pipeline (accepts optional `ips_profile_id`/`event_id`, enforces IAM tier check) and persists the task in SQLite `a2a_tasks` |
 | `GET /a2a/tasks` | Lists the 20 most recent A2A tasks |
 | `GET /a2a/tasks/<task_id>` | Fetches a persisted task's status, artifacts, and guardrail events |
 | `POST /a2a/tasks/<task_id>/resolve` | RBAC (`advisor`/`compliance`/`admin`) approves (`→ completed`) or rejects (`→ failed`) an `input-required` escalation |
+| `GET /api/ips-profiles` | Lists mock client IPS profiles (`data/ips_profiles.json`) |
+| `GET /api/market-events` | Lists sample market volatility events (`data/market_events.json`) |
+| `POST /api/rebalance` | Runs deterministic drift/TLH/rebalance + hard IPS compliance validation (`services/portfolio_quant.py`) |
+| `GET /api/jev-audit` | Returns append-only JEV decision audit records (`data/jev_audit.jsonl`) |
 
 ## Task Lifecycle States
 | State | Trigger |
@@ -51,8 +55,15 @@ flowchart LR
 | `failed` | Blocked by `guardrail_in` (prompt injection or compliance bypass attempt) |
 
 ## Task Artifacts
-Each stored task returns `artifacts`: `advisory_response`, `citations`, `specialist_notes`, and `recommendations`, alongside `specialists_invoked` and `guardrail_events`.
+Each stored task returns `artifacts`: `advisory_response`, `citations`, `specialist_notes`, and `recommendations`, alongside `specialists_invoked` and `guardrail_events`. When an IPS profile (`data/ips_profiles.json`) and/or market event (`data/market_events.json`) is supplied, `execute_a2a_task()` also appends:
+* `handoffs` — typed `A2AHandoff` objects (`from_agent`, `to_agent`, `payload`, `confidence`, `needs_escalation`, `timestamp`)
+* `rebalance_proposal` — deterministic drift/TLH/trade output from `services/portfolio_quant.py`
+* `jev_audit_ids` — references into the append-only JEV decision audit trail (`data/jev_audit.jsonl`, `services/jev_audit.py`)
+
+## System-One Routing & Quant ↔ Compliance Loop
+* `route_specialists_jev()` returns a typed `RoutingDecision` with `choice_probs` over all 7 specialist skills, `urgency_score`, and `escalation_recommended`.
+* `quant_rebalancer` ↔ `quant_compliance` in [agent/graph.py](./agent/graph.py) validates rebalance proposals against hard IPS limits (restricted list, single-stock cap, turnover cap, cash floor) for up to 2 passes; unresolved hard breaches set `status.state = "input-required"`.
 
 ## Scope Note (Render 512 MB Friendly)
-* Specialist routing (`route_specialists` + `run_specialist_notes`) runs in-process with zero extra daemons or message brokers.
+* Specialist routing (`route_specialists_jev` + `build_a2a_handoffs`), deterministic quant math (`services/portfolio_quant.py`), and JSONL audit logging (`services/jev_audit.py`) run in-process with zero extra daemons or message brokers.
 * `capabilities.streaming` and `pushNotifications` are currently `false`.
