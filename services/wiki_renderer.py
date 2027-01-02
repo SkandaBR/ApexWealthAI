@@ -81,6 +81,13 @@ WIKI_PAGES: list[dict[str, str]] = [
         "summary": "Power prompt, multi-turn check, Quant Rebalancer UI, and A2A HTTP call.",
         "group": "Operations",
     },
+    {
+        "slug": "aws-plan",
+        "file": "AWS_PLAN.md",
+        "title": "AWS Integration Plan ($0 First)",
+        "summary": "Always Free limits, local AWS Emulator, and phased boto3 migration.",
+        "group": "Operations",
+    },
 ]
 
 FILE_TO_SLUG: dict[str, str] = {p["file"]: p["slug"] for p in WIKI_PAGES}
@@ -311,6 +318,22 @@ PAGE_DIAGRAMS: dict[str, str] = {
       <rect x="595" y="22" width="155" height="66" rx="10" class="box danger"/>
       <text x="672" y="49" class="svg-title-sm">4. A2A + Trace</text>
       <text x="672" y="68" class="svg-sub-sm">Handoffs · HITL</text>
+    </svg>""",
+    "aws-plan": """
+    <svg viewBox="0 0 760 110" class="arch-svg" role="img" aria-label="Zero-Spend AWS Integration Plan">
+      <rect x="18" y="22" width="220" height="66" rx="10" class="box ok"/>
+      <text x="128" y="49" class="svg-title-sm">Phase 0: Local ($0)</text>
+      <text x="128" y="68" class="svg-sub-sm">AWS Emulator · Docker</text>
+
+      <line x1="238" y1="55" x2="270" y2="55" class="arrow"/>
+      <rect x="270" y="22" width="225" height="66" rx="10" class="box accent"/>
+      <text x="382" y="49" class="svg-title-sm">Phase 1: Always Free ($0)</text>
+      <text x="382" y="68" class="svg-sub-sm">Budgets · Lambda · DynamoDB</text>
+
+      <line x1="495" y1="55" x2="527" y2="55" class="arrow"/>
+      <rect x="527" y="22" width="215" height="66" rx="10" class="box warn"/>
+      <text x="634" y="49" class="svg-title-sm">Phase 2: Optional Paid</text>
+      <text x="634" y="68" class="svg-sub-sm">S3 · Bedrock (Flagged)</text>
     </svg>""",
 }
 
