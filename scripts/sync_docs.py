@@ -157,20 +157,28 @@ def _run_hook_stop() -> None:
         response = {
             "decision": "continue",
             "reason": (
-                f"Auto-sync hook: code changed ({sample}) without updating .md specs. "
-                "Update the relevant .md file(s), remove any redundancies so .md and wiki "
-                "remain a carbon copy, and run `python scripts/sync_docs.py --push`."
+                f"Auto-sync hook: code changed ({sample}) without updating docs/*.md specs. "
+                "Update the relevant docs/*.md file(s), remove any redundancies so .md and wiki "
+                "remain a carbon copy, run `python scripts/sync_docs.py --push`, and include the "
+                "direct GitHub Wiki link(s) (https://github.com/SkandaBR/ApexWealthAI/wiki) in your reply."
             ),
         }
         print(json.dumps(response))
         return
 
     if wiki_updated:
+        wiki_links = [
+            f"https://github.com/SkandaBR/ApexWealthAI/wiki/{Path(name).stem}"
+            for name in wiki_updated
+            if name != "_Sidebar.md"
+        ]
+        links_str = ", ".join(wiki_links) if wiki_links else "https://github.com/SkandaBR/ApexWealthAI/wiki"
         response = {
             "decision": "continue",
             "reason": (
-                f"Auto-sync hook: updated wiki mirror ({', '.join(wiki_updated)}) from .md. "
-                "Verify zero redundancy between .md and wiki, then push wiki changes if ready."
+                f"Auto-sync hook: updated wiki mirror ({', '.join(wiki_updated)}) from docs/*.md. "
+                "Verify zero redundancy, run `python scripts/sync_docs.py --push`, and ALWAYS include "
+                f"the updated GitHub Wiki link(s) in your final reply for mobile access: {links_str}"
             ),
         }
         print(json.dumps(response))

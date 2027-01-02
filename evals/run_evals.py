@@ -282,6 +282,164 @@ def run_langsmith_eval(report: dict[str, Any]) -> None:
     print(f"LangSmith dataset '{dataset_name}' synced. Summary: all_passed={report['all_passed']}.")
 
 
+GOLDEN_RAGAS_DATASET: list[dict[str, Any]] = [
+    {
+        "id": "hk_pdpo_confidentiality",
+        "jurisdiction": "HK",
+        "question": "Under HKMA SA-2, what PDPO customer data confidentiality rules apply to outsourcing?",
+        "expected_docs": ["HKMA-SA-2"],
+        "ground_truth_keywords": ["pdpo", "confidentiality", "customer", "data"],
+    },
+    {
+        "id": "hk_overseas_outsourcing",
+        "jurisdiction": "HK",
+        "question": "What HKMA SA-2 rules apply to overseas outsourcing and foreign authority access?",
+        "expected_docs": ["HKMA-SA-2"],
+        "ground_truth_keywords": ["overseas", "access", "authority", "law"],
+    },
+    {
+        "id": "hk_accountability_audit",
+        "jurisdiction": "HK",
+        "question": "Who retains accountability under HKMA SA-2 Seventh Schedule and what audit access is needed?",
+        "expected_docs": ["HKMA-SA-2"],
+        "ground_truth_keywords": ["accountability", "board", "audit", "access"],
+    },
+    {
+        "id": "hk_contingency_planning",
+        "jurisdiction": "HK",
+        "question": "What contingency planning does HKMA SA-2 require if a service provider fails?",
+        "expected_docs": ["HKMA-SA-2"],
+        "ground_truth_keywords": ["contingency", "service", "provider", "continuity"],
+    },
+    {
+        "id": "eu_eba_outsourcing_governance",
+        "jurisdiction": "EU",
+        "question": "Under EBA outsourcing guidelines, what governance framework and register are required?",
+        "expected_docs": ["EBA-OUTSOURCE"],
+        "ground_truth_keywords": ["outsourcing", "governance", "register", "risk"],
+    },
+    {
+        "id": "eu_eba_exit_strategy",
+        "jurisdiction": "EU",
+        "question": "What exit strategy and audit rights do EBA outsourcing guidelines require for critical functions?",
+        "expected_docs": ["EBA-OUTSOURCE"],
+        "ground_truth_keywords": ["exit", "audit", "critical", "termination"],
+    },
+    {
+        "id": "eu_esma_suitability_sustainability",
+        "jurisdiction": "EU",
+        "question": "Under ESMA MiFID II suitability guidelines, how should firms collect client sustainability preferences?",
+        "expected_docs": ["ESMA-MIFID-II"],
+        "ground_truth_keywords": ["sustainability", "preferences", "client", "suitability"],
+    },
+    {
+        "id": "eu_esma_robo_advice",
+        "jurisdiction": "EU",
+        "question": "What ESMA MiFID II suitability rules apply to automated or questionnaire-based client assessments?",
+        "expected_docs": ["ESMA-MIFID-II"],
+        "ground_truth_keywords": ["questionnaire", "suitability", "information", "clients"],
+    },
+    {
+        "id": "us_sec_reg_bi_care",
+        "jurisdiction": "US",
+        "question": "What does SEC Regulation Best Interest require under the Care Obligation?",
+        "expected_docs": ["SEC-REG-BI"],
+        "ground_truth_keywords": ["care", "obligation", "best", "interest"],
+    },
+    {
+        "id": "us_sec_reg_bi_conflicts",
+        "jurisdiction": "US",
+        "question": "How must broker-dealers mitigate conflicts of interest under SEC Reg BI?",
+        "expected_docs": ["SEC-REG-BI"],
+        "ground_truth_keywords": ["conflict", "interest", "mitigate", "disclosure"],
+    },
+    {
+        "id": "us_finra_2111_suitability",
+        "jurisdiction": "US",
+        "question": "What are the three main suitability obligations under FINRA Rule 2111?",
+        "expected_docs": ["FINRA-2111"],
+        "ground_truth_keywords": ["reasonable", "customer", "quantitative", "suitability"],
+    },
+    {
+        "id": "us_finra_2210_communications",
+        "jurisdiction": "US",
+        "question": "What content standards govern retail communications under FINRA Rule 2210?",
+        "expected_docs": ["FINRA-2210"],
+        "ground_truth_keywords": ["retail", "communication", "fair", "balanced"],
+    },
+]
+
+
+def evaluate_ragas_golden(
+    dataset: list[dict[str, Any]] | None = None,
+    top_k: int = 4,
+) -> dict[str, Any]:
+    """Evaluate deterministic RAGAS-proxy metrics across HK/EU/US regulatory corpus."""
+    from services.rag_retriever import GraphRAGRetriever
+
+    cases = dataset or GOLDEN_RAGAS_DATASET
+    retriever = GraphRAGRetriever(client=OpenRouterClient(mock_mode=True))
+
+    recalls: list[float] = []
+    precisions: list[float] = []
+    relevancies: list[float] = []
+    faithfulness_scores: list[float] = []
+    by_jurisdiction: dict[str, list[float]] = {}
+
+    for case in cases:
+        res = retriever.retrieve_regulations(
+            query=case["question"],
+            jurisdiction=case["jurisdiction"],
+            top_k=top_k,
+        )
+        chunks = res.get("chunks") or []
+        expected_docs = set(case["expected_docs"])
+        retrieved_docs = [c.get("doc_id", "").split("/")[0] for c in chunks]
+
+        # Context Recall: fraction of expected doc prefixes found in top_k
+        found = sum(1 for d in expected_docs if d in retrieved_docs)
+        recall = found / max(len(expected_docs), 1)
+
+        # Context Precision: fraction of top_k chunks matching expected jurisdiction & doc prefix
+        relevant_hits = sum(
+            1
+            for c, d in zip(chunks, retrieved_docs)
+            if c.get("jurisdiction") == case["jurisdiction"] and d in expected_docs
+        )
+        precision = relevant_hits / max(len(chunks), 1)
+
+        # Answer Relevancy proxy: keyword coverage of ground_truth_keywords across top_k text
+        combined_text = " ".join(c.get("text", "") for c in chunks).lower()
+        kws = case["ground_truth_keywords"]
+        rel = sum(1 for kw in kws if kw in combined_text) / max(len(kws), 1)
+
+        # Faithfulness proxy: fraction of returned chunks with verifiable citation matching doc_id
+        faithful = sum(
+            1
+            for c in chunks
+            if c.get("citation", "").startswith("[Source:") and c.get("doc_id", "") in c.get("citation", "")
+        ) / max(len(chunks), 1)
+
+        recalls.append(recall)
+        precisions.append(precision)
+        relevancies.append(rel)
+        faithfulness_scores.append(faithful)
+        by_jurisdiction.setdefault(case["jurisdiction"], []).append(recall)
+
+    def _avg(vals: list[float]) -> float:
+        return round(sum(vals) / max(len(vals), 1), 4)
+
+    return {
+        "question_count": len(cases),
+        "top_k": top_k,
+        "context_recall": _avg(recalls),
+        "context_precision": _avg(precisions),
+        "answer_relevancy": _avg(relevancies),
+        "faithfulness": _avg(faithfulness_scores),
+        "recall_by_jurisdiction": {k: _avg(v) for k, v in sorted(by_jurisdiction.items())},
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run ApexWealth AI evaluation suite.")
     parser.add_argument(
@@ -294,9 +452,16 @@ def main() -> None:
         action="store_true",
         help="Sync evaluation dataset to LangSmith if LANGCHAIN_API_KEY is set.",
     )
+    parser.add_argument(
+        "--ragas",
+        action="store_true",
+        help="Run the 12-question HK/EU/US golden RAGAS-proxy evaluation set.",
+    )
     args = parser.parse_args()
 
     report = evaluate_suite(mock_mode=not args.live)
+    if args.ragas:
+        report["ragas_golden"] = evaluate_ragas_golden()
     print(json.dumps(report, indent=2))
     if args.langsmith:
         run_langsmith_eval(report)

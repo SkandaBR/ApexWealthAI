@@ -43,6 +43,9 @@ DOMAIN_ANCHOR_TOKENS = {
     "privacy", "overseas", "contingency", "audit", "auditor", "auditors",
     "accountability", "seventh", "schedule", "supervisory", "regulator", "regulatory",
     "service", "provider", "agreement", "records", "hong", "kong", "data",
+    "esma", "mifid", "eba", "sec", "finra", "reg", "bi", "2111", "2210",
+    "suitability", "sustainability", "esg", "interest", "communications",
+    "eu", "europe", "european",
     "credit", "venture", "vc", "reit", "reits", "real", "estate", "commodity",
     "commodities", "gold", "metals", "crypto", "bitcoin", "btc", "ethereum", "eth",
     "digital", "money", "market", "mmf", "cd", "cds", "sweep", "daf", "donor",
@@ -79,6 +82,18 @@ FALLBACK_MESSAGE = (
     "Desk terms for this specific topic are currently unavailable in our verified "
     "knowledge base. I can connect you with a licensed advisor to review your request."
 )
+
+
+def detect_jurisdiction(query: str) -> str | None:
+    """Detect target regulatory jurisdiction (HK, EU, US) from query keywords."""
+    lower = (query or "").lower()
+    if any(k in lower for k in ("hkma", "sa-2", "pdpo", "hong kong", "seventh schedule")):
+        return "HK"
+    if any(k in lower for k in ("esma", "mifid", "eba", "european", " eu ")):
+        return "EU"
+    if any(k in lower for k in ("sec ", "reg bi", "regulation best interest", "finra", "2111", "2210", "us ", "u.s.")):
+        return "US"
+    return None
 
 
 def _tokenize(text: str) -> list[str]:
@@ -356,6 +371,56 @@ class GraphRAGRetriever:
             "embedding_cache_hits": cache_hits,
             "embedding_cache_misses": cache_misses,
             "index_mode": index_mode,
+        }
+
+    def retrieve_regulations(
+        self,
+        query: str,
+        jurisdiction: str | None = None,
+        top_k: int = 4,
+    ) -> dict[str, Any]:
+        """Search multi-regulator corpus (data/multi_regulatory_chunks.json) with jurisdiction filter."""
+        from services.pdf_ingest import load_all_regulatory_chunks
+
+        t0 = time.perf_counter()
+        target_jurisdiction = (jurisdiction or detect_jurisdiction(query) or "").upper() or None
+        all_chunks = load_all_regulatory_chunks()
+        if target_jurisdiction:
+            pool = [c for c in all_chunks if c.get("jurisdiction") == target_jurisdiction]
+        else:
+            pool = list(all_chunks)
+
+        if not pool:
+            return {
+                "query": query,
+                "jurisdiction": target_jurisdiction,
+                "chunks": [],
+                "citations": [],
+                "retrieval_latency_ms": round((time.perf_counter() - t0) * 1000, 1),
+            }
+
+        texts = [c.get("text", "") for c in pool]
+        bm25 = _bm25_scores(query, texts)
+        tfidf = _tfidf_similarity(query, texts)
+        bm25_order = sorted(range(len(pool)), key=lambda i: bm25[i], reverse=True)
+        sem_order = sorted(range(len(pool)), key=lambda i: tfidf[i], reverse=True)
+        fused = _rrf_fuse([bm25_order, sem_order])
+
+        scored: list[dict[str, Any]] = []
+        for i, chunk in enumerate(pool):
+            item = dict(chunk)
+            item["bm25_score"] = round(bm25[i], 4)
+            item["retrieval_score"] = round(fused.get(i, 0.0) if (bm25[i] > 0 or tfidf[i] > 0) else 0.0, 4)
+            scored.append(item)
+        ranked = sorted(scored, key=lambda c: c["retrieval_score"], reverse=True)
+        top = ranked[:top_k]
+        return {
+            "query": query,
+            "jurisdiction": target_jurisdiction,
+            "pool_size": len(pool),
+            "chunks": top,
+            "citations": [c["citation"] for c in top],
+            "retrieval_latency_ms": round((time.perf_counter() - t0) * 1000, 1),
         }
 
     def _select_proactive_prompts(

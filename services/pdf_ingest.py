@@ -122,21 +122,70 @@ REGULATOR_CATALOG: list[tuple[str, str, str]] = [
 ]
 
 
+def _is_boilerplate_or_toc(text: str) -> bool:
+    """Detect noisy TOC pages, footnote-only stubs, and repetitive release headers."""
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return True
+    # High density of dot leaders (e.g., "Section 2.1 ....... 14") indicates TOC
+    toc_lines = sum(1 for ln in lines if re.search(r"\.{4,}\s*\d{1,4}$", ln))
+    if toc_lines >= 3 or (len(lines) > 0 and toc_lines / len(lines) > 0.25):
+        return True
+    # Mostly numeric / short citation fragments (footnotes)
+    alpha_chars = sum(1 for ch in text if ch.isalpha())
+    if len(text) > 0 and alpha_chars / len(text) < 0.55:
+        return True
+    # Strip boilerplate SEC Federal Register running-header stubs
+    lower = text.lower()
+    if len(text) < 120 and any(
+        tok in lower for tok in ("table of contents", "page left blank", "see supra note", "ibid.")
+    ):
+        return True
+    return False
+
+
 def _chunk_text_window(text: str, max_chars: int = 1200, overlap: int = 150) -> list[str]:
-    """Split long regulatory pages into overlapping fixed-size windows."""
+    """Split regulatory text along paragraph/sentence boundaries (boilerplate-filtered)."""
     cleaned = _clean_text(text)
-    if not cleaned or len(cleaned) < 60:
+    if not cleaned or len(cleaned) < 80 or _is_boilerplate_or_toc(cleaned):
+        return []
+    # Drop individual noisy TOC lines inside mixed pages
+    kept_lines = [
+        ln for ln in cleaned.splitlines()
+        if not re.search(r"\.{4,}\s*\d{1,4}$", ln.strip())
+    ]
+    cleaned = _clean_text("\n".join(kept_lines))
+    if not cleaned or len(cleaned) < 80:
         return []
     if len(cleaned) <= max_chars:
         return [cleaned]
+
+    # Prefer paragraph/sentence boundaries before falling back to character split
+    paragraphs = [p.strip() for p in re.split(r"\n{2,}|(?<=[.!?])\s+(?=[A-Z0-9])", cleaned) if p.strip()]
     pieces: list[str] = []
-    start = 0
-    while start < len(cleaned):
-        end = min(len(cleaned), start + max_chars)
-        pieces.append(cleaned[start:end].strip())
-        if end >= len(cleaned):
-            break
-        start = max(start + 1, end - overlap)
+    current = ""
+    for para in paragraphs:
+        if len(current) + len(para) + 1 <= max_chars:
+            current = f"{current} {para}".strip() if current else para
+        else:
+            if len(current) >= 80 and not _is_boilerplate_or_toc(current):
+                pieces.append(current)
+            tail = current[-overlap:].strip() if overlap > 0 and current else ""
+            if len(para) > max_chars:
+                start = 0
+                while start < len(para):
+                    end = min(len(para), start + max_chars)
+                    seg = para[start:end].strip()
+                    if len(seg) >= 80 and not _is_boilerplate_or_toc(seg):
+                        pieces.append(seg)
+                    if end >= len(para):
+                        break
+                    start = max(start + 1, end - overlap)
+                current = ""
+            else:
+                current = f"{tail} {para}".strip() if tail and len(tail) + len(para) + 1 <= max_chars else para
+    if len(current) >= 80 and not _is_boilerplate_or_toc(current):
+        pieces.append(current)
     return pieces
 
 
@@ -145,9 +194,12 @@ def ingest_all_regulations(
     output_path: Path | None = None,
     max_chars: int = 1200,
 ) -> list[dict[str, Any]]:
-    """Ingest all canonical regulatory PDFs in data/regulations/ with jurisdiction tags."""
+    """Ingest, clean, and deduplicate all canonical regulatory PDFs with jurisdiction tags."""
+    import hashlib
+
     folder = reg_dir or DEFAULT_REGULATIONS_DIR
     all_chunks: list[dict[str, Any]] = []
+    seen_hashes: set[str] = set()
     if not folder.exists():
         return all_chunks
 
@@ -164,6 +216,10 @@ def ingest_all_regulations(
                 output_path=DEFAULT_CHUNKS_PATH,
             )
             for c in hkma_chunks:
+                norm_hash = hashlib.sha256(re.sub(r"\s+", " ", c["text"].lower()).encode("utf-8")).hexdigest()[:16]
+                if norm_hash in seen_hashes:
+                    continue
+                seen_hashes.add(norm_hash)
                 all_chunks.append({**c, "jurisdiction": jurisdiction})
             continue
 
@@ -171,9 +227,13 @@ def ingest_all_regulations(
         seq = 1
         for page_idx, page in enumerate(reader.pages, start=1):
             raw = _clean_text(page.extract_text() or "")
-            if not raw or len(raw) < 60:
+            if not raw or len(raw) < 80 or _is_boilerplate_or_toc(raw):
                 continue
             for window in _chunk_text_window(raw, max_chars=max_chars):
+                norm_hash = hashlib.sha256(re.sub(r"\s+", " ", window.lower()).encode("utf-8")).hexdigest()[:16]
+                if norm_hash in seen_hashes:
+                    continue
+                seen_hashes.add(norm_hash)
                 doc_id = f"{doc_prefix}/p{page_idx}-{seq}"
                 all_chunks.append(
                     {

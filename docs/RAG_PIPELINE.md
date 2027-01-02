@@ -33,3 +33,8 @@ Instruct `advisory_chatbot` (`gpt-5o-mini`) to detect curiosity or portfolio gap
 ## Guardrails & Evals (`evals/run_evals.py`)
 * **Strict Grounding:** Every product term, minimum investment, lockup period, or syndicate window quoted by `advisory_chatbot` must trace back to a retrieved GraphDB node or KB chunk.
 * **Fallback Rule:** If a query falls outside `data/wealth_graph.json`, explicitly state that desk terms are unavailable and offer to connect a licensed advisor.
+
+## RAGAS Optimization Status (Implemented)
+1. **Multi-regulator `jurisdiction` retrieval (`services/rag_retriever.py`):** `detect_jurisdiction()` + `retrieve_regulations()` search `data/multi_regulatory_chunks.json` with `HK`/`EU`/`US` pre-filtering (`BM25 + TF-IDF RRF`) while keeping `wealth_graph.json` lightweight.
+2. **Boilerplate cleaning & deduplication (`services/pdf_ingest.py`):** `_is_boilerplate_or_toc()`, paragraph/sentence-boundary splitting, and normalized SHA-256 deduplication across all 6 canonical PDFs.
+3. **12-question golden RAGAS-proxy eval set (`evals/run_evals.py --ragas`):** `evaluate_ragas_golden()` scores **Context Recall, Context Precision, Answer Relevancy, and Faithfulness** across `HK`, `EU`, and `US`.

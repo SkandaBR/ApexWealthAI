@@ -33,3 +33,24 @@ def test_multi_regulator_chunks_cover_hk_eu_us() -> None:
     assert len(chunks) > 50
     jurisdictions = {c.get("jurisdiction") for c in chunks}
     assert {"HK", "EU", "US"}.issubset(jurisdictions)
+
+
+def test_jurisdiction_filtered_retrieval_and_ragas_golden() -> None:
+    from evals.run_evals import evaluate_ragas_golden
+    from services.openrouter_client import OpenRouterClient
+    from services.rag_retriever import GraphRAGRetriever, detect_jurisdiction
+
+    assert detect_jurisdiction("HKMA SA-2 PDPO rules") == "HK"
+    assert detect_jurisdiction("ESMA MiFID II suitability") == "EU"
+    assert detect_jurisdiction("SEC Reg BI Care Obligation") == "US"
+
+    retriever = GraphRAGRetriever(client=OpenRouterClient(mock_mode=True))
+    eu_res = retriever.retrieve_regulations("ESMA MiFID II sustainability preferences", top_k=3)
+    assert eu_res["jurisdiction"] == "EU"
+    assert eu_res["chunks"]
+    assert all(c["jurisdiction"] == "EU" for c in eu_res["chunks"])
+
+    scores = evaluate_ragas_golden()
+    assert scores["question_count"] == 12
+    assert scores["context_recall"] >= 0.8
+    assert scores["faithfulness"] == 1.0
