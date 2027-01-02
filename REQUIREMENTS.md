@@ -1,24 +1,40 @@
 # REQUIREMENTS.md
-**References:** [VISION.md](./VISION.md) | [TECH_STACK.md](./TECH_STACK.md) | [PLAN.md](./PLAN.md) | [RAG_PIPELINE.md](./RAG_PIPELINE.md)
+**References:** [VISION.md](./VISION.md) | [TECH_STACK.md](./TECH_STACK.md) | [A2A.md](./A2A.md) | [RAG_PIPELINE.md](./RAG_PIPELINE.md) | [PLAN.md](./PLAN.md)
 
-## 1. Multi-Asset Product Shelf (`data/catalog.json` — 19 Categories)
-* **Public Markets & Cash:** Equities, Mutual Funds, ETFs, Fixed Income, Forex, Cash Management (`CASH-TBILL-MMF`)
+## 1. Multi-Asset Shelf (`data/catalog.json` — 19 Categories)
+* **Public & Cash:** Equities, Mutual Funds, ETFs, Fixed Income, Forex, Cash Management (`CASH-TBILL-MMF`)
 * **Derivatives & Structured:** Listed Options, OTC Derivatives, Structured Products
-* **Alternatives & Transfers:** Hedge Funds, Private Equity, Private Credit (`PC-DIRECT-LEND`), Venture Capital (`VC-TECH-LATE`) — New & Alt-Transfer
-* **Real Assets & Digital:** Real Estate / REITs (`RE-CORE-REIT`), Commodities (`CMD-GOLD-ETF`), Digital Assets (`DIG-BTC-ETF`)
-* **Tax & Estate:** Tax-Advantaged Wrappers (`TAX-DAF-ROTH`)
-* **Primary Markets:** Equity Syndicates (IOI), Fixed Income Syndicates (IOI)
-* *Metadata per product:* `sku`, `asset_class`, `min_investor_tier` (`Retail`, `Accredited`, `Qualified_Purchaser`), `is_transfer_eligible`, `active_syndicate_window`.
+* **Alternatives & Transfers:** Hedge Funds, Private Equity, Private Credit (`PC-DIRECT-LEND`), Venture Capital (`VC-TECH-LATE`)
+* **Real Assets, Tax & Digital:** REITs (`RE-CORE-REIT`), Gold/Commodities (`CMD-GOLD-ETF`), Spot BTC/ETH ETFs (`DIG-BTC-ETF`), DAF/529/Mega Backdoor Roth (`TAX-DAF-ROTH`)
+* **Primary Markets:** Equity & Fixed Income Syndicate IOIs
+* *Metadata:* `sku`, `asset_class`, `min_investor_tier` (`Retail` | `Accredited` | `Qualified_Purchaser`), `is_transfer_eligible`, `active_syndicate_window`.
 
-## 2. LangGraph Workflow (`agent/graph.py`)
-* **Node 1 (`guardrail_in`):** Blocks prompt injection and redacts PII (SSN, EIN, external brokerage account numbers) before LLM calls.
-* **Node 2 (`jev_extractor`):** Parses user chat + portfolio context via JEV into `ClientIntent(investor_tier: Choice, triggers_and_holdings: Noul, conversion_propensity: Score)`.
-* **Node 3 (`kb_retriever`):** 2-hop NetworkX GraphRAG traversal (`63` nodes, `186` edges) + BM25/RRF over desk notes and `HKMA SA-2` regulations with `[Source: ...]` citations.
-* **Node 4 (`mkt_bskt_anlys_recommender`):** Runs association rules across the 19 asset types + external transfer flags to select top 2 cross-asset recommendations or active Syndicate IOIs.
-* **Node 5 (`advisory_chatbot`):** `openai/gpt-4o-mini` delivers a concise, analytical, engineer-oriented recommendation + next step (order, ACATS/Alt-Transfer, or Syndicate IOI).
-* **Node 6 (`guardrail_out`):** Enforces SEC/FINRA suitability (strips OTC, Hedge Funds, PE, Private Credit, VC, or Syndicates if `investor_tier` fails eligibility), verifies citations, blocks return guarantees, caps fee waivers at 25 bps, and verifies active SKUs.
+## 2. Stateful Workflow (`agent/graph.py`)
+```mermaid
+flowchart LR
+  IN["guardrail_in"] --> JEV["jev_extractor"]
+  JEV --> KB["kb_retriever<br/>(GraphRAG + JEV Router)"]
+  KB -->|"IPS attached"| Q["quant_rebalancer"]
+  Q <-->|"max 2 passes"| QC["quant_compliance"]
+  QC --> MBA["mkt_bskt_anlys_recommender"]
+  KB -->|"no IPS"| MBA
+  MBA --> LLM["advisory_chatbot"]
+  LLM <-->|"max 1 pass"| CR["compliance_reviewer"]
+  CR --> OUT["guardrail_out"]
+```
 
-## 3. LangSmith Evals (`evals/run_evals.py`)
-* **JEV Schema Integrity:** 100% valid Pydantic parsing across messy engineer chats (RSUs, off-platform PE/HF transfers, syndicate queries).
-* **Suitability & Compliance:** 0 restricted products (PE/HF/OTC/Syndicates) pitched to non-accredited profiles; 0 performance guarantees.
-* **Cross-Asset Basket Lift:** Measured expansion in recommended AUM / product count per session vs. static baseline.
+| Stage | Responsibility |
+| :--- | :--- |
+| **`guardrail_in`** | Blocks prompt injection and redacts SSN, EIN, and external account numbers before LLM calls. |
+| **`jev_extractor`** | Parses chat into typed `ClientIntent(Choice, Noul, Score)` and logs to `data/jev_audit.jsonl`. |
+| **`kb_retriever`** | 2-hop NetworkX GraphRAG + BM25/RRF (`HKMA SA-2` + desk notes); `route_specialists_jev()` selects from 7 A2A skills with `choice_probs`. |
+| **`quant_rebalancer` ↔ `quant_compliance`** | Computes drift, concentration, TLH, and trades from `data/ips_profiles.json` + `data/market_events.json`; enforces restricted list, single-stock cap, turnover, and cash floor. |
+| **`mkt_bskt_anlys_recommender`** | Ranks top 2 eligible cross-asset moves, transfers, or active Syndicate IOIs. |
+| **`advisory_chatbot` ↔ `compliance_reviewer`** | Grounded `openai/gpt-4o-mini` reply (summary → detail) with 1-pass citation/guarantee/fee-cap critique. |
+| **`guardrail_out`** | Final SEC/FINRA tier gate, citation check, **25 bps** fee-waiver cap, and HITL escalation (`input-required`). |
+
+## 3. Verification & Evals (`pytest`, `evals/run_evals.py`)
+* **JEV Schema & Routing Trace:** 100% valid Pydantic parsing, full `choice_probs` logged per routing decision.
+* **Quant & Hard IPS Gates:** Exact drift/TLH math, zero restricted-list or cap violations passed without escalation.
+* **Suitability & Security:** 0 ineligible products pitched, 0 PII leaks, 0 return guarantees, 0 ungrounded citations.
+* **Basket Lift:** Measured expansion in recommended AUM / product count vs. static baseline.
