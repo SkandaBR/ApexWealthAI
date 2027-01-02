@@ -318,8 +318,24 @@ class GraphRAGRetriever:
                         }
                     self._save_embed_cache()
 
-                semantic_scores = [_cosine_dense(q_vec, v or []) for v in doc_vectors]
-                method = f"bm25_{DEFAULT_EMBED_MODEL}_rrf"
+                # Prefer hnswlib ANN search over exact cosine loop when available
+                used_hnsw = False
+                try:
+                    from services.hnsw_index import HAS_HNSWLIB, HNSWIndex
+
+                    if HAS_HNSWLIB and doc_vectors and all(v for v in doc_vectors):
+                        doc_ids = [c.get("doc_id") or str(i) for i, c in enumerate(chunks)]
+                        hnsw = HNSWIndex.build(doc_ids=doc_ids, vectors=doc_vectors)
+                        hits = dict(hnsw.search(q_vec, top_k=len(chunks)))
+                        semantic_scores = [hits.get(doc_ids[i], 0.0) for i in range(len(chunks))]
+                        used_hnsw = True
+                except Exception as hnsw_exc:
+                    logger.debug("HNSW search skipped; falling back to exact cosine: %s", hnsw_exc)
+
+                if not used_hnsw:
+                    semantic_scores = [_cosine_dense(q_vec, v or []) for v in doc_vectors]
+
+                method = f"bm25_{DEFAULT_EMBED_MODEL}_{'hnsw_' if used_hnsw else ''}rrf"
                 index_mode = "pre_indexed_cache" if cache_misses == 0 else "incremental_cache_update"
             except Exception as exc:
                 logger.warning("OpenRouter embedding failed; falling back to BM25+TF-IDF RRF: %s", exc)

@@ -6,6 +6,7 @@ pydantic>=2.10.0
 pandas>=2.2.0
 mlxtend>=0.23.0
 networkx>=3.3
+hnswlib>=0.8.0
 pypdf>=5.0.0
 openai>=1.60.0
 langchain>=0.3.0

@@ -108,6 +108,106 @@ def load_regulatory_chunks(
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+DEFAULT_REGULATIONS_DIR = DEFAULT_DATA_DIR / "regulations"
+DEFAULT_MULTI_CHUNKS_PATH = DEFAULT_DATA_DIR / "multi_regulatory_chunks.json"
+
+# Canonical PDF filename patterns -> (doc_prefix, jurisdiction)
+REGULATOR_CATALOG: list[tuple[str, str, str]] = [
+    ("HKMA regulation.pdf", "HKMA-SA-2", "HK"),
+    ("EBA revised Guidelines on outsourcing arrangements.pdf", "EBA-OUTSOURCE", "EU"),
+    ("ESMA35-43-3172_Guidelines_on_certain_aspects_of_the_MiFID_II_suitability_requirements.pdf", "ESMA-MIFID-II", "EU"),
+    ("US — SEC Regulation Best Interest.pdf", "SEC-REG-BI", "US"),
+    ("2111. Suitability _ FINRA.org.pdf", "FINRA-2111", "US"),
+    ("2210. Communications with the Public _ FINRA.org.pdf", "FINRA-2210", "US"),
+]
+
+
+def _chunk_text_window(text: str, max_chars: int = 1200, overlap: int = 150) -> list[str]:
+    """Split long regulatory pages into overlapping fixed-size windows."""
+    cleaned = _clean_text(text)
+    if not cleaned or len(cleaned) < 60:
+        return []
+    if len(cleaned) <= max_chars:
+        return [cleaned]
+    pieces: list[str] = []
+    start = 0
+    while start < len(cleaned):
+        end = min(len(cleaned), start + max_chars)
+        pieces.append(cleaned[start:end].strip())
+        if end >= len(cleaned):
+            break
+        start = max(start + 1, end - overlap)
+    return pieces
+
+
+def ingest_all_regulations(
+    reg_dir: Path | None = None,
+    output_path: Path | None = None,
+    max_chars: int = 1200,
+) -> list[dict[str, Any]]:
+    """Ingest all canonical regulatory PDFs in data/regulations/ with jurisdiction tags."""
+    folder = reg_dir or DEFAULT_REGULATIONS_DIR
+    all_chunks: list[dict[str, Any]] = []
+    if not folder.exists():
+        return all_chunks
+
+    from pypdf import PdfReader
+
+    for filename, doc_prefix, jurisdiction in REGULATOR_CATALOG:
+        pdf_file = folder / filename
+        if not pdf_file.exists():
+            continue
+        if doc_prefix == "HKMA-SA-2":
+            hkma_chunks = extract_pdf_chunks(
+                pdf_path=pdf_file,
+                doc_prefix=doc_prefix,
+                output_path=DEFAULT_CHUNKS_PATH,
+            )
+            for c in hkma_chunks:
+                all_chunks.append({**c, "jurisdiction": jurisdiction})
+            continue
+
+        reader = PdfReader(str(pdf_file))
+        seq = 1
+        for page_idx, page in enumerate(reader.pages, start=1):
+            raw = _clean_text(page.extract_text() or "")
+            if not raw or len(raw) < 60:
+                continue
+            for window in _chunk_text_window(raw, max_chars=max_chars):
+                doc_id = f"{doc_prefix}/p{page_idx}-{seq}"
+                all_chunks.append(
+                    {
+                        "doc_id": doc_id,
+                        "section_id": f"p{page_idx}-{seq}",
+                        "title": f"{doc_prefix} (p.{page_idx})",
+                        "page": page_idx,
+                        "jurisdiction": jurisdiction,
+                        "source_file": filename,
+                        "citation": f"[Source: {doc_id} ({jurisdiction})]",
+                        "text": window,
+                    }
+                )
+                seq += 1
+
+    out_file = output_path or DEFAULT_MULTI_CHUNKS_PATH
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps(all_chunks, indent=2), encoding="utf-8")
+    return all_chunks
+
+
+def load_all_regulatory_chunks(
+    output_path: Path | None = None,
+    reg_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Load multi-regulator chunks from JSON, ingesting PDFs if missing."""
+    path = output_path or DEFAULT_MULTI_CHUNKS_PATH
+    if not path.exists():
+        return ingest_all_regulations(reg_dir=reg_dir, output_path=path)
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     result = extract_pdf_chunks()
     print(f"Extracted {len(result)} HKMA SA-2 chunks -> {DEFAULT_CHUNKS_PATH}")
+    multi = ingest_all_regulations()
+    print(f"Extracted {len(multi)} multi-regulator chunks -> {DEFAULT_MULTI_CHUNKS_PATH}")

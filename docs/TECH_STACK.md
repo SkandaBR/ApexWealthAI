@@ -8,7 +8,7 @@
 * **Models (via OpenRouter API):**
   * `openai/gpt-4o-mini` — Narrative synthesis (`System Two`), layered summaries, and `JEV` structured extraction (`Choice`, `Noul`, `Score`)
   * `openai/text-embedding-3-small` — Dense GraphRAG embeddings (SHA-256 cached; TF-IDF fallback in `MOCK_MODE`)
-* **Deterministic Data & Math:** Pure-Python Quant engine (`services/portfolio_quant.py`), `networkx` (2-hop GraphDB), `pypdf` (`data/regulations/HKMA regulation.pdf`), `mlxtend` / `pandas` (MarketBasketAnalysis Apriori), SQLite (WAL)
+* **Deterministic Data & Math:** Pure-Python Quant engine (`services/portfolio_quant.py`), **`hnswlib`** cosine HNSW index (`services/hnsw_index.py`, exact-cosine fallback), `networkx` (2-hop GraphDB), `pypdf` (`data/regulations/*.pdf` — HKMA, EBA, ESMA, SEC, FINRA), `mlxtend` / `pandas` (MarketBasketAnalysis Apriori), SQLite (WAL)
 
 ## Layer Separation
 ```mermaid
