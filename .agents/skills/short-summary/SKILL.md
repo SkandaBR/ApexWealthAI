@@ -1,0 +1,21 @@
+---
+name: short-summary
+description: >-
+  Produces a 10-bullet, mobile-readable, anonymized executive summary of the
+  entire project covering business value, architecture/tech, and AI capabilities
+  (RAG, HNSW, multi-agent A2A, guardrails, evals) safe to share with a manager.
+  Trigger when the user asks for "short-summary", "executive summary",
+  "manager summary", or "10 bullets".
+---
+
+# Short Summary (Manager-Safe, 10 Bullets)
+
+Output **exactly 10 crisp bullets** covering the entire system—readable on a phone screen and safe to show a manager:
+
+1. **Anonymize strictly:** Do NOT mention the project name, repository name, personal names, GitHub URLs, local paths, or internal demo credentials/emails. Refer to it generically (e.g., *"the advisory platform"*, *"the multi-agent engine"*).
+2. **No intro, no outro, no headings, no tables.**
+3. **Cover all 3 dimensions evenly** across the 10 bullets:
+   - **Business value (2–3 bullets):** target outcome, revenue/AUM impact, suitability/compliance posture.
+   - **AI capabilities (4–5 bullets):** stateful orchestration, fast typed decision/routing layer, hybrid RAG + HNSW vector search + knowledge graph, deterministic math separation, multi-agent handoffs & HITL escalation.
+   - **Tech & reliability (2–3 bullets):** lean Python/web stack, low-memory footprint, automated guardrails/audit trail, evaluation & test coverage.
+4. Keep each bullet **1 short sentence** in plain, executive-friendly language with no raw code blocks.
