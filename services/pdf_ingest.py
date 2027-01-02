@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-DEFAULT_PDF_PATH = Path(__file__).resolve().parent.parent / "HKMA regulation.pdf"
+DEFAULT_PDF_PATH = DEFAULT_DATA_DIR / "regulations" / "HKMA regulation.pdf"
 DEFAULT_CHUNKS_PATH = DEFAULT_DATA_DIR / "regulatory_chunks.json"
 
 SECTION_HEADING_RE = re.compile(r"^(\d+\.\d+)\s+([A-Z][^\n]{2,80})$")

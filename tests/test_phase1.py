@@ -89,7 +89,7 @@ def test_transactions_and_sqlite_seeded() -> None:
     catalog_skus = {item["sku"] for item in load_catalog(DATA_DIR / "catalog.json")}
     assert all_skus.issubset(catalog_skus)
 
-    db_path = DATA_DIR / "apexwealth.db"
+    db_path = DATA_DIR / "runtime" / "apexwealth.db"
     assert db_path.exists()
     with sqlite3.connect(db_path) as conn:
         product_count = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]

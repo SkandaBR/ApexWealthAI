@@ -185,7 +185,7 @@ def seed_sqlite(
     """Persist catalog and synthetic transactions into SQLite."""
     cat_file = catalog_path or (DEFAULT_DATA_DIR / "catalog.json")
     tx_file = transactions_path or (DEFAULT_DATA_DIR / "transactions.json")
-    sqlite_file = db_path or (DEFAULT_DATA_DIR / "apexwealth.db")
+    sqlite_file = db_path or (DEFAULT_DATA_DIR / "runtime" / "apexwealth.db")
 
     catalog = json.loads(cat_file.read_text(encoding="utf-8"))
     transactions = json.loads(tx_file.read_text(encoding="utf-8"))

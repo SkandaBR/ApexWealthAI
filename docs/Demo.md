@@ -26,7 +26,7 @@ What additional rules apply if the service provider is overseas?
 ## 2. Quant Rebalancer & System-One Trace (`/advisor`)
 1. Scroll to **Quant Rebalancer & JEV Audit Trail** below the A2A Escalation Inbox.
 2. Select **Priya Nair (Principal ML Engineer) (`Accredited`)**, leave **Apply Vol Spike** checked (`evt-vol-spike-2027-01`, VIX `31.4`), and click **Run**.
-3. Verify deterministic BUY/SELL trades, turnover/cash projections, TLH lot count, and the green **Compliant** badge—plus **Recent JEV Decisions** populated from `data/jev_audit.jsonl`.
+3. Verify deterministic BUY/SELL trades, turnover/cash projections, TLH lot count, and the green **Compliant** badge—plus **Recent JEV Decisions** populated from `data/runtime/jev_audit.jsonl`.
 
 ## 3. A2A Rebalancing Over HTTP (PowerShell)
 ```powershell

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-DEFAULT_AUDIT_PATH = Path(__file__).resolve().parent.parent / "data" / "jev_audit.jsonl"
+DEFAULT_AUDIT_PATH = Path(__file__).resolve().parent.parent / "data" / "runtime" / "jev_audit.jsonl"
 _LOCK = threading.Lock()
 
 

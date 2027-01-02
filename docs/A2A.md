@@ -37,7 +37,7 @@ flowchart LR
 | `POST /a2a/tasks/<id>/resolve` | RBAC (`advisor`/`compliance`/`admin`) approves (`→ completed`) or rejects (`→ failed`) `input-required` escalations |
 | `GET /api/ips-profiles` · `GET /api/market-events` | Mock client IPS profiles (`data/ips_profiles.json`) and market volatility shocks (`data/market_events.json`) |
 | `POST /api/rebalance` | Deterministic drift/TLH/trade proposal + hard IPS compliance check (`services/portfolio_quant.py`) |
-| `GET /api/jev-audit` | Recent `System One` routing/intent records from `data/jev_audit.jsonl` (`services/jev_audit.py`) |
+| `GET /api/jev-audit` | Recent `System One` routing/intent records from `data/runtime/jev_audit.jsonl` (`services/jev_audit.py`) |
 
 ## Task Lifecycle & Artifacts
 | State | Trigger |

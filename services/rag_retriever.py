@@ -20,7 +20,7 @@ from services.openrouter_client import OpenRouterClient
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 DEFAULT_EMBED_MODEL = "openai/text-embedding-3-small"
-DEFAULT_EMBED_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "embeddings_cache.json"
+DEFAULT_EMBED_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "runtime" / "embeddings_cache.json"
 logger = logging.getLogger(__name__)
 
 

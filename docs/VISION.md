@@ -25,7 +25,7 @@ flowchart LR
 * **Primary Markets:** Equity & Fixed Income Syndicate IOIs.
 
 ## Core Capabilities
-1. **System One Decisions (`JEV`):** Converts unstructured chats into strict Pydantic `Choice`, `Noul`, and `Score` fields, routes A2A specialists with probability distributions (`choice_probs`), and records every decision in an immutable JSONL trace (`data/jev_audit.jsonl`).
+1. **System One Decisions (`JEV`):** Converts unstructured chats into strict Pydantic `Choice`, `Noul`, and `Score` fields, routes A2A specialists with probability distributions (`choice_probs`), and records every decision in an immutable JSONL trace (`data/runtime/jev_audit.jsonl`).
 2. **Deterministic Portfolio Quant:** Pure-Python drift, single-stock concentration, tax-loss harvesting (TLH), restricted-list, turnover, and cash-floor math (`services/portfolio_quant.py`) backed by client IPS profiles (`data/ips_profiles.json`) and market volatility events (`data/market_events.json`).
 3. **Cross-Asset Recommendations:** Hybrid MarketBasketAnalysis + knowledge-graph eligibility + JEV propensity boosts across transfers and open Syndicate IOIs.
 4. **Compliance-First A2A & HITL:** 7 specialist sub-agents emit typed `A2AHandoff` artifacts; iterative Quant ↔ Compliance validation and `>25 bps` / out-of-KB exceptions escalate cleanly to the RBAC Advisor Inbox (`input-required`).

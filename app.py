@@ -43,7 +43,7 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
-DEFAULT_DB_PATH = BASE_DIR / os.getenv("SQLITE_DB_PATH", "data/apexwealth.db")
+DEFAULT_DB_PATH = BASE_DIR / os.getenv("SQLITE_DB_PATH", "data/runtime/apexwealth.db")
 
 
 def _connect_db(db_path: Path) -> sqlite3.Connection:

@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ApexWealth AI runtime mutable data
+data/runtime/
